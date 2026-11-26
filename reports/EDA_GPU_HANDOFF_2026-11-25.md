@@ -43,3 +43,8 @@ Previous: `reports/EDA_GPU_HANDOFF_2026-11-20.md`.
 ## Next
 After the queue is done: hollow check on the new geometries, Boltzmann comparison (centred, off-centre, pooled), T
 vs Sturm/Gilar T > A > C ≈ G, then update README/VALIDATION. Ask before any further run (memory `no-new-runs-after-bases`).
+
+## RESUMED 2026-11-26 08:50 PST (after reboot)
+- Relaunched `hplc-patch-offcentre` with the command above. Screen reused, A_off_3 skipped; restarted on
+  `patch_residue_C_off_7` (DFT opt from the xTB geometry). 14 off-centre DFT cases + centred dT left, ~45 h, done ~11-28.
+- GPU 48 °C, power limit 320 W (default; the reboot cleared any manual cap — re-apply with sudo if wanted).
