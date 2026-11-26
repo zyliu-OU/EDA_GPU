@@ -56,3 +56,17 @@ Do not start another run without asking (memory `no-new-runs-after-bases`). Open
   modelled.
 - Shen 2018 main-text tables are ωB97X-D only; reproducing them needs range-separated hybrid support in `eda`. The
   M06-2X tables are only in the ESI, which was not downloaded.
+
+## Next-step options with time estimates (2026-11-20, user said: save, don't start anything)
+Nothing is running and no run should start without the user's OK. The estimates come from the bases run: one patch
+geometry optimization takes 1.3–5.7 h (mean ≈ 2.5 h), the EDA step takes minutes, and the last 12 cases took 33 h.
+
+| Option | Scope | Compute | Total to results |
+| --- | --- | --- | --- |
+| 1. Off-centre bases + dT (recommended) | ~15 off-centre placements (3 each, A/C/G/U/dT) + ~5 centred dT ≈ 20 cases | ~45–55 h GPU | ~2–2.5 days (+~2 h setup, ~2 h analysis) |
+| 2a. Shen 2018 check, ESI route | User downloads ESI (M06-2X tables) from RSC; small halogen-bond complexes | ~1–2 h | ~½–1 day |
+| 2b. Shen 2018 check, ωB97X-D route | Add range-separated exchange (+ D2) to all EDA terms in `eda`, validate, then run | ~2 h | ~3–5 days (coding; least certain) |
+| 3. Off-centre DEA/BA/DBA | ~2 placements per reagent ≈ 6 cases | ~10–15 h GPU | ~1 day |
+
+Options 1 and 2a can run in parallel (2a's jobs are small), so doing both gives results in ~2.5 days. Option 3 is low
+priority because logD already explains the reagent data better than the EDA does.

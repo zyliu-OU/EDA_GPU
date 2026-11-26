@@ -5,7 +5,8 @@ Each seed is pre-optimized exactly as in run_hplc_stage.py (same constraints and
 dE_xTB = E(complex) - E(patch) - E(reagent) is taken from ALPB single points at the optimized complex geometry
 (no fragment relaxation; a ranking descriptor only). Placements whose reagent carbon centroid and N both lie
 within --same A of an already-kept placement (including the --known xTB geometries already run with DFT) are
-the same basin and dropped. Per reagent the --pick lowest dE_xTB distinct placements are written to selection.json.
+the same basin and dropped. With --off-centre R (residue guests), placements whose xTB base-ring centroid lies
+laterally within R A of the patch axis (moved into the central hollow) are dropped too. Per reagent the --pick lowest dE_xTB distinct placements are written to selection.json.
 """
 import argparse
 import json
@@ -16,6 +17,7 @@ import subprocess
 import numpy as np
 from eda_gpu.model import load, xyz_text
 from run_hplc_stage import ALPB, XTB, read_xyz, write, xtb_preoptimize
+from build_hplc_patch_offcentre import base_ring_centroid, lateral_position
 
 HARTREE_KCAL = 627.509474
 
@@ -42,6 +44,7 @@ def main():
     p.add_argument('--output', required=True)
     p.add_argument('--pick', type=int, default=3)
     p.add_argument('--same', type=float, default=1.5)
+    p.add_argument('--off-centre', type=float, default=0.0, help='drop residues whose xTB base ring is within this lateral distance of the patch axis')
     p.add_argument('--solvent-eps', type=float, default=78.3553)
     a = p.parse_args()
     out = Path(a.output); out.mkdir(parents=True, exist_ok=True)
@@ -79,16 +82,23 @@ def main():
             for d in sorted(Path(run).glob(f'{reagent}_[0-9]*')):
                 kept.append((d.name, descriptor(symbols, read_xyz(d / 'xtb' / 'xtbopt.xyz'), g_atoms)))
                 s['known'].append(d.name)
-        picked, dropped = [], {}
+        picked, dropped, inserted = [], {}, {}
         for name in sorted(s['candidates'], key=lambda n: screen['cases'][n]['dE_xtb_kcal_mol']):
-            c, n = descriptor(symbols, read_xyz(out / name / 'xtb' / 'xtbopt.xyz'), g_atoms)
+            xyz = read_xyz(out / name / 'xtb' / 'xtbopt.xyz')
+            if a.off_centre > 0:
+                h, r = lateral_position(xyz, base_ring_centroid(symbols, xyz, meta))
+                screen['cases'][name].update(base_ring_height_angstrom=h, base_ring_lateral_angstrom=r)
+                if r < a.off_centre: inserted[name] = r; continue
+            c, n = descriptor(symbols, xyz, g_atoms)
             twin = next((k for k, (c0, n0) in kept if np.linalg.norm(c - c0) < a.same and np.linalg.norm(n - n0) < a.same), None)
             if twin: dropped[name] = twin; continue
             kept.append((name, (c, n)))
             if len(picked) < a.pick: picked.append(name)
         s.update(picked=picked, picked_seeds=[screen['cases'][n]['seed'] for n in picked], duplicate_of=dropped)
-        print(f"{reagent}: picked {picked}; duplicates {dropped}", flush=True)
+        if a.off_centre > 0: s['moved_into_hollow'] = inserted
+        print(f"{reagent}: picked {picked}; duplicates {dropped}; into hollow {inserted}", flush=True)
     write(out / 'selection.json', selection)
+    if a.off_centre > 0: write(path, screen)
 
 
 if __name__ == '__main__':
