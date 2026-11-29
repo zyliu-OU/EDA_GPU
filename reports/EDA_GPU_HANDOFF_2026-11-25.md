@@ -76,3 +76,15 @@ vs Sturm/Gilar T > A > C ≈ G, then update README/VALIDATION. Ask before any fu
 4. README §4.5 (Figure 8), Key finding 5, Discussion/Conclusions/Open directions, and docs/VALIDATION.md are updated.
    The figure needs a Python with matplotlib: `.env` has none, so it was made with `/home/zyliu/anaconda3/bin/python`.
 - Next: nothing queued. Ask before any run (memory `no-new-runs-after-bases`).
+
+## 2026-11-29: Shen 2018 check (option 2a, ESI route) approved, waiting for the ESI
+- Blocker: the ESI (DOI 10.1039/C8CP05358H) is not in the repo or ~/Downloads. My automated fetch was denied, so the user
+  must download it into the repo root. The M06-2X reference values are only in ESI Tables S3 and S5–S11.
+- Paper protocol (main text): Gaussian 09 geometries, M06-2X and ωB97X-D/aug-cc-pVDZ (aug-cc-pVDZ-PP on I),
+  counterpoise; C-PCM/IEFPCM with UFF or UAKS radii ×1.1; ε = 1, 2.27, 4.18, 7.22, 78.36. About 35 complexes:
+  donors BrF/ClF/I2/Br2/Cl2 × acceptors pyridine/NH3/H2S/Me2O/H2O/HCN/….
+- Gaps found:
+  - `eda.py:64` / `gks.py:111` reject ECP bases, so the I2 complexes need ECP support or must be dropped.
+  - Our PCM uses modified Bondi ×1.2; matching needs UFF ×1.1 (`pyscf.data.radii.UFF` exists).
+  - The main text gives no Cartesians (Table S2 gives R/angles only?), so geometries will likely be re-optimized at
+    M06-2X/ACCD/C-PCM.
