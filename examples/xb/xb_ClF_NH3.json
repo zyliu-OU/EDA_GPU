@@ -1,0 +1,56 @@
+{
+ "identity": "NH3...ClF halogen-bond complex (Shen 2018 set)",
+ "protonation": "neutral closed-shell monomers",
+ "charge": 0,
+ "spin": 0,
+ "bonds": [
+  [
+   0,
+   1,
+   1.0
+  ],
+  [
+   0,
+   2,
+   1.0
+  ],
+  [
+   0,
+   3,
+   1.0
+  ],
+  [
+   4,
+   5,
+   1.0
+  ]
+ ],
+ "fragments": [
+  {
+   "name": "NH3",
+   "atoms": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "charge": 0,
+   "spin": 0
+  },
+  {
+   "name": "ClF",
+   "atoms": [
+    4,
+    5
+   ],
+   "charge": 0,
+   "spin": 0
+  }
+ ],
+ "xb_atoms": {
+  "acceptor": 0,
+  "halogen": 4,
+  "outer": 5
+ },
+ "geometry_provenance": "RDKit ETKDG/MMFF94 acceptor; ClF at 1.63 A; Y...X = ESI Table S2 gas R 2.327 A on the lone-pair axis; not quantum-optimized"
+}

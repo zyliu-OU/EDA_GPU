@@ -803,3 +803,23 @@ placements `patch_residue_T_0/1/2/3/8` were added to `runs/hplc_patch_bases_cpcm
 
 Conclusion: the base order of the patch model depends entirely on enclosure in the 3-chain hollow. The published
 oligonucleotide trend T > A > C ≈ G is not reproduced.
+
+## External check of GKS-EDA(sol) — Shen, Su & Wu 2018 halogen bonds, 2026-11-29
+
+**Archive.** `reports/xb_shen2018_2026-11-29/` (README, comparison script, `comparison.json`/`.md`).
+- **Runs.** `runs/xb_shen2018_{gas,water}_m062x_accd/`: 24 halogen-bond complexes (BrF/ClF/Br2/Cl2 × six acceptors; I2
+  dropped, no ECP support).
+- **Level of theory.** Re-optimized at M06-2X/aug-cc-pVDZ, gas phase and C-PCM water with UFF ×1.1 radii (new
+  `Settings.solvent_radii`), compared with ESI Tables S2/S3/S11.
+
+**Gas (24/24).** Per-term MAD: ele 0.17, Pauli 0.35, pol 0.15, corr+disp 0.34, total 0.38 kcal/mol. Max 1.2 kcal/mol,
+r ≥ 0.993, R MAD 0.004 Å.
+
+**Water (23/24).** ele 0.28, Pauli 0.40, corr+disp 0.29, total 0.62 kcal/mol MAD.
+- Polarization and desolvation are partitioned differently: our pol is less negative by a mean 2.1 kcal/mol (max 8.4),
+  and our desol more negative by about the same amount. pol + desol agrees to MAD 0.52 kcal/mol.
+- Cl2···pyridine (water) was skipped by the topology check (N–Cl 1.78 Å ion-pair-like complex, as in the paper).
+
+**Conclusion.** This is the first external support for the solvated electrostatic, Pauli, correlation and total
+terms. The pol/desol boundary differs from the reference code and is unresolved. Solvated results stay
+`scientifically_validated: false`.

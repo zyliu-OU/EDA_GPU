@@ -6,7 +6,8 @@ dE_xTB = E(complex) - E(patch) - E(reagent) is taken from ALPB single points at 
 (no fragment relaxation; a ranking descriptor only). Placements whose reagent carbon centroid and N both lie
 within --same A of an already-kept placement (including the --known xTB geometries already run with DFT) are
 the same basin and dropped. With --off-centre R (residue guests), placements whose xTB base-ring centroid lies
-laterally within R A of the patch axis (moved into the central hollow) are dropped too. Per reagent the --pick lowest dE_xTB distinct placements are written to selection.json.
+laterally within R A of the patch axis (moved into the central hollow) are dropped too; for ion-pair
+reagents the anchor is the N (build_hplc_patch_offcentre.guest_anchor). The keys keep the base_ring_* names. Per reagent the --pick lowest dE_xTB distinct placements are written to selection.json.
 """
 import argparse
 import json
@@ -17,7 +18,7 @@ import subprocess
 import numpy as np
 from eda_gpu.model import load, xyz_text
 from run_hplc_stage import ALPB, XTB, read_xyz, write, xtb_preoptimize
-from build_hplc_patch_offcentre import base_ring_centroid, lateral_position
+from build_hplc_patch_offcentre import guest_anchor, lateral_position
 
 HARTREE_KCAL = 627.509474
 
@@ -86,7 +87,7 @@ def main():
         for name in sorted(s['candidates'], key=lambda n: screen['cases'][n]['dE_xtb_kcal_mol']):
             xyz = read_xyz(out / name / 'xtb' / 'xtbopt.xyz')
             if a.off_centre > 0:
-                h, r = lateral_position(xyz, base_ring_centroid(symbols, xyz, meta))
+                h, r = lateral_position(xyz, guest_anchor(symbols, xyz, meta))
                 screen['cases'][name].update(base_ring_height_angstrom=h, base_ring_lateral_angstrom=r)
                 if r < a.off_centre: inserted[name] = r; continue
             c, n = descriptor(symbols, xyz, g_atoms)

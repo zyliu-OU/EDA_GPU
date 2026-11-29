@@ -80,6 +80,7 @@ def main():
     p.add_argument('--xc', default='m06-2x'); p.add_argument('--basis', default='def2-svp')
     p.add_argument('--auxbasis', default='def2-universal-jkfit')
     p.add_argument('--solvent', default='cpcm', choices=['none', 'cpcm', 'iefpcm']); p.add_argument('--solvent-eps', type=float, default=78.3553)
+    p.add_argument('--solvent-radii', default='bondi', choices=['bondi', 'uff']); p.add_argument('--solvent-vdw-scale', type=float, default=1.2)
     p.add_argument('--maxsteps', type=int, default=200); p.add_argument('--threads', type=int, default=16)
     p.add_argument('--skip-eda', action='store_true')
     p.add_argument('--continue-unconverged', action='store_true', help='restart a not-converged optimization from its last geometry')
@@ -90,7 +91,8 @@ def main():
     out = Path(a.output); out.mkdir(parents=True, exist_ok=True)
     common = dict(backend='gpu', xc=a.xc, basis=a.basis, auxbasis=a.auxbasis, grid_level=3, max_cycle=200, threads=a.threads,
                   compute_duty_cycle=1.0, gpu_temperature_limit=a.gpu_temperature_limit,
-                  cpu_temperature_limit=a.cpu_temperature_limit, solvent=a.solvent, solvent_eps=a.solvent_eps)
+                  cpu_temperature_limit=a.cpu_temperature_limit, solvent=a.solvent, solvent_eps=a.solvent_eps,
+                  solvent_radii=a.solvent_radii, solvent_vdw_scale=a.solvent_vdw_scale)
     opt_settings = Settings(density_fitting=True, conv_tol=1e-10, **common)
     eda_settings = Settings(density_fitting=False, conv_tol=1e-9, conv_tol_grad=1e-6, **common)
     summary_path = out / 'summary.json'

@@ -88,3 +88,31 @@ vs Sturm/Gilar T > A > C ≈ G, then update README/VALIDATION. Ask before any fu
   - Our PCM uses modified Bondi ×1.2; matching needs UFF ×1.1 (`pyscf.data.radii.UFF` exists).
   - The main text gives no Cartesians (Table S2 gives R/angles only?), so geometries will likely be re-optimized at
     M06-2X/ACCD/C-PCM.
+
+## 2026-11-29 ~10:00 PST: Shen 2018 check running
+- The ESI is in the repo root (`C8CP05358H_SI.pdf`, gitignored as *.pdf). It has no Cartesians, so the complexes are re-optimized.
+- New: `scripts/build_xb_complexes.py` writes the 24 seeds (`examples/xb/xb_<donor>_<acceptor>`, I2 excluded: ECP not
+  supported) and `examples/xb/shen2018_m062x.csv` (ESI S2/S3/S11; every row closes to ≤ 0.02 kcal/mol).
+  `Settings.solvent_radii` ('bondi' default | 'uff') plus `--solvent-radii/--solvent-vdw-scale` in run_hplc_stage.py.
+  Defaults are unchanged; 46/46 tests pass.
+- Queue: `runs/queue_xb_shen2018.sh` → `runs/xb_shen2018_{gas,water}_m062x_accd/`, log `runs/xb_shen2018.log`.
+  Plain background shell (not systemd): rerun the script to resume; finished cases are skipped. ~1 min per case
+  (pilot ClF···H2O gas: total −6.06 vs paper −6.49).
+
+## 2026-11-29 ~10:50 PST: Shen queue resumed as a systemd user unit
+- The first launch died at 09:50:54 when its terminal closed, during the xb_Br2_pyridine optimization. 6/24 gas cases had finished.
+- It now runs as `xb-shen2018.service` (`systemctl --user status xb-shen2018`), with output appended to `runs/xb_shen2018.log`.
+  Closing a terminal no longer kills it. Logging out still does (Linger=no); `sudo loginctl enable-linger zyliu` would fix that.
+- `comparison.json` in reports/xb_shen2018_2026-11-29 is from the pilot: Br2_H2O is listed as "failed" with status
+  "converged", so the compare script's status check needs fixing before the final comparison.
+- User (10:55): continue on my own. After the Shen run and write-up, start option 2 (DEA/BA/DBA off-centre, xTB screen
+  of 8 seeds each, best 2 → 6 DFT cases, option 1 protocol). When it is done, commit and push ([skip ci]), then stop and ask.
+
+## 2026-11-29 12:10 PST: Shen check done and written up; option 2 launching
+- The queue finished 11:54: gas 24/24, water 23/24. Cl2···pyridine (water) was skipped by the topology check: N–Cl 1.78 Å, ion-pair-like, same as the paper.
+- Gas MAD ≤ 0.38 kcal/mol per term. Water: ele/Pauli/corrdisp/total ≤ 0.62 MAD, but pol is less negative and desol more
+  negative by up to 8–9 kcal/mol for strong CT complexes; their sum agrees (MAD 0.52). The cause is unresolved, and it is a
+  method question for the user later.
+- Docs: `reports/xb_shen2018_2026-11-29/README.md`, VALIDATION.md section, README §3.3 + Key finding 6 + open direction 4.
+- Option 2: unit `hplc-reagents-offcentre`, queue `runs/queue_hplc_patch_reagents_offcentre.sh`, log
+  `runs/hplc_patch_reagents_offcentre.log`, output `runs/hplc_patch_reagents_offcentre_cpcm_def2svp/`. Resumable.

@@ -28,6 +28,7 @@ class Settings:
     solvent_eps: float = 78.3553
     solvent_lebedev_order: int = 29
     solvent_vdw_scale: float = 1.2
+    solvent_radii: str = "bondi"
     solvent_monomer_cavity: str = "complex"
     cpu_core_limit: int = 0
     compute_duty_cycle: float = 1.0

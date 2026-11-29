@@ -16,6 +16,11 @@ axis (the chains stand at 4.39 A, the hollow is r < 2.5 A) and 3-10 A above the 
 atom ... patch C pairs within 4.5 A (ties: clearance), so the base, not only the backbone, touches the chains; kept
 placements' base centroids are >= 3 A apart. Seeds only. base_ring_centroid() and lateral_position() are also used
 by screen_hplc_patch.py --off-centre.
+
+--reagents (option 2, 2026-11-29): the same off-centre docking for ion-pair reagents (patch_<reagent>_off_<k>). The
+anchor is the reagent N instead of the base-ring centroid (the hollow test of the retention fit and splay check uses
+the N: r < 2.5 A, h < 8 A); contacts are reagent-C ... patch-C pairs within 4.5 A, as in build_hplc_patch.dock. Kept
+placements' N are >= 3 A apart.
 """
 import argparse
 import json
@@ -95,7 +100,14 @@ def base_ring_centroid(symbols, coords, meta):
     return coords[base_ring_atoms(symbols, meta['bonds'], guest)].mean(0)
 
 
-def dock_offcentre(ps, pc, gs, gc, ring, trials, keep, rng, r_min, r_max):
+def guest_anchor(symbols, coords, meta):
+    """Base-ring centroid for residue guests, the (first) N for ion-pair reagents."""
+    if meta.get('placement', {}).get('reagent', '').startswith('residue_'): return base_ring_centroid(symbols, coords, meta)
+    return coords[next(i for i in meta['fragments'][1]['atoms'] if symbols[i] == 'N')]
+
+
+def dock_offcentre(ps, pc, gs, gc, ring, trials, keep, rng, r_min, r_max, contact_atoms=None):
+    contact_atoms = ring if contact_atoms is None else contact_atoms
     p_carbon = [i for i, s in enumerate(ps) if s == 'C']
     heavy_p, heavy_g = np.array([s != 'H' for s in ps]), np.array([s != 'H' for s in gs])
     floor = pc[[i for i in range(len(ps)) if i % CHAIN_ATOMS == 1], 2].max()
@@ -107,7 +119,7 @@ def dock_offcentre(ps, pc, gs, gc, ring, trials, keep, rng, r_min, r_max):
         if g[:, 2].min() < floor: continue
         d = np.linalg.norm(pc[:, None] - g[None], axis=2)
         if d[np.outer(heavy_p, heavy_g)].min() < CLASH or d[np.outer(~heavy_p, ~heavy_g)].min() < HH: continue
-        contacts = int((d[np.ix_(p_carbon, ring)] < CONTACT).sum())
+        contacts = int((d[np.ix_(p_carbon, contact_atoms)] < CONTACT).sum())
         found.append(((contacts, float(d[np.outer(heavy_p, heavy_g)].min())), g))
     kept = []
     for score, g in sorted(found, key=lambda t: t[0], reverse=True):
@@ -119,7 +131,8 @@ def dock_offcentre(ps, pc, gs, gc, ring, trials, keep, rng, r_min, r_max):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument('--bases', nargs='+', default=['A', 'C', 'G', 'U', 'T'])
+    p.add_argument('--bases', nargs='*', default=['A', 'C', 'G', 'U', 'T'])
+    p.add_argument('--reagents', nargs='*', default=[], help='ion-pair reagents (examples/hplc/<name>.xyz), anchored on N')
     p.add_argument('--trials', type=int, default=50000)
     p.add_argument('--keep', type=int, default=8)
     p.add_argument('--r-min', type=float, default=4.5); p.add_argument('--r-max', type=float, default=9.0)
@@ -148,6 +161,26 @@ def main():
             stem.with_suffix('.xyz').write_text(xyz_text(ps + gs, coords, f'{stem.name}; off-centre patch seed; angstrom'))
             stem.with_suffix('.json').write_text(json.dumps(meta, indent=2) + '\n')
             print(f'{stem}: {contacts} base-C contacts, clearance {clearance:.2f} A, base ring r {r:.2f} h {h:.2f} A')
+    for reagent in a.reagents:
+        gs, gc, gm = load(OUT / f'{reagent}.xyz', OUT / f'{reagent}.json')
+        gc = np.asarray(gc, float)
+        n_atom = [gs.index('N')]; carbons = [i for i, s in enumerate(gs) if s == 'C']
+        kept = dock_offcentre(ps, pc, gs, gc, n_atom, a.trials, a.keep, np.random.default_rng(SEED), a.r_min, a.r_max, carbons)
+        if not kept: raise RuntimeError(f'{reagent}: no acceptable off-centre placement')
+        for n, ((contacts, clearance), g) in enumerate(kept):
+            stem = out / f'patch_{reagent}_off_{n}'
+            coords = np.vstack([pc, g])
+            h, r = lateral_position(coords, g[n_atom[0]])
+            meta = complex_metadata(pm, gm, len(ps), f"{pm['identity']} + {gm['identity']}")
+            meta['geometry_provenance'] = 'off-centre reagent seed docked on the constructed patch; not optimized'
+            meta['placement'] = {'reagent': reagent, 'trials': a.trials, 'rng_seed': SEED, 'rank': n,
+                                 'selection': f'reagent N lateral r {a.r_min}-{a.r_max} A, h 3-10 A; most reagent-C...'
+                                              f'patch-C pairs within {CONTACT} A; kept N >= 3 A apart',
+                                 'reagent_carbon_contacts': contacts, 'min_heavy_atom_distance_angstrom': clearance,
+                                 'reagent_N_height_angstrom': h, 'reagent_N_lateral_angstrom': r}
+            stem.with_suffix('.xyz').write_text(xyz_text(ps + gs, coords, f'{stem.name}; off-centre patch seed; angstrom'))
+            stem.with_suffix('.json').write_text(json.dumps(meta, indent=2) + '\n')
+            print(f'{stem}: {contacts} C-C contacts, clearance {clearance:.2f} A, N r {r:.2f} h {h:.2f} A')
 
 
 if __name__ == '__main__':

@@ -1,0 +1,86 @@
+{
+ "identity": "Me2O...Cl2 halogen-bond complex (Shen 2018 set)",
+ "protonation": "neutral closed-shell monomers",
+ "charge": 0,
+ "spin": 0,
+ "bonds": [
+  [
+   0,
+   1,
+   1.0
+  ],
+  [
+   1,
+   2,
+   1.0
+  ],
+  [
+   0,
+   3,
+   1.0
+  ],
+  [
+   0,
+   4,
+   1.0
+  ],
+  [
+   0,
+   5,
+   1.0
+  ],
+  [
+   2,
+   6,
+   1.0
+  ],
+  [
+   2,
+   7,
+   1.0
+  ],
+  [
+   2,
+   8,
+   1.0
+  ],
+  [
+   9,
+   10,
+   1.0
+  ]
+ ],
+ "fragments": [
+  {
+   "name": "Me2O",
+   "atoms": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ],
+   "charge": 0,
+   "spin": 0
+  },
+  {
+   "name": "Cl2",
+   "atoms": [
+    9,
+    10
+   ],
+   "charge": 0,
+   "spin": 0
+  }
+ ],
+ "xb_atoms": {
+  "acceptor": 1,
+  "halogen": 9,
+  "outer": 10
+ },
+ "geometry_provenance": "RDKit ETKDG/MMFF94 acceptor; Cl2 at 1.99 A; Y...X = ESI Table S2 gas R 2.628 A on the lone-pair axis; not quantum-optimized"
+}

@@ -8,6 +8,7 @@ atoms an element-0 sphere; GPU4PySCF drops them) so CPU and GPU match.
 """
 import numpy as np
 from pyscf import gto
+from pyscf.data import radii
 
 MODELS = {'cpcm': 'C-PCM', 'iefpcm': 'IEF-PCM'}
 
@@ -40,6 +41,10 @@ def attach(mf, settings, cavity_mol=None):
     pcm.eps = settings.solvent_eps
     pcm.lebedev_order = settings.solvent_lebedev_order
     pcm.vdw_scale = settings.solvent_vdw_scale
+    if settings.solvent_radii == 'uff':  # Gaussian-style UFF radii (bohr) x scale, e.g. G09 default alpha 1.1
+        pcm.radii_table = settings.solvent_vdw_scale * radii.UFF
+    elif settings.solvent_radii != 'bondi':
+        raise ValueError('solvent_radii must be bondi or uff')
     pcm.build()
     if cavity_mol is not None:
         reproduced = surface_nuclear_potential(cavity_mol, pcm.surface, cavity_mol.atom_charges())
@@ -59,7 +64,8 @@ def describe(settings):
     if settings.solvent == 'none':
         return None
     return {'model': MODELS[settings.solvent], 'eps': settings.solvent_eps, 'lebedev_order': settings.solvent_lebedev_order,
-            'radii': f'modified Bondi x {settings.solvent_vdw_scale} (PySCF/GPU4PySCF table), no probe',
+            'radii': (f'UFF x {settings.solvent_vdw_scale} (PySCF table, = Gaussian UFF), no probe' if settings.solvent_radii == 'uff'
+                      else f'modified Bondi x {settings.solvent_vdw_scale} (PySCF/GPU4PySCF table), no probe'),
             'surface_discretization': 'SWIG', 'energy': 'electrostatic solvation 0.5 q.V only; no cavitation/dispersion terms',
             'monomer_cavity': ('supermolecule cavity (complex atoms), monomer nuclei only' if settings.solvent_monomer_cavity == 'complex'
                                else 'diagnostic: monomer own cavity (GPU4PySCF drops ghost atoms)')}

@@ -22,8 +22,9 @@ optimization).
 - **Reagents.** The reagent series is reproduced only partly (ρ 0.45–0.7). No EDA descriptor predicts the published
   elution % acetonitrile better than the reagents' logD.
 
-All application results are exploratory. They come from small models with 5 placements per complex and have no
-external validation of the solvated decomposition.
+All application results are exploratory. They come from small models with 5 placements per complex. The solvated
+decomposition has one external check (Shen 2018 halogen bonds, §3.3): totals agree, but the polarization/desolvation
+split does not.
 
 ## Key findings
 
@@ -34,6 +35,7 @@ external validation of the solvated decomposition.
 | 3 | The ion-pair energy per phosphate is almost base-independent; the reagent holds the residue "at arm's length" | [§4.2](#42-ion-pairs-and-ternary-complexes) |
 | 4 | Reagent order on the C8 patch: ρ = 0.7 (n = 5), 0.45 (n = 8); logD explains elution better than any EDA descriptor | [§4.3–4.4](#43-reagents-on-the-c8-patch) |
 | 5 | Base order on the C8 patch, C < U < G < A, matches measured NTP retention (the silanol model inverted it), but only through bases inserted into the patch's central hollow; on the flat chain surface the order is lost, and dT does not reproduce T > A | [§4.5](#45-rna-bases-on-the-c8-patch-vs-nucleotide-retention) |
+| 6 | External check of the solvated EDA (Shen 2018, 24 halogen bonds): gas terms ≤ 0.4 kcal/mol MAD; in water the totals agree (0.6) but the polarization/desolvation split differs by up to 9 kcal/mol | [§3.3](#33-solvated-decomposition) |
 
 ## Contents
 
@@ -74,7 +76,7 @@ The project does not claim to be a port of GAMESS or XEDA. It also does not pred
 | Geometry optimization (geomeTRIC), frozen atoms and constraints | Tested on CPU and GPU (water, water dimer) |
 | Machine-readable results | Settings, units, convergence, versions, hardware, timing, chemical metadata, XYZ trajectories |
 | Complete gas-phase GKS-EDA (six terms) | Restricted and unrestricted, CPU and GPU; matches the published benchmark |
-| GKS-EDA(sol) with C-PCM / IEF-PCM | CPU and GPU; internal checks pass; external validation pending |
+| GKS-EDA(sol) with C-PCM / IEF-PCM | CPU and GPU; internal checks pass; external check (Shen 2018): totals ≤ 0.6 kcal/mol MAD, pol/desol split differs |
 | Three-body decomposition, SMD-CDS nonpolar term, buried SASA | Analysis scripts for the HPLC study |
 | Thermal and workload guards | GPU/CPU temperature cooldowns and duty-cycle pacing, recorded in each result |
 
@@ -171,8 +173,15 @@ Internal checks pass:
 - CPU/GPU agreement for C-PCM and IEF-PCM, ≤ 9.6 × 10⁻⁹ Eh
 - PCM analytic gradients against finite differences
 
-No external validation exists: the XEDA II BH₃–NH₃ example differs strongly and depends on unknown cavity radii.
-Solvated results therefore report `scientifically_validated: false`.
+External check (2026-11-29, `reports/xb_shen2018_2026-11-29/`): Shen, Su & Wu 2018 halogen bonds, 24 complexes
+re-optimized at M06-2X/aug-cc-pVDZ, gas and C-PCM water (UFF ×1.1), against ESI Tables S2/S3/S11.
+- Gas: per-term MAD ≤ 0.38 kcal/mol (max 1.2), R within 0.004 Å.
+- Water (23/24): electrostatics, Pauli, corr+disp and total MAD ≤ 0.62 kcal/mol. Polarization is less negative and
+  desolvation more negative than in the reference, by up to 8–9 kcal/mol for strong charge-transfer complexes, while
+  their sum agrees (MAD 0.52). The cause of this partition difference is not identified.
+
+The XEDA II BH₃–NH₃ example differs strongly and depends on unknown cavity radii. Because the pol/desol split is not
+validated, solvated results still report `scientifically_validated: false`.
 
 ### 3.4 Performance and hardware limits
 
@@ -385,9 +394,8 @@ Open directions:
    larger chain model (beyond the 16 GB GPU) would be needed to test enclosure on a realistic phase.
 2. Re-sample DEA/BA/DBA away from the patch's central hollow.
 3. Phosphorothioate vs phosphate ion pairs, and HFIP pairing with each reagent.
-4. External validation of GKS-EDA(sol): Shen, Su & Wu 2018 report gas and water GKS-EDA for small halogen-bond
-   complexes, but at ωB97X-D, which needs range-separated hybrid support in `eda`; a matched XEDA run remains the
-   alternative.
+4. Resolve the polarization/desolvation partition difference found in the Shen 2018 check (§3.3), and add ECP
+   support so the I2 complexes can be included.
 
 ## 7. Reproducing the results
 
@@ -809,7 +817,7 @@ reported with each result because these choices affect comparison with published
     [DOI: 10.1016/S0021-9673(02)00306-0](https://doi.org/10.1016/S0021-9673(02)00306-0). Homo-oligonucleotide retention coefficients.
 40. **Shen, D.; Su, P.; Wu, W. (2018).** “What kind of neutral halogen bonds can be modulated by solvent effects?”
     *Physical Chemistry Chemical Physics* **20**, 26126–26139. [DOI: 10.1039/C8CP05358H](https://doi.org/10.1039/C8CP05358H).
-    Candidate external GKS-EDA(sol) benchmark.
+    External GKS-EDA(sol) check, §3.3 (ESI Tables S2/S3/S11).
 
 ### Project terms
 
