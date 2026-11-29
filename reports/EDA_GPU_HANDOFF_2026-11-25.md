@@ -48,3 +48,11 @@ vs Sturm/Gilar T > A > C ≈ G, then update README/VALIDATION. Ask before any fu
 - Relaunched `hplc-patch-offcentre` with the command above. Screen reused, A_off_3 skipped; restarted on
   `patch_residue_C_off_7` (DFT opt from the xTB geometry). 14 off-centre DFT cases + centred dT left, ~45 h, done ~11-28.
 - GPU 48 °C, power limit 320 W (default; the reboot cleared any manual cap — re-apply with sudo if wanted).
+
+## FINISHED 2026-11-28 18:30 PST
+- Queue done: all 15 off-centre DFT cases and 5 centred dT cases converged; nonpolar.json, analysis.json and
+  summary.json are written in both run dirs. Group totals (kcal/mol): centred A −11.58, C −7.50, G −10.61, T −9.84,
+  U −10.83; off-centre A −9.44, C −8.36, G −9.81, T −8.13, U −7.32.
+- The log has about 19k "Basis not found" warnings from the nonpolar step. Those values were still produced; check this
+  is the same harmless warning as in earlier campaigns.
+- Next (analysis only, no runs): see "Next" above. Plan board updated (h06 done).
