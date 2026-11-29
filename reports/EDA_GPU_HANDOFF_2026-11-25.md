@@ -116,3 +116,32 @@ vs Sturm/Gilar T > A > C ≈ G, then update README/VALIDATION. Ask before any fu
 - Docs: `reports/xb_shen2018_2026-11-29/README.md`, VALIDATION.md section, README §3.3 + Key finding 6 + open direction 4.
 - Option 2: unit `hplc-reagents-offcentre`, queue `runs/queue_hplc_patch_reagents_offcentre.sh`, log
   `runs/hplc_patch_reagents_offcentre.log`, output `runs/hplc_patch_reagents_offcentre_cpcm_def2svp/`. Resumable.
+
+## 2026-11-29 ~12:55 PST: handoff, window closing while option 2 runs
+**Running:** systemd user unit `hplc-reagents-offcentre`, which survives window close but not logout or reboot (Linger=no).
+- Check: `systemctl --user status hplc-reagents-offcentre`; `grep -E "optimizing|total=|FAILED" runs/hplc_patch_reagents_offcentre.log`.
+- Started ~12:15; case 1 of 6 (DEA off_2) was in GKS-EDA at 12:50, ~35–40 min per case → expected done ~16:00–17:00
+  (DBA may be slower).
+- If the unit died (reboot/logout), resume with
+  `systemd-run --user --unit=hplc-reagents-offcentre --working-directory=$PWD bash -c 'runs/queue_hplc_patch_reagents_offcentre.sh >> runs/hplc_patch_reagents_offcentre.log 2>&1'`.
+  Finished stages and cases are skipped.
+
+**Option 2 setup:** `examples/hplc/patch_reagents_offcentre/` (8 seeds each for DEA/BA/DBA, reagent N r 4.5–9 Å).
+- The xTB screen (`runs/hplc_patch_reagents_offcentre_cpcm_def2svp/screen/selection.json`) dropped DEA off_6 and BA off_0,
+  the lowest-dE_xTB seeds of each, because their N slid to r 2.1 / 1.5 Å.
+- DFT picks: DEA off_2/off_3, BA off_3/off_7, DBA off_7/off_1.
+- The queue ends with `nonpolar_hplc.py` and `analyze_hplc.py` → `nonpolar.json`, `analysis.json` in the run dir.
+
+**To do when it finishes (approved by the user; no new runs after this):**
+1. Check convergence, closures, topology, and whether any optimized reagent N moved within 2.5 Å of the axis below
+   h 8 Å (the inserted criterion of `reports/hplc_patch_extended_2026-11-11/check_patch_cases.py` and the splay check).
+   Also check alkyl atoms reaching into the hollow.
+2. Compare off-centre vs centred Boltzmann EDA for DEA/BA/DBA. The centred cases are in `runs/hplc_patch_extended_cpcm_def2svp`
+   (DEA, BA) and `runs/hplc_patch_cpcm_def2svp` + `runs/hplc_patch_sampling_cpcm_def2svp` (DBA). Redo the reagent ranking vs Donegan
+   2022 (`scripts/fit_patch_retention.py`, `examples/hplc/donegan2022_table4.csv`), with off-centre values replacing the inserted ones.
+3. Archive to `reports/hplc_patch_reagents_offcentre_<date>/`. Update the README (§4.3–4.4, Key finding 4, open direction 2) and
+   VALIDATION.md, the plan board (h07 → done; status/current), and this handoff.
+4. Commit and push with `[skip ci]` (the user approved push). Then stop and ask before any further run.
+
+**Already done today:** the Shen 2018 check, committed fa78b2a (not pushed; it goes out with the option 2 push).
+Open question for the user: the pol/desol partition difference in water.
