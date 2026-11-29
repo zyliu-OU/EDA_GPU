@@ -56,3 +56,12 @@ vs Sturm/Gilar T > A > C ≈ G, then update README/VALIDATION. Ask before any fu
 - The log has about 19k "Basis not found" warnings from the nonpolar step. Those values were still produced; check this
   is the same harmless warning as in earlier campaigns.
 - Next (analysis only, no runs): see "Next" above. Plan board updated (h06 done).
+
+## 2026-11-29: paused for a reboot (user request), nothing running
+- The user approved the post-queue analysis (no new runs), to be done after the reboot. Estimate ~2–3 h of work, CPU only:
+  1. Hollow check (`check_base_hollow.py`) on the 20 new optimized geometries (~20 min).
+  2. Check the "Basis not found" warnings from the nonpolar step (~15 min).
+  3. Boltzmann comparison (centred / off-centre / pooled) + dT vs T > A > C ≈ G; `analyze_hplc.py` `_off_<k>` grouping
+     is untested (~1 h).
+  4. README/VALIDATION + figures, commit (~1 h).
+- If many off-centre cases slid into the hollow, stop and ask before proposing any run.
