@@ -1,0 +1,16 @@
+| placement | base h | base r | P h | P r | min guest h | inserted |
+| patch_residue_A_off_3 | 2.26 | 7.72 | 6.51 | 6.56 | 0.19 |  |
+| patch_residue_A_off_4 | 4.00 | 2.47 | 7.30 | 7.47 | 1.99 | yes |
+| patch_residue_A_off_6 | 4.47 | 7.59 | 9.82 | 7.62 | 2.42 |  |
+| patch_residue_C_off_2 | 4.05 | 5.34 | 9.23 | 7.67 | 2.52 |  |
+| patch_residue_C_off_5 | 2.28 | 5.94 | 7.33 | 9.41 | 0.23 |  |
+| patch_residue_C_off_7 | 1.64 | 6.58 | 6.98 | 5.31 | -0.19 |  |
+| patch_residue_G_off_0 | 2.61 | 4.27 | 9.04 | 5.87 | -0.13 |  |
+| patch_residue_G_off_3 | 2.25 | 7.16 | 7.10 | 5.30 | -0.93 |  |
+| patch_residue_G_off_4 | 2.82 | 6.46 | 8.87 | 8.17 | 0.04 |  |
+| patch_residue_T_off_0 | 4.34 | 5.22 | 9.83 | 6.41 | 2.63 |  |
+| patch_residue_T_off_2 | 2.97 | 5.62 | 7.02 | 5.46 | 0.88 |  |
+| patch_residue_T_off_3 | 2.48 | 6.74 | 6.44 | 4.19 | -0.22 |  |
+| patch_residue_U_off_0 | 2.06 | 1.63 | 6.92 | 4.67 | 0.07 | yes |
+| patch_residue_U_off_1 | 0.72 | 7.09 | 4.86 | 5.37 | -1.52 |  |
+| patch_residue_U_off_6 | 3.65 | 6.76 | 7.45 | 4.27 | 1.33 |  |

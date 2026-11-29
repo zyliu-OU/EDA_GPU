@@ -1,0 +1,111 @@
+
+## centred
+| descriptor | A | C | G | T | U |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| total | -11.52 | -8.25 | -10.61 | -9.84 | -9.64 |
+| total/best | -11.58 | -7.50 | -10.61 | -9.84 | -10.83 |
+| eda_plus_cds | -15.87 | -12.10 | -13.84 | -13.05 | -14.35 |
+| electrostatic | -14.04 | -13.24 | -16.71 | -13.66 | -14.62 |
+| generalized_correlation | -32.82 | -29.51 | -34.79 | -30.22 | -32.34 |
+| desolvation | 2.90 | 3.08 | 4.35 | 2.58 | 3.73 |
+| n | 5 | 5 | 5 | 5 | 5 |
+| Boltzmann weight on inserted | 1.00 | 0.45 | 0.99 | 1.00 | 0.88 |
+  total|maurer                 rho -1.00  p 0.042  weak->strong CUGA
+  total|sturm                  rho +0.00  p 0.542  weak->strong CTGA
+  total/best|maurer            rho -0.80  p 0.167  weak->strong CGUA
+  total/best|sturm             rho +0.00  p 0.542  weak->strong CTGA
+  eda_plus_cds|maurer          rho -0.80  p 0.167  weak->strong CGUA
+  eda_plus_cds|sturm           rho +0.00  p 0.542  weak->strong CTGA
+  eda_plus_cds/best|maurer     rho -0.80  p 0.167  weak->strong CGUA
+  eda_plus_cds/best|sturm      rho +0.00  p 0.542  weak->strong CTGA
+  bootstrap: {'maurer_exact': 0.492, 'T_gt_A': 0.234, 'A_gt_C': 0.974, 'A_gt_G': 0.692, 'purines_gt_pyrimidines': 0.731, 'T_gt_U': 0.476}
+
+## offcentre
+| descriptor | A | C | G | T | U |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| total | -9.43 | -8.36 | -9.68 | -8.12 | -8.02 |
+| total/best | -9.44 | -8.36 | -9.81 | -8.13 | -7.32 |
+| eda_plus_cds | -11.83 | -11.87 | -13.00 | -11.22 | -12.18 |
+| electrostatic | -12.53 | -15.30 | -15.35 | -12.93 | -13.91 |
+| generalized_correlation | -27.64 | -31.03 | -32.19 | -28.25 | -29.40 |
+| desolvation | 3.24 | 3.51 | 3.32 | 3.40 | 3.85 |
+| n | 3 | 3 | 3 | 3 | 3 |
+| Boltzmann weight on inserted | 0.99 | 0.00 | 0.00 | 0.00 | 0.66 |
+  total|maurer                 rho -0.60  p 0.208  weak->strong UCAG
+  total|sturm                  rho +0.80  p 0.958  weak->strong TCAG
+  total/best|maurer            rho -0.60  p 0.208  weak->strong UCAG
+  total/best|sturm             rho +0.80  p 0.958  weak->strong TCAG
+  eda_plus_cds|maurer          rho +0.20  p 0.625  weak->strong ACUG
+  eda_plus_cds|sturm           rho +1.00  p 1.000  weak->strong TACG
+  eda_plus_cds/best|maurer     rho +0.00  p 0.542  weak->strong UACG
+  eda_plus_cds/best|sturm      rho +1.00  p 1.000  weak->strong TACG
+  bootstrap: {'maurer_exact': 0.011, 'T_gt_A': 0.23, 'A_gt_C': 0.795, 'A_gt_G': 0.297, 'purines_gt_pyrimidines': 0.507, 'T_gt_U': 0.529}
+
+## pooled
+| descriptor | A | C | G | T | U |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| total | -11.52 | -8.26 | -10.61 | -9.82 | -9.57 |
+| total/best | -11.58 | -7.50 | -10.61 | -9.84 | -10.83 |
+| eda_plus_cds | -15.86 | -12.07 | -13.84 | -13.03 | -14.25 |
+| electrostatic | -14.03 | -13.50 | -16.71 | -13.65 | -14.59 |
+| generalized_correlation | -32.80 | -29.70 | -34.79 | -30.20 | -32.21 |
+| desolvation | 2.90 | 3.14 | 4.35 | 2.58 | 3.73 |
+| n | 8 | 8 | 8 | 8 | 8 |
+| Boltzmann weight on inserted | 1.00 | 0.39 | 0.99 | 0.99 | 0.87 |
+  total|maurer                 rho -1.00  p 0.042  weak->strong CUGA
+  total|sturm                  rho +0.00  p 0.542  weak->strong CTGA
+  total/best|maurer            rho -0.80  p 0.167  weak->strong CGUA
+  total/best|sturm             rho +0.00  p 0.542  weak->strong CTGA
+  eda_plus_cds|maurer          rho -0.80  p 0.167  weak->strong CGUA
+  eda_plus_cds|sturm           rho +0.00  p 0.542  weak->strong CTGA
+  eda_plus_cds/best|maurer     rho -0.80  p 0.167  weak->strong CGUA
+  eda_plus_cds/best|sturm      rho +0.00  p 0.542  weak->strong CTGA
+  bootstrap: {'maurer_exact': 0.498, 'T_gt_A': 0.234, 'A_gt_C': 0.99, 'A_gt_G': 0.686, 'purines_gt_pyrimidines': 0.751, 'T_gt_U': 0.434}
+
+## pooled_inserted
+| descriptor | A | C | G | T | U |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| total | -11.52 | -9.17 | -10.63 | -9.84 | -9.63 |
+| total/best | -11.58 | -9.34 | -10.61 | -9.84 | -10.83 |
+| eda_plus_cds | -15.86 | -12.67 | -13.86 | -13.05 | -14.39 |
+| electrostatic | -14.03 | -11.19 | -16.75 | -13.66 | -14.77 |
+| generalized_correlation | -32.80 | -27.72 | -34.84 | -30.22 | -32.36 |
+| desolvation | 2.90 | 1.99 | 4.35 | 2.58 | 3.93 |
+| n | 4 | 4 | 4 | 3 | 5 |
+| Boltzmann weight on inserted | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 |
+  total|maurer                 rho -1.00  p 0.042  weak->strong CUGA
+  total|sturm                  rho +0.00  p 0.542  weak->strong CTGA
+  total/best|maurer            rho -0.80  p 0.167  weak->strong CGUA
+  total/best|sturm             rho +0.00  p 0.542  weak->strong CTGA
+  eda_plus_cds|maurer          rho -0.80  p 0.167  weak->strong CGUA
+  eda_plus_cds|sturm           rho +0.00  p 0.542  weak->strong CTGA
+  eda_plus_cds/best|maurer     rho -0.80  p 0.167  weak->strong CGUA
+  eda_plus_cds/best|sturm      rho +0.00  p 0.542  weak->strong CTGA
+
+## pooled_flat
+| descriptor | A | C | G | T | U |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| total | -7.42 | -7.68 | -8.66 | -8.11 | -9.14 |
+| total/best | -7.02 | -7.50 | -8.65 | -8.13 | -9.11 |
+| eda_plus_cds | -9.44 | -11.69 | -11.78 | -11.21 | -13.35 |
+| electrostatic | -11.01 | -14.97 | -12.05 | -12.94 | -13.37 |
+| generalized_correlation | -24.81 | -30.97 | -27.85 | -28.23 | -31.22 |
+| desolvation | 2.97 | 3.86 | 3.24 | 3.37 | 2.47 |
+| n | 4 | 4 | 4 | 5 | 3 |
+| Boltzmann weight on inserted | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 |
+  total|maurer                 rho +0.40  p 0.792  weak->strong ACGU
+  total|sturm                  rho +0.40  p 0.792  weak->strong ACTG
+  total/best|maurer            rho +0.40  p 0.792  weak->strong ACGU
+  total/best|sturm             rho +0.40  p 0.792  weak->strong ACTG
+  eda_plus_cds|maurer          rho +0.40  p 0.792  weak->strong ACGU
+  eda_plus_cds|sturm           rho +0.80  p 0.958  weak->strong ATCG
+  eda_plus_cds/best|maurer     rho +0.40  p 0.792  weak->strong ACGU
+  eda_plus_cds/best|sturm      rho +0.80  p 0.958  weak->strong ATCG
+
+# pooled: per base, off-centre Boltzmann weight and lowest relative energy (kcal/mol) of each campaign
+A: w_offcentre 0.003  min dE centred 0.00  offcentre 3.34
+C: w_offcentre 0.127  min dE centred 0.00  offcentre 0.79
+G: w_offcentre 0.000  min dE centred 0.00  offcentre 5.35
+T: w_offcentre 0.009  min dE centred 0.00  offcentre 2.80
+U: w_offcentre 0.046  min dE centred 0.00  offcentre 1.65
+mean EDA total: inserted -9.04 (n 20), flat -7.90 (n 20)

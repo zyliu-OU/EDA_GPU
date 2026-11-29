@@ -65,3 +65,14 @@ vs Sturm/Gilar T > A > C ≈ G, then update README/VALIDATION. Ask before any fu
      is untested (~1 h).
   4. README/VALIDATION + figures, commit (~1 h).
 - If many off-centre cases slid into the hollow, stop and ask before proposing any run.
+
+## 2026-11-29: post-queue analysis done (no runs), `reports/hplc_patch_offcentre_2026-11-29/`
+1. Hollow check: 13/15 off-centre placements stayed flat (A_off_4 at r 2.47 and U_off_0 slid in); centred dT 3/5 inserted.
+2. "Basis not found" warnings are harmless: `src/eda_gpu/cds.py` builds a geometry-only `Mole` (`basis={}`). All CDS
+   values are finite.
+3. `analyze_hplc.py` groups the `_off_<k>` names correctly. Pooled ≈ centred, because off-centre minima are 0.8–5.4 kcal/mol
+   higher. Off-centre alone gives ρ −0.6 vs NTP; the flat-only set gives +0.4 (A weakest). dT (−9.84) ≈ U; T > A is not
+   reproduced (bootstrap 23 %).
+4. README §4.5 (Figure 8), Key finding 5, Discussion/Conclusions/Open directions, and docs/VALIDATION.md are updated.
+   The figure needs a Python with matplotlib: `.env` has none, so it was made with `/home/zyliu/anaconda3/bin/python`.
+- Next: nothing queued. Ask before any run (memory `no-new-runs-after-bases`).

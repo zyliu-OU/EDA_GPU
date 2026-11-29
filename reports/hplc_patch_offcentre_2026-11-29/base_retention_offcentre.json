@@ -1,0 +1,790 @@
+{
+ "campaign": "runs/hplc_patch_bases_offcentre_cpcm_def2svp",
+ "data": "examples/hplc/maurer2025_fig9_ntp.csv",
+ "retention_order_low_to_high": "CUGA",
+ "note": "expected sign for energies: negative rho (stronger binding = more retained); for buried SASA / contacts: positive",
+ "bases": {
+  "C": {
+   "model": "residue_C",
+   "retention_time_min": 1.5,
+   "n_placements": 3,
+   "selected": "patch_residue_C_off_7",
+   "weights": {
+    "patch_residue_C_off_2": 0.0001627680162227651,
+    "patch_residue_C_off_5": 0.0009086280505412056,
+    "patch_residue_C_off_7": 0.9989286039332361
+   },
+   "relative_energy_kcal_mol": {
+    "patch_residue_C_off_2": 5.167720040853593,
+    "patch_residue_C_off_5": 4.148877165857537,
+    "patch_residue_C_off_7": 0.0
+   },
+   "placements": {
+    "patch_residue_C_off_2": {
+     "electrostatic": -10.81952000372352,
+     "exchange": -42.03269046162395,
+     "repulsion": 67.30625758514773,
+     "polarization": -2.6852279100732948,
+     "generalized_correlation": -20.858306295689793,
+     "desolvation": 2.8438641619831846,
+     "total": -6.245622747293139,
+     "pauli": 25.273567123523783,
+     "eda_plus_cds": -8.326899455271601,
+     "cds_water": -2.0812767079784606,
+     "buried_np_A2": 256.0810346711464,
+     "base_contacts": 33,
+     "backbone_contacts": 15
+    },
+    "patch_residue_C_off_5": {
+     "electrostatic": -10.550877344264817,
+     "exchange": -43.791606155814954,
+     "repulsion": 69.8254763578265,
+     "polarization": -1.5069163229502642,
+     "generalized_correlation": -22.944581299711583,
+     "desolvation": 2.0378667346591817,
+     "total": -6.9306380328124275,
+     "pauli": 26.03387020201155,
+     "eda_plus_cds": -8.855054958593417,
+     "cds_water": -1.9244169257809887,
+     "buried_np_A2": 237.84906350542553,
+     "base_contacts": 28,
+     "backbone_contacts": 27
+    },
+    "patch_residue_C_off_7": {
+     "electrostatic": -15.308149460506245,
+     "exchange": -62.97338078379824,
+     "repulsion": 99.82096363417168,
+     "polarization": -2.3793046081763563,
+     "generalized_correlation": -31.034756251896635,
+     "desolvation": 3.512951261353135,
+     "total": -8.361675985518701,
+     "pauli": 36.847582850373435,
+     "eda_plus_cds": -11.868326622739847,
+     "cds_water": -3.5066506372211457,
+     "buried_np_A2": 280.4673858452494,
+     "base_contacts": 21,
+     "backbone_contacts": 48
+    }
+   },
+   "descriptors": {
+    "electrostatic/best": -15.308149460506245,
+    "electrostatic/boltzmann": -15.303096264305132,
+    "electrostatic/min": -15.308149460506245,
+    "electrostatic/mean": -12.226182269498194,
+    "exchange/best": -62.97338078379824,
+    "exchange/boltzmann": -62.95254321069003,
+    "exchange/min": -62.97338078379824,
+    "exchange/mean": -49.59922580041238,
+    "repulsion/best": 99.82096363417168,
+    "repulsion/boltzmann": 99.78841653884108,
+    "repulsion/min": 67.30625758514773,
+    "repulsion/mean": 78.9842325257153,
+    "polarization/best": -2.3793046081763563,
+    "polarization/boltzmann": -2.3785617262384027,
+    "polarization/min": -2.6852279100732948,
+    "polarization/mean": -2.1904829470666383,
+    "generalized_correlation/best": -31.034756251896635,
+    "generalized_correlation/boltzmann": -31.025748891429735,
+    "generalized_correlation/min": -31.034756251896635,
+    "generalized_correlation/mean": -24.94588128243267,
+    "desolvation/best": 3.512951261353135,
+    "desolvation/boltzmann": 3.511502052195417,
+    "desolvation/min": 2.0378667346591817,
+    "desolvation/mean": 2.7982273859985,
+    "total/best": -8.361675985518701,
+    "total/boltzmann": -8.360031278505677,
+    "total/min": -8.361675985518701,
+    "total/mean": -7.179312255208089,
+    "pauli/best": 36.847582850373435,
+    "pauli/boltzmann": 36.83587332815105,
+    "pauli/min": 25.273567123523783,
+    "pauli/mean": 29.38500672530292,
+    "eda_plus_cds/best": -11.868326622739847,
+    "eda_plus_cds/boltzmann": -11.865012248507258,
+    "eda_plus_cds/min": -11.868326622739847,
+    "eda_plus_cds/mean": -9.683427012201621,
+    "cds_water/best": -3.5066506372211457,
+    "cds_water/boltzmann": -3.504980970001581,
+    "cds_water/min": -3.5066506372211457,
+    "cds_water/mean": -2.504114756993532,
+    "buried_np_A2/best": 280.4673858452494,
+    "buried_np_A2/boltzmann": 280.42469232410093,
+    "buried_np_A2/min": 237.84906350542553,
+    "buried_np_A2/mean": 258.13249467394047,
+    "base_contacts/best": 21,
+    "base_contacts/boltzmann": 21.008313612548463,
+    "base_contacts/min": 21.0,
+    "base_contacts/mean": 27.333333333333332,
+    "backbone_contacts/best": 48,
+    "backbone_contacts/boltzmann": 47.975547466403285,
+    "backbone_contacts/min": 15.0,
+    "backbone_contacts/mean": 30.0
+   }
+  },
+  "U": {
+   "model": "residue_U",
+   "retention_time_min": 1.87,
+   "n_placements": 3,
+   "selected": "patch_residue_U_off_0",
+   "weights": {
+    "patch_residue_U_off_0": 0.6646110308226055,
+    "patch_residue_U_off_1": 0.016863392505029048,
+    "patch_residue_U_off_6": 0.3185255766723654
+   },
+   "relative_energy_kcal_mol": {
+    "patch_residue_U_off_0": 0.0,
+    "patch_residue_U_off_1": 2.1768231875439095,
+    "patch_residue_U_off_6": 0.4357721587969697
+   },
+   "placements": {
+    "patch_residue_U_off_0": {
+     "electrostatic": -13.48071020653301,
+     "exchange": -56.49342685001849,
+     "repulsion": 88.68688311724699,
+     "polarization": -2.2715882278035817,
+     "generalized_correlation": -28.055084673863583,
+     "desolvation": 4.290465959099281,
+     "total": -7.32346089827248,
+     "pauli": 32.193456267228505,
+     "eda_plus_cds": -11.614165378006952,
+     "cds_water": -4.290704479734472,
+     "buried_np_A2": 265.2233310924805,
+     "base_contacts": 51,
+     "backbone_contacts": 28
+    },
+    "patch_residue_U_off_1": {
+     "electrostatic": -13.0730501597471,
+     "exchange": -54.713358361411,
+     "repulsion": 86.30079443463845,
+     "polarization": -2.257981072746432,
+     "generalized_correlation": -27.64035400385982,
+     "desolvation": 3.592020244608504,
+     "total": -7.791928884979426,
+     "pauli": 31.58743607322745,
+     "eda_plus_cds": -11.647403293091802,
+     "cds_water": -3.855474408112375,
+     "buried_np_A2": 305.87305293574843,
+     "base_contacts": 23,
+     "backbone_contacts": 44
+    },
+    "patch_residue_U_off_6": {
+     "electrostatic": -14.835253418839681,
+     "exchange": -62.65644758511694,
+     "repulsion": 99.11843832512398,
+     "polarization": -1.7294671197611013,
+     "generalized_correlation": -32.31284287192416,
+     "desolvation": 2.943206039788975,
+     "total": -9.472366548195966,
+     "pauli": 36.46199074000703,
+     "eda_plus_cds": -13.389640327373,
+     "cds_water": -3.917273779177034,
+     "buried_np_A2": 335.08371232852005,
+     "base_contacts": 27,
+     "backbone_contacts": 48
+    }
+   },
+   "descriptors": {
+    "electrostatic/best": -13.48071020653301,
+    "electrostatic/boltzmann": -13.905292332983059,
+    "electrostatic/min": -14.835253418839681,
+    "electrostatic/mean": -13.796337928373262,
+    "exchange/best": -56.49342685001849,
+    "exchange/boltzmann": -58.42648859010025,
+    "exchange/min": -62.65644758511694,
+    "exchange/mean": -57.95441093218215,
+    "repulsion/best": 88.68688311724699,
+    "repulsion/boltzmann": 91.96936270541899,
+    "repulsion/min": 86.30079443463845,
+    "repulsion/mean": 91.36870529233647,
+    "polarization/best": -2.2715882278035817,
+    "polarization/boltzmann": -2.0986793264414834,
+    "polarization/min": -2.2715882278035817,
+    "polarization/mean": -2.086345473437038,
+    "generalized_correlation/best": -28.055084673863583,
+    "generalized_correlation/boltzmann": -29.404295793160173,
+    "generalized_correlation/min": -32.31284287192416,
+    "generalized_correlation/mean": -29.33609384988252,
+    "desolvation/best": 4.290465959099281,
+    "desolvation/boltzmann": 3.849551052146488,
+    "desolvation/min": 2.943206039788975,
+    "desolvation/mean": 3.608564081165587,
+    "total/best": -7.32346089827248,
+    "total/boltzmann": -8.015842269164743,
+    "total/min": -9.472366548195966,
+    "total/mean": -8.19591877714929,
+    "pauli/best": 32.193456267228505,
+    "pauli/boltzmann": 33.542874115318746,
+    "pauli/min": 31.58743607322745,
+    "pauli/mean": 33.41429436015433,
+    "eda_plus_cds/best": -11.614165378006952,
+    "eda_plus_cds/boltzmann": -12.180260064129236,
+    "eda_plus_cds/min": -13.389640327373,
+    "eda_plus_cds/mean": -12.21706966615725,
+    "cds_water/best": -4.290704479734472,
+    "cds_water/boltzmann": -4.164417794964494,
+    "cds_water/min": -4.290704479734472,
+    "cds_water/mean": -4.02115088900796,
+    "buried_np_A2/best": 265.2233310924805,
+    "buried_np_A2/boltzmann": 288.1611415269046,
+    "buried_np_A2/min": 265.2233310924805,
+    "buried_np_A2/mean": 302.06003211891635,
+    "base_contacts/best": 51,
+    "base_contacts/boltzmann": 42.883211169722415,
+    "base_contacts/min": 23.0,
+    "base_contacts/mean": 33.666666666666664,
+    "backbone_contacts/best": 28,
+    "backbone_contacts/boltzmann": 34.640325813527774,
+    "backbone_contacts/min": 28.0,
+    "backbone_contacts/mean": 40.0
+   }
+  },
+  "G": {
+   "model": "residue_G",
+   "retention_time_min": 1.99,
+   "n_placements": 3,
+   "selected": "patch_residue_G_off_3",
+   "weights": {
+    "patch_residue_G_off_0": 0.039630659214706696,
+    "patch_residue_G_off_3": 0.94922915308679,
+    "patch_residue_G_off_4": 0.011140187698503102
+   },
+   "relative_energy_kcal_mol": {
+    "patch_residue_G_off_0": 1.8817600130557859,
+    "patch_residue_G_off_3": 0.0,
+    "patch_residue_G_off_4": 2.633649398602682
+   },
+   "placements": {
+    "patch_residue_G_off_0": {
+     "electrostatic": -12.39561635923417,
+     "exchange": -49.18210200692527,
+     "repulsion": 78.4726767184988,
+     "polarization": -2.597089137697672,
+     "generalized_correlation": -24.127686551371728,
+     "desolvation": 2.872016675073623,
+     "total": -6.957800631727655,
+     "pauli": 29.290574711573534,
+     "eda_plus_cds": -9.658580638213913,
+     "cds_water": -2.7007800064862586,
+     "buried_np_A2": 262.05843829337687,
+     "base_contacts": 46,
+     "backbone_contacts": 17
+    },
+    "patch_residue_G_off_3": {
+     "electrostatic": -15.514921002756234,
+     "exchange": -63.55923403808839,
+     "repulsion": 100.67339889520078,
+     "polarization": -2.166019421817908,
+     "generalized_correlation": -32.59606223910578,
+     "desolvation": 3.355881738971457,
+     "total": -9.806956237729098,
+     "pauli": 37.114164857112385,
+     "eda_plus_cds": -13.163236131792951,
+     "cds_water": -3.356279894063853,
+     "buried_np_A2": 349.6305953115798,
+     "base_contacts": 36,
+     "backbone_contacts": 43
+    },
+    "patch_residue_G_off_4": {
+     "electrostatic": -11.636444387772546,
+     "exchange": -48.73037739205334,
+     "repulsion": 77.82326885636485,
+     "polarization": -1.3537272140654475,
+     "generalized_correlation": -26.41083249940583,
+     "desolvation": 1.6672521480365072,
+     "total": -8.640860630444944,
+     "pauli": 29.092891464311506,
+     "eda_plus_cds": -10.885661805814014,
+     "cds_water": -2.2448011753690693,
+     "buried_np_A2": 278.5918550310563,
+     "base_contacts": 45,
+     "backbone_contacts": 22
+    }
+   },
+   "descriptors": {
+    "electrostatic/best": -15.514921002756234,
+    "electrostatic/boltzmann": -15.348093945966783,
+    "electrostatic/min": -15.514921002756234,
+    "electrostatic/mean": -13.182327249920982,
+    "exchange/best": -63.55923403808839,
+    "exchange/boltzmann": -62.82426257168548,
+    "exchange/min": -63.55923403808839,
+    "exchange/mean": -53.82390447902234,
+    "repulsion/best": 100.67339889520078,
+    "repulsion/boltzmann": 99.53901490272766,
+    "repulsion/min": 77.82326885636485,
+    "repulsion/mean": 85.65644815668814,
+    "polarization/best": -2.166019421817908,
+    "polarization/boltzmann": -2.174053911165325,
+    "polarization/min": -2.597089137697672,
+    "polarization/mean": -2.0389452578603424,
+    "generalized_correlation/best": -32.59606223910578,
+    "generalized_correlation/boltzmann": -32.19155030786445,
+    "generalized_correlation/min": -32.59606223910578,
+    "generalized_correlation/mean": -27.711527096627776,
+    "desolvation/best": 3.355881738971457,
+    "desolvation/boltzmann": 3.3178941969219573,
+    "desolvation/min": 1.6672521480365072,
+    "desolvation/mean": 2.631716854027196,
+    "total/best": -9.806956237729098,
+    "total/boltzmann": -9.681051798918437,
+    "total/min": -9.806956237729098,
+    "total/mean": -8.4685391666339,
+    "pauli/best": 37.114164857112385,
+    "pauli/boltzmann": 36.71475233104218,
+    "pauli/min": 29.092891464311506,
+    "pauli/mean": 31.83254367766581,
+    "eda_plus_cds/best": -13.163236131792951,
+    "eda_plus_cds/boltzmann": -12.998971718773271,
+    "eda_plus_cds/min": -13.163236131792951,
+    "eda_plus_cds/mean": -11.23582619194029,
+    "cds_water/best": -3.356279894063853,
+    "cds_water/boltzmann": -3.3179199198548344,
+    "cds_water/min": -3.356279894063853,
+    "cds_water/mean": -2.7672870253063935,
+    "buried_np_A2/best": 349.6305953115798,
+    "buried_np_A2/boltzmann": 345.3686680995043,
+    "buried_np_A2/min": 262.05843829337687,
+    "buried_np_A2/mean": 296.76029621200433,
+    "base_contacts/best": 36,
+    "base_contacts/boltzmann": 36.49656828143359,
+    "base_contacts/min": 36.0,
+    "base_contacts/mean": 42.333333333333336,
+    "backbone_contacts/best": 43,
+    "backbone_contacts/boltzmann": 41.73565891874905,
+    "backbone_contacts/min": 17.0,
+    "backbone_contacts/mean": 27.333333333333332
+   }
+  },
+  "A": {
+   "model": "residue_A",
+   "retention_time_min": 2.82,
+   "n_placements": 3,
+   "selected": "patch_residue_A_off_4",
+   "weights": {
+    "patch_residue_A_off_3": 0.006917033016546494,
+    "patch_residue_A_off_4": 0.9928703415903998,
+    "patch_residue_A_off_6": 0.00021262539305372176
+   },
+   "relative_energy_kcal_mol": {
+    "patch_residue_A_off_3": 2.9426433135836074,
+    "patch_residue_A_off_4": 0.0,
+    "patch_residue_A_off_6": 5.0058003448750545
+   },
+   "placements": {
+    "patch_residue_A_off_3": {
+     "electrostatic": -12.820831416279912,
+     "exchange": -54.51639913641535,
+     "repulsion": 86.51333123126402,
+     "polarization": -1.6101572332331193,
+     "generalized_correlation": -28.197627247432187,
+     "desolvation": 2.67205362513664,
+     "total": -7.9596303259026655,
+     "pauli": 31.996932094848667,
+     "eda_plus_cds": -11.40575473561134,
+     "cds_water": -3.446124409708675,
+     "buried_np_A2": 317.7557344488698,
+     "base_contacts": 33,
+     "backbone_contacts": 36
+    },
+    "patch_residue_A_off_4": {
+     "electrostatic": -12.529593785305583,
+     "exchange": -49.86152619533205,
+     "repulsion": 78.64686525008732,
+     "polarization": -1.3140024811754003,
+     "generalized_correlation": -27.632342346967157,
+     "desolvation": 3.2467710932633076,
+     "total": -9.443828644548063,
+     "pauli": 28.78533905475527,
+     "eda_plus_cds": -11.837368402492757,
+     "cds_water": -2.393539757944694,
+     "buried_np_A2": 295.4335405478695,
+     "base_contacts": 57,
+     "backbone_contacts": 15
+    },
+    "patch_residue_A_off_6": {
+     "electrostatic": -10.2144407246874,
+     "exchange": -44.04216569827355,
+     "repulsion": 70.36234216983763,
+     "polarization": -1.350005764397809,
+     "generalized_correlation": -23.581171254974585,
+     "desolvation": 1.1881119044649635,
+     "total": -7.637329429936977,
+     "pauli": 26.320176471564082,
+     "eda_plus_cds": -9.926321380295622,
+     "cds_water": -2.2889919503586444,
+     "buried_np_A2": 280.41371697075056,
+     "base_contacts": 38,
+     "backbone_contacts": 21
+    }
+   },
+   "descriptors": {
+    "electrostatic/best": -12.529593785305583,
+    "electrostatic/boltzmann": -12.5311160252852,
+    "electrostatic/min": -12.820831416279912,
+    "electrostatic/mean": -11.854955308757631,
+    "exchange/best": -49.86152619533205,
+    "exchange/boltzmann": -49.89248676134034,
+    "exchange/min": -54.51639913641535,
+    "exchange/mean": -49.47336367667365,
+    "repulsion/best": 78.64686525008732,
+    "repulsion/boltzmann": 78.69951635502645,
+    "repulsion/min": 70.36234216983763,
+    "repulsion/mean": 78.50751288372966,
+    "polarization/best": -1.3140024811754003,
+    "polarization/boltzmann": -1.3160586485856371,
+    "polarization/min": -1.6101572332331193,
+    "polarization/mean": -1.424721826268776,
+    "generalized_correlation/best": -27.632342346967157,
+    "generalized_correlation/boltzmann": -27.635391059441663,
+    "generalized_correlation/min": -28.197627247432187,
+    "generalized_correlation/mean": -26.470380283124644,
+    "desolvation/best": 3.2467710932633076,
+    "desolvation/boltzmann": 3.2423580303419075,
+    "desolvation/min": 1.1881119044649635,
+    "desolvation/mean": 2.368978874288304,
+    "total/best": -9.443828644548063,
+    "total/boltzmann": -9.43317828816933,
+    "total/min": -9.443828644548063,
+    "total/mean": -8.3469294667959,
+    "pauli/best": 28.78533905475527,
+    "pauli/boltzmann": 28.80702959368611,
+    "pauli/min": 26.320176471564082,
+    "pauli/mean": 29.034149207056004,
+    "eda_plus_cds/best": -11.837368402492757,
+    "eda_plus_cds/boltzmann": -11.833976579384307,
+    "eda_plus_cds/min": -11.837368402492757,
+    "eda_plus_cds/mean": -11.056481506133238,
+    "cds_water/best": -2.393539757944694,
+    "cds_water/boltzmann": -2.400798291214975,
+    "cds_water/min": -3.446124409708675,
+    "cds_water/mean": -2.709552039337338,
+    "buried_np_A2/best": 295.4335405478695,
+    "buried_np_A2/boltzmann": 295.58475030419277,
+    "buried_np_A2/min": 280.41371697075056,
+    "buried_np_A2/mean": 297.8676639891633,
+    "base_contacts/best": 57,
+    "base_contacts/boltzmann": 56.829951325134864,
+    "base_contacts/min": 33.0,
+    "base_contacts/mean": 42.666666666666664,
+    "backbone_contacts/best": 15,
+    "backbone_contacts/boltzmann": 15.146533445705797,
+    "backbone_contacts/min": 15.0,
+    "backbone_contacts/mean": 24.0
+   }
+  }
+ },
+ "correlations": {
+  "electrostatic/best": {
+   "spearman_rho": 0.39999999999999997,
+   "pearson_r": 0.7638382957423926,
+   "p_one_sided_negative": 0.7916666666666666,
+   "order_weak_to_strong": "AUCG"
+  },
+  "electrostatic/boltzmann": {
+   "spearman_rho": 0.39999999999999997,
+   "pearson_r": 0.851071490173356,
+   "p_one_sided_negative": 0.7916666666666666,
+   "order_weak_to_strong": "AUCG"
+  },
+  "electrostatic/min": {
+   "spearman_rho": 0.39999999999999997,
+   "pearson_r": 0.9009981926723255,
+   "p_one_sided_negative": 0.7916666666666666,
+   "order_weak_to_strong": "AUCG"
+  },
+  "electrostatic/mean": {
+   "spearman_rho": 0.39999999999999997,
+   "pearson_r": 0.41520189171549293,
+   "p_one_sided_negative": 0.7916666666666666,
+   "order_weak_to_strong": "ACGU"
+  },
+  "exchange/best": {
+   "spearman_rho": 0.39999999999999997,
+   "pearson_r": 0.843259256911791,
+   "p_one_sided_negative": 0.7916666666666666,
+   "order_weak_to_strong": "AUCG"
+  },
+  "exchange/boltzmann": {
+   "spearman_rho": 0.7999999999999999,
+   "pearson_r": 0.9102961670905552,
+   "p_one_sided_negative": 0.9583333333333334,
+   "order_weak_to_strong": "AUGC"
+  },
+  "exchange/min": {
+   "spearman_rho": 0.39999999999999997,
+   "pearson_r": 0.9108517684223796,
+   "p_one_sided_negative": 0.7916666666666666,
+   "order_weak_to_strong": "AUCG"
+  },
+  "exchange/mean": {
+   "spearman_rho": 0.39999999999999997,
+   "pearson_r": 0.2655612197814526,
+   "p_one_sided_negative": 0.7916666666666666,
+   "order_weak_to_strong": "ACGU"
+  },
+  "repulsion/best": {
+   "spearman_rho": -0.39999999999999997,
+   "pearson_r": -0.8330741109722546,
+   "p_one_sided_negative": 0.375,
+   "order_weak_to_strong": "GCUA"
+  },
+  "repulsion/boltzmann": {
+   "spearman_rho": -0.7999999999999999,
+   "pearson_r": -0.9051230260159995,
+   "p_one_sided_negative": 0.16666666666666666,
+   "order_weak_to_strong": "CGUA"
+  },
+  "repulsion/min": {
+   "spearman_rho": 0.19999999999999998,
+   "pearson_r": -0.10826382838701284,
+   "p_one_sided_negative": 0.625,
+   "order_weak_to_strong": "UGAC"
+  },
+  "repulsion/mean": {
+   "spearman_rho": -0.39999999999999997,
+   "pearson_r": -0.28454746029136796,
+   "p_one_sided_negative": 0.375,
+   "order_weak_to_strong": "UGCA"
+  },
+  "polarization/best": {
+   "spearman_rho": 1.0,
+   "pearson_r": 0.9766736069366669,
+   "p_one_sided_negative": 1.0,
+   "order_weak_to_strong": "AGUC"
+  },
+  "polarization/boltzmann": {
+   "spearman_rho": 0.7999999999999999,
+   "pearson_r": 0.9803022784346714,
+   "p_one_sided_negative": 0.9583333333333334,
+   "order_weak_to_strong": "AUGC"
+  },
+  "polarization/min": {
+   "spearman_rho": 0.7999999999999999,
+   "pearson_r": 0.927666004836756,
+   "p_one_sided_negative": 0.9583333333333334,
+   "order_weak_to_strong": "AUGC"
+  },
+  "polarization/mean": {
+   "spearman_rho": 1.0,
+   "pearson_r": 0.9799373907941566,
+   "p_one_sided_negative": 1.0,
+   "order_weak_to_strong": "AGUC"
+  },
+  "generalized_correlation/best": {
+   "spearman_rho": 0.39999999999999997,
+   "pearson_r": 0.5518969080173298,
+   "p_one_sided_negative": 0.7916666666666666,
+   "order_weak_to_strong": "AUCG"
+  },
+  "generalized_correlation/boltzmann": {
+   "spearman_rho": 0.39999999999999997,
+   "pearson_r": 0.7268276565493021,
+   "p_one_sided_negative": 0.7916666666666666,
+   "order_weak_to_strong": "AUCG"
+  },
+  "generalized_correlation/min": {
+   "spearman_rho": 0.19999999999999998,
+   "pearson_r": 0.7465807916456004,
+   "p_one_sided_negative": 0.625,
+   "order_weak_to_strong": "ACUG"
+  },
+  "generalized_correlation/mean": {
+   "spearman_rho": -0.19999999999999998,
+   "pearson_r": -0.08385413503806641,
+   "p_one_sided_negative": 0.4583333333333333,
+   "order_weak_to_strong": "CAGU"
+  },
+  "desolvation/best": {
+   "spearman_rho": -0.7999999999999999,
+   "pearson_r": -0.4228869030748917,
+   "p_one_sided_negative": 0.16666666666666666,
+   "order_weak_to_strong": "UCGA"
+  },
+  "desolvation/boltzmann": {
+   "spearman_rho": -0.7999999999999999,
+   "pearson_r": -0.5675874626200883,
+   "p_one_sided_negative": 0.16666666666666666,
+   "order_weak_to_strong": "UCGA"
+  },
+  "desolvation/min": {
+   "spearman_rho": -0.7999999999999999,
+   "pearson_r": -0.6417982049595019,
+   "p_one_sided_negative": 0.16666666666666666,
+   "order_weak_to_strong": "UCGA"
+  },
+  "desolvation/mean": {
+   "spearman_rho": -0.7999999999999999,
+   "pearson_r": -0.5208180016035734,
+   "p_one_sided_negative": 0.16666666666666666,
+   "order_weak_to_strong": "UCGA"
+  },
+  "total/best": {
+   "spearman_rho": -0.6000000000000001,
+   "pearson_r": -0.5012394166761898,
+   "p_one_sided_negative": 0.20833333333333334,
+   "order_weak_to_strong": "UCAG"
+  },
+  "total/boltzmann": {
+   "spearman_rho": -0.6000000000000001,
+   "pearson_r": -0.6056792375915656,
+   "p_one_sided_negative": 0.20833333333333334,
+   "order_weak_to_strong": "UCAG"
+  },
+  "total/min": {
+   "spearman_rho": -0.39999999999999997,
+   "pearson_r": -0.5377506381305089,
+   "p_one_sided_negative": 0.375,
+   "order_weak_to_strong": "CAUG"
+  },
+  "total/mean": {
+   "spearman_rho": -0.7999999999999999,
+   "pearson_r": -0.6657890828572737,
+   "p_one_sided_negative": 0.16666666666666666,
+   "order_weak_to_strong": "CUAG"
+  },
+  "pauli/best": {
+   "spearman_rho": -0.39999999999999997,
+   "pearson_r": -0.8150520987177747,
+   "p_one_sided_negative": 0.375,
+   "order_weak_to_strong": "GCUA"
+  },
+  "pauli/boltzmann": {
+   "spearman_rho": -0.7999999999999999,
+   "pearson_r": -0.8954856135195266,
+   "p_one_sided_negative": 0.16666666666666666,
+   "order_weak_to_strong": "CGUA"
+  },
+  "pauli/min": {
+   "spearman_rho": 0.19999999999999998,
+   "pearson_r": -0.1059164505167435,
+   "p_one_sided_negative": 0.625,
+   "order_weak_to_strong": "UGAC"
+  },
+  "pauli/mean": {
+   "spearman_rho": -0.39999999999999997,
+   "pearson_r": -0.319895490711026,
+   "p_one_sided_negative": 0.375,
+   "order_weak_to_strong": "UGCA"
+  },
+  "eda_plus_cds/best": {
+   "spearman_rho": 0.0,
+   "pearson_r": 0.04310622304922129,
+   "p_one_sided_negative": 0.5416666666666666,
+   "order_weak_to_strong": "UACG"
+  },
+  "eda_plus_cds/boltzmann": {
+   "spearman_rho": 0.19999999999999998,
+   "pearson_r": 0.1561003666135777,
+   "p_one_sided_negative": 0.625,
+   "order_weak_to_strong": "ACUG"
+  },
+  "eda_plus_cds/min": {
+   "spearman_rho": 0.39999999999999997,
+   "pearson_r": 0.2614145149296832,
+   "p_one_sided_negative": 0.7916666666666666,
+   "order_weak_to_strong": "ACGU"
+  },
+  "eda_plus_cds/mean": {
+   "spearman_rho": -0.19999999999999998,
+   "pearson_r": -0.3070486958015128,
+   "p_one_sided_negative": 0.4583333333333333,
+   "order_weak_to_strong": "CAGU"
+  },
+  "cds_water/best": {
+   "spearman_rho": 0.7999999999999999,
+   "pearson_r": 0.7618802360428432,
+   "p_one_sided_negative": 0.9583333333333334,
+   "order_weak_to_strong": "AGCU"
+  },
+  "cds_water/boltzmann": {
+   "spearman_rho": 0.7999999999999999,
+   "pearson_r": 0.789793628827352,
+   "p_one_sided_negative": 0.9583333333333334,
+   "order_weak_to_strong": "AGCU"
+  },
+  "cds_water/min": {
+   "spearman_rho": 0.6000000000000001,
+   "pearson_r": 0.24374034062464228,
+   "p_one_sided_negative": 0.8333333333333334,
+   "order_weak_to_strong": "GACU"
+  },
+  "cds_water/mean": {
+   "spearman_rho": -0.19999999999999998,
+   "pearson_r": 0.10473119081884762,
+   "p_one_sided_negative": 0.4583333333333333,
+   "order_weak_to_strong": "CAGU"
+  },
+  "buried_np_A2/best": {
+   "spearman_rho": 0.6000000000000001,
+   "pearson_r": 0.17028220737677932,
+   "p_one_sided_negative": 0.8333333333333334,
+   "order_weak_to_strong": "GACU"
+  },
+  "buried_np_A2/boltzmann": {
+   "spearman_rho": 0.7999999999999999,
+   "pearson_r": 0.13924196522738602,
+   "p_one_sided_negative": 0.9583333333333334,
+   "order_weak_to_strong": "GAUC"
+  },
+  "buried_np_A2/min": {
+   "spearman_rho": 0.7999999999999999,
+   "pearson_r": 0.9122750703397575,
+   "p_one_sided_negative": 0.9583333333333334,
+   "order_weak_to_strong": "AUGC"
+  },
+  "buried_np_A2/mean": {
+   "spearman_rho": 0.39999999999999997,
+   "pearson_r": 0.6120858427097917,
+   "p_one_sided_negative": 0.7916666666666666,
+   "order_weak_to_strong": "UAGC"
+  },
+  "base_contacts/best": {
+   "spearman_rho": 0.7999999999999999,
+   "pearson_r": 0.8093818371963232,
+   "p_one_sided_negative": 0.9583333333333334,
+   "order_weak_to_strong": "AUGC"
+  },
+  "base_contacts/boltzmann": {
+   "spearman_rho": 0.7999999999999999,
+   "pearson_r": 0.9291903819427081,
+   "p_one_sided_negative": 0.9583333333333334,
+   "order_weak_to_strong": "AUGC"
+  },
+  "base_contacts/min": {
+   "spearman_rho": 0.7999999999999999,
+   "pearson_r": 0.6599606924684205,
+   "p_one_sided_negative": 0.9583333333333334,
+   "order_weak_to_strong": "GAUC"
+  },
+  "base_contacts/mean": {
+   "spearman_rho": 1.0,
+   "pearson_r": 0.8048395069412224,
+   "p_one_sided_negative": 1.0,
+   "order_weak_to_strong": "AGUC"
+  },
+  "backbone_contacts/best": {
+   "spearman_rho": -0.7999999999999999,
+   "pearson_r": -0.8707714071607595,
+   "p_one_sided_negative": 0.16666666666666666,
+   "order_weak_to_strong": "CGUA"
+  },
+  "backbone_contacts/boltzmann": {
+   "spearman_rho": -0.7999999999999999,
+   "pearson_r": -0.9567471433447723,
+   "p_one_sided_negative": 0.16666666666666666,
+   "order_weak_to_strong": "CGUA"
+  },
+  "backbone_contacts/min": {
+   "spearman_rho": -0.10540925533894598,
+   "pearson_r": -0.22872579052290706,
+   "p_one_sided_negative": 0.5,
+   "order_weak_to_strong": "UGCA"
+  },
+  "backbone_contacts/mean": {
+   "spearman_rho": -0.7999999999999999,
+   "pearson_r": -0.542507217873757,
+   "p_one_sided_negative": 0.16666666666666666,
+   "order_weak_to_strong": "UCGA"
+  }
+ }
+}

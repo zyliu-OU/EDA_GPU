@@ -765,3 +765,41 @@ central hollow. That geometry is specific to the 3-chain model, and the same fea
 reagent series. Off-centre sampling (1–2 placements per base) is too thin to confirm or refute the order on the flat
 chain surface. The result therefore shows that purines bind more strongly where they can be enclosed by alkyl chains,
 not that the full model predicts base retention.
+
+## Silanol-free C8 patch — off-centre bases and deoxythymidine, 2026-11-29
+
+**Campaigns.** The off-centre runs are in `runs/hplc_patch_bases_offcentre_cpcm_def2svp/` (15 cases). The centred dT
+placements `patch_residue_T_0/1/2/3/8` were added to `runs/hplc_patch_bases_cpcm_def2svp/`. Archive:
+`reports/hplc_patch_offcentre_2026-11-29/`.
+- **Seeds.** Off-centre seeds come from `scripts/build_hplc_patch_offcentre.py`, with the base-ring centroid at
+  r 4.5–9 Å and h 3–10 Å. The xTB screen `screen_hplc_patch.py --off-centre 3.0` dropped seeds that slid to
+  r < 3 Å, and the best 3 per base went to DFT.
+- **dT.** Capped 2′-deoxythymidine with the same caps and conformer windows as A/C/G/U.
+- **Level of theory.** Same as 11-20.
+- **All 20 new cases are clean.** Optimization converged, topology preserved, |closure| ≤ 3.7e-10 Eh. The queue ran
+  2026-11-25 to 2026-11-28 with one reboot.
+
+**Checks.**
+- **Hollow check.** The parameterized copy of the 11-20 script reproduces the 11-20 A/C/G/U values exactly. 13 of 15
+  off-centre placements stayed flat; A_off_4 (r 2.47 Å) and U_off_0 (r 1.63 Å) slid into the hollow. Of the 5 centred
+  dT placements, 3 are inserted.
+- **"Basis not found" warnings from the nonpolar step.** These are harmless. `src/eda_gpu/cds.py` builds a geometry-only
+  PySCF `Mole` (`basis={}`), and PySCF prints one warning per atom. All CDS values are finite.
+- **Grouping.** `analyze_hplc.py` groups `_off_<k>` names per base correctly (3 placements each).
+
+**Result** (Boltzmann EDA total, kcal/mol, C/U/G/A/dT):
+
+| Set | C/U/G/A/dT | ρ vs Maurer NTP | ρ vs Sturm 80 °C |
+| --- | --- | ---: | ---: |
+| Centred | −8.25 / −9.64 / −10.61 / −11.52 / −9.84 | −1.00 | 0.00 |
+| Off-centre | −8.36 / −8.02 / −9.68 / −9.43 / −8.12 | −0.60 | +0.80 |
+| Pooled | −8.26 / −9.57 / −10.61 / −11.52 / −9.82 | −1.00 | 0.00 |
+| Flat only | −7.68 / −9.14 / −8.66 / −7.42 / −8.11 | +0.40 | +0.40 |
+
+- **Off-centre minima are higher in energy.** They lie 0.8–5.4 kcal/mol above the centred minima and carry ≤ 0.13 of
+  the pooled Boltzmann weight.
+- **On the flat surface the order is lost.** With all non-inserted placements, A is the weakest base.
+- **dT binds like U.** T > A holds in only 23 % of within-base bootstrap resamples.
+
+Conclusion: the base order of the patch model depends entirely on enclosure in the 3-chain hollow. The published
+oligonucleotide trend T > A > C ≈ G is not reproduced.

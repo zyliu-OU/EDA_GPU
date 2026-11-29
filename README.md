@@ -15,9 +15,10 @@ optimization).
   then decomposed. Results are compared with published retention data.
 - **Bases.** On a silanol-free three-chain C8 patch, the Boltzmann-averaged EDA total ranks the four RNA bases
   C < U < G < A. This matches the nucleotide retention order measured on C18 (Spearman ρ = −1, n = 4). Purines put more
-  ring atoms in contact with the alkyl chains. Most of this binding (15 of 20 placements) happens with the base slotted
-  into the open central hollow of the 3-chain model. Off-centre placements alone (1–2 per base) do not reproduce the
-  order.
+  ring atoms in contact with the alkyl chains. The order comes from bases slotted into the open central hollow of the
+  3-chain model: 15 off-centre placements on the flat chain surface (3 per base) are higher in energy and lose the
+  order. A deoxythymidine residue binds like U, so the strongest published trend for oligonucleotides (T > A) is not
+  reproduced.
 - **Reagents.** The reagent series is reproduced only partly (ρ 0.45–0.7). No EDA descriptor predicts the published
   elution % acetonitrile better than the reagents' logD.
 
@@ -32,7 +33,7 @@ external validation of the solvated decomposition.
 | 2 | The GPU is 3–7× faster than the CPU from ~250 basis functions; the 16 GB GPU limits models to the 3-chain patch | [§3.4](#34-performance-and-hardware-limits) |
 | 3 | The ion-pair energy per phosphate is almost base-independent; the reagent holds the residue "at arm's length" | [§4.2](#42-ion-pairs-and-ternary-complexes) |
 | 4 | Reagent order on the C8 patch: ρ = 0.7 (n = 5), 0.45 (n = 8); logD explains elution better than any EDA descriptor | [§4.3–4.4](#43-reagents-on-the-c8-patch) |
-| 5 | Base order on the C8 patch, C < U < G < A, matches measured NTP retention (the silanol model inverted it), but only through bases inserted into the patch's central hollow | [§4.5](#45-rna-bases-on-the-c8-patch-vs-nucleotide-retention) |
+| 5 | Base order on the C8 patch, C < U < G < A, matches measured NTP retention (the silanol model inverted it), but only through bases inserted into the patch's central hollow; on the flat chain surface the order is lost, and dT does not reproduce T > A | [§4.5](#45-rna-bases-on-the-c8-patch-vs-nucleotide-retention) |
 
 ## Contents
 
@@ -321,13 +322,42 @@ was not modelled (`reports/literature_comparison_2026-11-20/`).
 
 Archive: `reports/hplc_patch_bases_2026-11-20/`.
 
+**Off-centre placements and deoxythymidine (2026-11-29).** To test the order without the hollow, 15 off-centre
+placements were added (3 per base, base ring seeded at r 4.5–9 Å and screened by xTB to stay off-axis), plus capped
+2′-deoxythymidine (dT): 5 centred and 3 off-centre placements. All 20 are clean (|closure| ≤ 3.7 × 10⁻¹⁰ Eh). 13 of
+the 15 off-centre placements stayed on the flat chain surface.
+
+![Bases, centred and off-centre](docs/figures/hplc_bases_offcentre.png)
+
+**Figure 8.** EDA total per placement, centred (circles) and off-centre (triangles). Filled markers have the base
+ring in the central hollow. Bars: pooled Boltzmann average.
+
+| Set, Boltzmann (kcal/mol) | C | U | G | A | dT | ρ vs NTP t_R | ρ vs Sturm |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Centred (5 per base) | −8.25 | −9.64 | −10.61 | −11.52 | −9.84 | −1.00 | 0.00 |
+| Off-centre (3 per base) | −8.36 | −8.02 | −9.68 | −9.43 | −8.12 | −0.60 | +0.80 |
+| Pooled (8 per base) | −8.26 | −9.57 | −10.61 | −11.52 | −9.82 | −1.00 | 0.00 |
+| Flat surface only (3–5 per base) | −7.68 | −9.14 | −8.66 | −7.42 | −8.11 | +0.40 | +0.40 |
+
+- **Pooling changes nothing.** Off-centre minima lie 0.8–5.4 kcal/mol above the centred ones, so they carry ≤ 0.13
+  of the Boltzmann weight.
+- **On the flat surface the order is lost.** Off-centre seeds keep G and A strongest, but only weakly (purines above
+  both pyrimidines in 51 % of bootstrap resamples). With all non-inserted placements, A is the weakest base.
+  Inserted placements average −9.04 kcal/mol, flat ones −7.90.
+- **dT binds like U** (−9.84 vs −9.64). A is 1.7 kcal/mol stronger, and T > A holds in only 23 % of bootstrap
+  resamples. The published T > A > C ≈ G (Sturm, Gilar) is not reproduced in any set.
+
+The base–chain contact model separates purines from pyrimidines only where the base is enclosed by chains, and does
+not explain the oligonucleotide base-composition trend. Archive: `reports/hplc_patch_offcentre_2026-11-29/`.
+
 ## 5. Discussion and limitations
 
 - **Model versus experiment.**
   - The base comparison pairs a −1 capped monophosphate on a bare 3-chain C8 patch with −4 triphosphates ion-paired
     on C18. It tests only whether base–chain contact alone can rank the bases.
-  - The model uses U, while T (in "T > A > G > C") has an extra methyl.
-- **The central hollow.** The 3-chain patch's open hollow drives both the DEA⁺ reagent outlier and the base order.
+  - dT (DNA) vs U (RNA) differs by the 5-methyl and the 2′-OH, so T vs U is not a pure methyl effect.
+- **The central hollow.** The 3-chain patch's open hollow drives both the DEA⁺ reagent outlier and the base order
+  (off-centre placements confirm this, §4.5).
   Whether a real C18 phase offers comparable enclosing sites (for example, at lower ligand density) is not known from
   these models.
 - **Statistics.** With n = 4 bases and 5–8 reagents, no correlation is statistically established. Gaps between
@@ -347,17 +377,15 @@ GKS-EDA is implemented on CPU and GPU and reproduces published gas-phase compone
 decomposition gives a consistent molecular picture: retention through the reagent is length-based and
 base-independent, and direct base contact with a hydrophobic phase discriminates purines from pyrimidines. On a
 silanol-free C8 patch the base order matches measured nucleotide retention, but only for bases enclosed in the
-patch's central hollow. The reagent order matches only partly and is no better than logD.
+patch's central hollow. On the flat chain surface the order is lost, and dT binds like U rather than most strongly. The reagent order matches only partly and is no better than logD.
 
 Open directions:
-1. Published data only (no proprietary data). Sturm 2007 and Gilar 2002 give the order T > A > C ≈ G for DNA
-   oligonucleotides. A deoxythymidine residue would test the strongest trend (T > A), which the model cannot yet address
-   (`reports/literature_comparison_2026-11-20/`).
-2. More off-centre placements per base (on the flat chain surface), to test whether the base order survives without
-   the hollow.
-3. Re-sample DEA/BA/DBA away from the patch's central hollow.
-4. Phosphorothioate vs phosphate ion pairs, and HFIP pairing with each reagent.
-5. External validation of GKS-EDA(sol): Shen, Su & Wu 2018 report gas and water GKS-EDA for small halogen-bond
+1. Published data only (no proprietary data). The off-centre and dT tests are done
+   (`reports/hplc_patch_offcentre_2026-11-29/`): neither the flat-surface order nor T > A is reproduced. A denser or
+   larger chain model (beyond the 16 GB GPU) would be needed to test enclosure on a realistic phase.
+2. Re-sample DEA/BA/DBA away from the patch's central hollow.
+3. Phosphorothioate vs phosphate ion pairs, and HFIP pairing with each reagent.
+4. External validation of GKS-EDA(sol): Shen, Su & Wu 2018 report gas and water GKS-EDA for small halogen-bond
    complexes, but at ωB97X-D, which needs range-separated hybrid support in `eda`; a matched XEDA run remains the
    alternative.
 
