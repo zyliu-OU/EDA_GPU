@@ -169,3 +169,14 @@ Open question for the user: the pol/desol partition difference in water.
 - Committed locally, not pushed (ask the user).
 - Waiting for the user to choose: accept as is / get the 2012 EDA-PCM paper or XEDA source / small diagnostic SCFs on
   3 complexes (a new run, so it needs approval).
+
+### Pending user decision: how to close the pol/desol gap (saved 2026-11-30; the user is thinking it over)
+1. **Accept as documented.** pol + desol is the validated quantity; pol and desol are quoted separately only with the
+   caveat. No cost. This is already reflected in the README and VALIDATION.md.
+2. **Get the source.** Either the 2012 EDA-PCM paper (Su, Liu & Wu, JCP 137, 034111; not among the PDFs in the repo)
+   or the XEDA code (distributed by the Wu group, runs in GAMESS). It would most likely settle the exact partition
+   rule. Needs the user to obtain it.
+3. **Diagnostic SCFs.** Run 3 strong complexes (e.g. Cl2···NH3, ClF···NH3, Br2···pyridine) with IEF-PCM, a GAMESS-like
+   cavity or charge renormalisation. See which convention moves about ⅓ of the relaxation solvation term into pol at
+   fixed total. About 1 h GPU. This is a new run, so it needs explicit approval, and it may not find the cause.
+Pushed 43e9475. Do not start anything until the user chooses.
