@@ -159,3 +159,13 @@ Open question for the user: the pol/desol partition difference in water.
 - Committed and pushed together with fa78b2a.
 - **No further runs are approved.** Ask the user. Open items: the pol/desol partition vs Shen 2018 (no run needed to
   start), phosphorothioate/HFIP (open direction 3).
+
+## 2026-11-30 (later): pol/desol diagnosis, no new SCF
+- Section "Pol/desol diagnosis" added to `reports/xb_shen2018_2026-11-29/README.md`, with 3 scripts and their JSON
+  outputs.
+- The difference only moves energy between pol and desol. desol_ref ≈ 0.68 × ours (r 0.995): about one third of the
+  relaxation solvation term is counted as pol in XEDA. Simple conventions are ruled out.
+- pol + desol is now documented as the validated quantity (README §3.3, VALIDATION.md, open direction 4).
+- Committed locally, not pushed (ask the user).
+- Waiting for the user to choose: accept as is / get the 2012 EDA-PCM paper or XEDA source / small diagnostic SCFs on
+  3 complexes (a new run, so it needs approval).

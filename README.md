@@ -179,7 +179,11 @@ re-optimized at M06-2X/aug-cc-pVDZ, gas and C-PCM water (UFF ×1.1), against ESI
 - Gas: per-term MAD ≤ 0.38 kcal/mol (max 1.2), R within 0.004 Å.
 - Water (23/24): electrostatics, Pauli, corr+disp and total MAD ≤ 0.62 kcal/mol. Polarization is less negative and
   desolvation more negative than in the reference, by up to 8–9 kcal/mol for strong charge-transfer complexes, while
-  their sum agrees (MAD 0.52). The cause of this partition difference is not identified.
+  their sum agrees (MAD 0.52).
+- Diagnosis from archived densities (2026-11-30): the reference desolvation is ≈ 0.68 × ours (r 0.995), so about
+  one third of the solvation change from orbital relaxation is counted as polarization there. Simple conventions are
+  ruled out: the whole relaxation term, an electronic-only ⟨v_SOL⟩, no ½ factor, a frozen complex field, and a weaker
+  field. The exact rule is not recoverable from the published equations, so pol + desol is the validated quantity.
 
 The XEDA II BH₃–NH₃ example differs strongly and depends on unknown cavity radii. Because the pol/desol split is not
 validated, solvated results still report `scientifically_validated: false`.
@@ -406,8 +410,9 @@ Open directions:
 2. Done: DEA/BA/DBA re-sampled away from the central hollow (`reports/hplc_patch_reagents_offcentre_2026-11-30/`).
    The DEA outlier is a hollow effect, and off the hollow EDA ranks reagents about as well as logD, but not better.
 3. Phosphorothioate vs phosphate ion pairs, and HFIP pairing with each reagent.
-4. Resolve the polarization/desolvation partition difference found in the Shen 2018 check (§3.3), and add ECP
-   support so the I2 complexes can be included.
+4. Resolve the polarization/desolvation partition difference found in the Shen 2018 check (§3.3). It is diagnosed as a
+   relabeling of about one third of the relaxation solvation term. Closing it needs the 2012 EDA-PCM derivation, the
+   XEDA source or small diagnostic SCFs. Also add ECP support so the I2 complexes can be included.
 
 ## 7. Reproducing the results
 

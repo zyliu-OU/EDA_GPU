@@ -821,7 +821,13 @@ r ≥ 0.993, R MAD 0.004 Å.
 - Cl2···pyridine (water) was skipped by the topology check (N–Cl 1.78 Å ion-pair-like complex, as in the paper).
 
 **Conclusion.** This is the first external support for the solvated electrostatic, Pauli, correlation and total
-terms. The pol/desol boundary differs from the reference code and is unresolved. Solvated results stay
+terms. The pol/desol boundary differs from the reference code and is unresolved.
+- **Diagnosis (2026-11-30, archived densities, no new SCF).** The difference only moves energy between pol and desol:
+  totals are unaffected even at a gap of 8 kcal/mol. desol_ref ≈ 0.68 × desol_ours (r 0.995), i.e. the reference
+  puts about one third of the solvation change from orbital relaxation into pol.
+- Ruled out: the whole relaxation term in pol, the electronic-only ⟨Φ|v_SOL|Φ⟩, no ½ factor, the frozen complex field,
+  and a weaker reaction field. No simple convention reproduces the split.
+- Treat pol + desol (MAD 0.5) as the validated quantity. See `reports/xb_shen2018_2026-11-29/README.md`. Solvated results stay
 `scientifically_validated: false`.
 
 ## Silanol-free C8 patch — off-centre reagent placements, 2026-11-30

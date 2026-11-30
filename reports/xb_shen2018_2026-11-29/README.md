@@ -49,3 +49,52 @@ complex, with N–Cl 1.776 Å here and 1.78 Å in the paper. Our topology check 
 - This is the first external check of the solvated decomposition. It supports the electrostatic, Pauli,
   correlation and total terms. The pol/desol split is not yet validated, so solvated results keep
   `scientifically_validated: false`.
+
+## Pol/desol diagnosis (2026-11-30)
+No new SCF was run for this diagnosis. Solvation energies were re-evaluated on CPU from each water run's archived
+`reference_densities.npz`, using the same C-PCM settings and the complex cavity. The recomputed complex and fragment
+solvation energies reproduce the archived values to ≤ 7e-15 Eh. Notation: Q(X) = ½ q·V, the PCM solvation free
+energy of state X; S = complex; A, B = monomers in the complex cavity; ASN = orthonormalised frozen-monomer
+(antisymmetrised) state; B(X,Y) = bilinear cross term of Q.
+
+| Script → output | Test |
+| --- | --- |
+| `pol_desol_split.py` → `pol_desol_split.json` | Move the whole solvation change from orbital relaxation, Q(S) − Q(ASN), from desol into pol |
+| `pol_desol_bilinear.py` → `pol_desol_bilinear.json` | Q and the cross terms B for S, ASN, A, B; least-squares search over 1–3-term combinations |
+| `pol_desol_nuc_elec.py` → `pol_desol_nuc_elec.json` | Split each Q into nuclear and electronic parts (⟨Φ|v_SOL|Φ⟩ read as an electronic expectation value) |
+
+Findings:
+1. **The difference only moves energy between pol and desol.** pol + desol and the totals agree even where the pol gap
+   is largest (Cl2···NH3: gap −8.4, total −0.03 kcal/mol). The gap is uncorrelated with the total deviation
+   (r 0.09).
+2. **The reference desolvation is about ⅔ of ours.** desol_ref ≈ 0.68 × desol_ours (r 0.995). Equivalently,
+   pol_ref − pol_ours ≈ 0.30 × [Q(S) − Q(ASN)] (r 0.98). The reference charges roughly one third of the solvation
+   change caused by orbital relaxation to polarization; we charge none of it.
+3. **Ruled out:**
+   - Charging the whole relaxation term to pol. It overshoots by about 3×: desol becomes ≈ 0 and pol is 17 kcal/mol
+     too negative for Br2···NH3.
+   - The electronic-only or nuclear-only part of ⟨Φ|v_SOL|Φ⟩. These are ±150 kcal/mol and uncorrelated (r < 0.2).
+   - Solvation energy without the ½ factor (2Q). MAD 9.3.
+   - Interaction with the frozen complex reaction field, V_X·q_S. MAD 6.8.
+   - Q(ASN) − ΣQ(M) as desolvation. MAD 5.3.
+   - No 1–3-term combination of Q and B has clean coefficients. The best is ≈ 0.36·[Q(S) − B(S,ASN)], with a residual
+     of 0.4 kcal/mol.
+4. **A weaker reaction field in the reference is unlikely.** The reference-implied complex solvation would be about
+   25 % smaller (ClF···NH3: −18 vs −24 kcal/mol). That changes the complex free energy at first order, by about
+   5 kcal/mol, so totals should then disagree, but they agree.
+
+**Conclusion.** The published GKS-EDA(sol) equations (review Eqs. 12–14; Shen Eq. 6) do not pin down the pol/desol
+boundary. The reference code (XEDA in GAMESS) uses a partition we cannot reconstruct from the stored densities with
+any simple convention. Our partition is internally consistent: the six terms use SCRF orbitals and the gas
+functional, and desolvation is the full PCM term. Until matched XEDA output or the EDA-PCM derivation (Su, Liu & Wu,
+JCP 137, 034111, 2012) is available:
+- Treat pol + desol as the validated quantity (MAD 0.5 kcal/mol).
+- Quote pol and desol separately only with this caveat.
+
+The HPLC patch results are unaffected in practice: desolvation there is ≤ ~1 kcal/mol, and the conclusions rest on
+totals.
+
+Next steps that would settle it (need approval or outside input):
+- Obtain the 2012 EDA-PCM paper or the XEDA source.
+- Run small diagnostic SCFs, e.g. IEF-PCM, a GEPOL-like cavity, or charge renormalisation on 3 strong complexes,
+  to see which convention moves pol/desol by ⅓ of the relaxation term at fixed total.
