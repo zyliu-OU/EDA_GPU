@@ -1,0 +1,23 @@
+| placement | opt conv | SCF | closure (Eh) | broken/new bonds | N h | N r | hollow heavy atoms | min r (h<8) | inserted | dE (kcal/mol) | EDA total |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| diethylammonium_6 | True | True | 4.1e-10 | 0/0 | 5.29 | 1.84 | 5 | 0.95 | yes | 0.00 | -6.62 |
+| diethylammonium_3 | True | True | 3.5e-10 | 0/0 | 6.14 | 1.22 | 4 | 1.18 | yes | 0.09 | -6.48 |
+| diethylammonium_0 | True | True | 5.8e-10 | 0/0 | 3.97 | 1.79 | 3 | 0.42 | yes | 0.36 | -5.58 |
+| diethylammonium_1 | True | True | 2.3e-10 | 0/0 | 7.56 | 1.69 | 3 | 1.18 | yes | 1.66 | -5.91 |
+| diethylammonium_off_2 | True | True | 2.0e-10 | 0/0 | 5.04 | 4.27 | 0 | 3.44 |  | 1.97 | -4.90 |
+| diethylammonium_4 | True | True | 9.8e-11 | 0/0 | 4.77 | 5.55 | 0 | 4.86 |  | 2.79 | -4.25 |
+| diethylammonium_off_3 | True | True | 2.4e-10 | 0/0 | 7.37 | 5.19 | 0 | 4.60 |  | 3.29 | -3.39 |
+| butylammonium_off_7 | True | True | 7.0e-10 | 0/0 | 8.18 | 2.89 | 4 | 0.49 |  | 0.00 | -5.58 |
+| butylammonium_0 | True | True | 6.4e-10 | 0/0 | 5.18 | 0.18 | 3 | 0.18 | yes | 0.28 | -6.44 |
+| butylammonium_4 | True | True | 5.0e-10 | 0/0 | 3.17 | 3.07 | 0 | 3.06 |  | 1.14 | -5.02 |
+| butylammonium_1 | True | True | 4.2e-10 | 0/0 | 8.18 | 5.00 | 2 | 1.94 |  | 1.33 | -4.32 |
+| butylammonium_7 | True | True | 3.8e-10 | 0/0 | 8.62 | 4.62 | 0 | 4.51 |  | 1.74 | -4.30 |
+| butylammonium_6 | True | True | 2.2e-10 | 0/0 | 6.20 | 6.41 | 0 | 4.29 |  | 2.31 | -4.33 |
+| butylammonium_off_3 | True | True | 4.0e-10 | 0/0 | 7.13 | 7.48 | 0 | 3.88 |  | 2.54 | -3.38 |
+| dibutylammonium_0 | True | True | 7.2e-10 | 0/0 | 6.97 | 1.57 | 5 | 0.81 | yes | 0.00 | -8.85 |
+| dibutylammonium_1 | True | True | 5.4e-10 | 0/0 | 7.49 | 2.23 | 3 | 1.73 | yes | 1.50 | -7.25 |
+| dibutylammonium_2 | True | True | 4.7e-10 | 0/0 | 7.61 | 5.30 | 0 | 4.90 |  | 2.87 | -5.34 |
+| dibutylammonium_3 | True | True | 3.4e-10 | 0/0 | 9.59 | 3.75 | 0 | 3.39 |  | 3.53 | -4.73 |
+| dibutylammonium_8 | True | True | 6.5e-10 | 0/0 | 8.57 | 4.70 | 0 | 4.77 |  | 4.24 | -4.71 |
+| dibutylammonium_off_7 | True | True | 1.9e-10 | 0/0 | 9.04 | 5.58 | 0 | 5.01 |  | 4.26 | -4.19 |
+| dibutylammonium_off_1 | True | True | 3.2e-10 | 0/0 | 9.24 | 4.77 | 0 | 3.89 |  | 4.87 | -3.90 |

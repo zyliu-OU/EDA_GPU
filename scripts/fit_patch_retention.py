@@ -5,7 +5,9 @@ Inputs: a per-placement cases.json (reports/hplc_patch_extended_2026-11-11/check
 (examples/hplc/donegan2022_table4.csv; '#' lines are comments, empty retention = rank-only, most retained).
 Per reagent, each descriptor is aggregated over its placements as Boltzmann (298 K, optimized C-PCM electronic energy)
 and best (tot, epc, np) or value at the lowest-energy placement (single terms). Placement sets: 'all', and 'off_centre' which drops placements inserted in the patch's central hollow
-(lateral r < R_IN and N height h < H_IN), a check of whether the open three-chain pocket drives the result.
+(lateral r < R_IN and N height h < H_IN), a check of whether the open three-chain pocket drives the result, and (when
+cases.json has 'hollow_atoms') 'flat', which also drops placements with any guest heavy atom in that region (an alkyl
+chain can reach into the hollow while N stays outside).
 Per descriptor: Pearson r, LOO RMSE of a 1-parameter linear fit vs the group-mean RMSE, Spearman over the numeric
 reagents and over all (rank-only reagents last). Two-descriptor fits add each EDA descriptor to logD (hydrophobicity
 baseline) to test whether EDA explains anything beyond it. Selection check: the retention values are permuted
@@ -27,6 +29,7 @@ EDA = {'tot': 'EDA total', 'epc': 'EDA + CDS(water)', 'np': 'buried npSASA (A^2,
 def aggregate(cases, model, subset):
     c = {k: v for k, v in cases.items() if k.startswith(f'patch_{model}_') and k.split('_')[-1].isdigit()}
     if subset == 'off_centre': c = {k: v for k, v in c.items() if not (v['r'] < R_IN and v['h'] < H_IN)}
+    if subset == 'flat': c = {k: v for k, v in c.items() if not (v['r'] < R_IN and v['h'] < H_IN) and v['hollow_atoms'] == 0}
     E0 = min(v['E'] for v in c.values()); w = np.array([np.exp(-(v['E'] - E0) * H / KT) for v in c.values()]); w /= w.sum()
     out = {'n_placements': len(c), 'placements': sorted(c)}
     for q in EDA:
@@ -51,13 +54,14 @@ def main():
     cases = json.loads(Path(a.cases).read_text())
     rows = list(csv.DictReader(l for l in open(a.data) if not l.startswith('#')))
     num = [r for r in rows if r['pct_acn_20T']]; rank_only = [r for r in rows if not r['pct_acn_20T']]
+    subsets = ('all', 'off_centre') + (('flat',) if all('hollow_atoms' in v for v in cases.values()) else ())
     res = {'data': a.data, 'cases': a.cases, 'pocket_cut': dict(r_lt=R_IN, h_lt=H_IN), 'reagents': {}, 'fits': {}}
     for r in rows:
-        res['reagents'][r['reagent']] = {s: aggregate(cases, r['model'], s) for s in ('all', 'off_centre')}
+        res['reagents'][r['reagent']] = {s: aggregate(cases, r['model'], s) for s in subsets}
     for target in ('pct_acn_20T', 'pct_acn_60T'):
         y = np.array([float(r[target]) for r in num]); base = loo(np.zeros((len(y), 0)), y); fits = {}
         desc = {f'baseline/{k}': ([float(r[k]) for r in num], [float(r[k]) for r in rank_only]) for k in ('logP', 'logD', 'n_carbon')}
-        for s in ('all', 'off_centre'):
+        for s in subsets:
             for key in res['reagents'][num[0]['reagent']][s]:
                 if '/' not in key: continue
                 f = lambda rr: [res['reagents'][x['reagent']][s][key] for x in rr]
@@ -87,7 +91,7 @@ def main():
             print(f"  {k:32s} r {v['pearson_r']:+.2f}  LOO {v['loo_rmse']:5.2f}  rho {v['spearman_numeric']:+.2f}  rho(+TBA) {v['spearman_with_rank_only']:+.2f}")
         print('  selection check:', {k: round(v, 3) for k, v in f['selection_check'].items()})
         print('  logD + X (LOO):', ', '.join(f"{k} {v:.2f}" for k, v in list(f['logD_plus'].items())[:6]))
-    for g, d in res['reagents'].items(): print(g, 'off-centre placements', d['off_centre']['n_placements'], 'of', d['all']['n_placements'])
+    for g, d in res['reagents'].items(): print(g, 'placements', {s: d[s]['n_placements'] for s in subsets})
 
 
 if __name__ == '__main__':

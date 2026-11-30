@@ -1,6 +1,6 @@
 # EDA_GPU: GPU-accelerated GKS-EDA and its application to ion-pair reversed-phase HPLC of RNA
 
-**Research report — last updated 2026-11-20. Status: early research prototype under active development.**
+**Research report — last updated 2026-11-30. Status: early research prototype under active development.**
 
 ## Abstract
 
@@ -19,7 +19,8 @@ optimization).
   3-chain model: 15 off-centre placements on the flat chain surface (3 per base) are higher in energy and lose the
   order. A deoxythymidine residue binds like U, so the strongest published trend for oligonucleotides (T > A) is not
   reproduced.
-- **Reagents.** The reagent series is reproduced only partly (ρ 0.45–0.7). No EDA descriptor predicts the published
+- **Reagents.** The reagent series is reproduced only partly (ρ 0.45–0.7). Excluding placements in the patch's hollow
+  (re-sampled off-centre for DEA, BA, DBA) raises it to ρ 0.75–0.83. Even then, no EDA descriptor predicts the published
   elution % acetonitrile better than the reagents' logD.
 
 All application results are exploratory. They come from small models with 5 placements per complex. The solvated
@@ -33,7 +34,7 @@ split does not.
 | 1 | Gas-phase GKS-EDA matches published values to ≤ 0.20 kcal/mol per component (neutral and radical cation) | [§3.2](#32-published-benchmark-tryptaminewater) |
 | 2 | The GPU is 3–7× faster than the CPU from ~250 basis functions; the 16 GB GPU limits models to the 3-chain patch | [§3.4](#34-performance-and-hardware-limits) |
 | 3 | The ion-pair energy per phosphate is almost base-independent; the reagent holds the residue "at arm's length" | [§4.2](#42-ion-pairs-and-ternary-complexes) |
-| 4 | Reagent order on the C8 patch: ρ = 0.7 (n = 5), 0.45 (n = 8); logD explains elution better than any EDA descriptor | [§4.3–4.4](#43-reagents-on-the-c8-patch) |
+| 4 | Reagent order on the C8 patch: ρ = 0.7 (n = 5), 0.45 (n = 8); 0.75–0.83 off the central hollow (off-centre re-sampling confirms the DEA outlier is a hollow effect); logD explains elution better than any EDA descriptor | [§4.3–4.4](#43-reagents-on-the-c8-patch) |
 | 5 | Base order on the C8 patch, C < U < G < A, matches measured NTP retention (the silanol model inverted it), but only through bases inserted into the patch's central hollow; on the flat chain surface the order is lost, and dT does not reproduce T > A | [§4.5](#45-rna-bases-on-the-c8-patch-vs-nucleotide-retention) |
 | 6 | External check of the solvated EDA (Shen 2018, 24 halogen bonds): gas terms ≤ 0.4 kcal/mol MAD; in water the totals agree (0.6) but the polarization/desolvation split differs by up to 9 kcal/mol | [§3.3](#33-solvated-decomposition) |
 
@@ -268,6 +269,12 @@ published retention. Binding is dispersion-like: generalized correlation dominat
   - Archives: `reports/hplc_patch_sensitivity_2026-11-10/`, `reports/hplc_patch_augdz_2026-11-11/`.
 - **Larger set.** Adding DEA⁺, BA⁺ and TPA⁺ (n = 8) lowers ρ to 0.45. Small DEA⁺ inserts into the open central hollow
   of the 3-chain patch (`reports/hplc_patch_extended_2026-11-11/`).
+- **Off-centre re-sampling (2026-11-30).** Two more placements each for DEA⁺, BA⁺ and DBA⁺ were seeded with N at
+  r 4.5–9 Å.
+  - DEA and DBA off-centre placements lie 2.0–4.9 kcal/mol above their inserted minima, so pooled values barely change.
+    Off the hollow, DEA (now 3 placements) stays the weakest binder (−4.66 kcal/mol).
+  - BA off_7 keeps N outside but reaches its butyl chain into the hollow, and becomes the BA minimum. Hollow exclusion
+    therefore now uses any heavy atom, not N alone (`reports/hplc_patch_reagents_offcentre_2026-11-30/`).
 
 ### 4.4 Reagent retention fit
 
@@ -280,6 +287,9 @@ Results:
 - No EDA descriptor beats logD (LOO RMSE 7.5 % ACN).
 - Excluding hollow placements turns the EDA total from no fit (r 0.43, LOO 13.1) into one about as good as logD
   (r 0.74, LOO 8.1, ρ 0.75–0.83).
+- With the off-centre re-sampling and heavy-atom hollow exclusion (2026-11-30), the result is unchanged: EDA total
+  r 0.72, LOO 8.1, ρ 0.75–0.83; EDA + CDS LOO 7.9. logD is still the best single descriptor (p_select 0.39)
+  (`reports/hplc_patch_reagents_offcentre_2026-11-30/`).
 - A permutation check over the whole descriptor search finds an equally good fit for a third of shuffled targets.
 - dT60 gives the same picture.
 - Archive: `reports/hplc_retention_fit_2026-11-11/`.
@@ -366,7 +376,8 @@ not explain the oligonucleotide base-composition trend. Archive: `reports/hplc_p
     on C18. It tests only whether base–chain contact alone can rank the bases.
   - dT (DNA) vs U (RNA) differs by the 5-methyl and the 2′-OH, so T vs U is not a pure methyl effect.
 - **The central hollow.** The 3-chain patch's open hollow drives both the DEA⁺ reagent outlier and the base order
-  (off-centre placements confirm this, §4.5).
+  (off-centre placements confirm this, §4.3 and §4.5). An alkyl chain can occupy the hollow while the charged group
+  stays outside, so hollow checks must use all heavy atoms.
   Whether a real C18 phase offers comparable enclosing sites (for example, at lower ligand density) is not known from
   these models.
 - **Statistics.** With n = 4 bases and 5–8 reagents, no correlation is statistically established. Gaps between
@@ -392,7 +403,8 @@ Open directions:
 1. Published data only (no proprietary data). The off-centre and dT tests are done
    (`reports/hplc_patch_offcentre_2026-11-29/`): neither the flat-surface order nor T > A is reproduced. A denser or
    larger chain model (beyond the 16 GB GPU) would be needed to test enclosure on a realistic phase.
-2. Re-sample DEA/BA/DBA away from the patch's central hollow.
+2. Done: DEA/BA/DBA re-sampled away from the central hollow (`reports/hplc_patch_reagents_offcentre_2026-11-30/`).
+   The DEA outlier is a hollow effect, and off the hollow EDA ranks reagents about as well as logD, but not better.
 3. Phosphorothioate vs phosphate ion pairs, and HFIP pairing with each reagent.
 4. Resolve the polarization/desolvation partition difference found in the Shen 2018 check (§3.3), and add ECP
    support so the I2 complexes can be included.

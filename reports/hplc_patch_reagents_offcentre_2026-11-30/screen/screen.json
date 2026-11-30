@@ -1,0 +1,149 @@
+{
+  "cases": {
+    "patch_diethylammonium_off_0": {
+      "seed": "examples/hplc/patch_reagents_offcentre/patch_diethylammonium_off_0",
+      "dE_xtb_kcal_mol": -4.000555128632011,
+      "base_ring_height_angstrom": 4.93247357307911,
+      "base_ring_lateral_angstrom": 6.856340624248524
+    },
+    "patch_diethylammonium_off_1": {
+      "seed": "examples/hplc/patch_reagents_offcentre/patch_diethylammonium_off_1",
+      "dE_xtb_kcal_mol": -4.277698810572819,
+      "base_ring_height_angstrom": 3.1354980150832064,
+      "base_ring_lateral_angstrom": 5.8761069147656055
+    },
+    "patch_diethylammonium_off_2": {
+      "seed": "examples/hplc/patch_reagents_offcentre/patch_diethylammonium_off_2",
+      "dE_xtb_kcal_mol": -6.640377714902301,
+      "base_ring_height_angstrom": 4.513917867202736,
+      "base_ring_lateral_angstrom": 4.478591942480214
+    },
+    "patch_diethylammonium_off_3": {
+      "seed": "examples/hplc/patch_reagents_offcentre/patch_diethylammonium_off_3",
+      "dE_xtb_kcal_mol": -6.239150674159759,
+      "base_ring_height_angstrom": 7.425219908544585,
+      "base_ring_lateral_angstrom": 5.132836150454507
+    },
+    "patch_diethylammonium_off_4": {
+      "seed": "examples/hplc/patch_reagents_offcentre/patch_diethylammonium_off_4",
+      "dE_xtb_kcal_mol": -4.372021802780822,
+      "base_ring_height_angstrom": 4.969498564458093,
+      "base_ring_lateral_angstrom": 5.860366573445831
+    },
+    "patch_diethylammonium_off_5": {
+      "seed": "examples/hplc/patch_reagents_offcentre/patch_diethylammonium_off_5",
+      "dE_xtb_kcal_mol": -5.583699949638555,
+      "base_ring_height_angstrom": 7.838505103171493,
+      "base_ring_lateral_angstrom": 4.6940057690223895
+    },
+    "patch_diethylammonium_off_6": {
+      "seed": "examples/hplc/patch_reagents_offcentre/patch_diethylammonium_off_6",
+      "dE_xtb_kcal_mol": -7.878769260100696,
+      "base_ring_height_angstrom": 7.079835566842502,
+      "base_ring_lateral_angstrom": 2.1021915460449105
+    },
+    "patch_diethylammonium_off_7": {
+      "seed": "examples/hplc/patch_reagents_offcentre/patch_diethylammonium_off_7",
+      "dE_xtb_kcal_mol": -5.174766454391664,
+      "base_ring_height_angstrom": 6.113488843079303,
+      "base_ring_lateral_angstrom": 6.016982897557657
+    },
+    "patch_butylammonium_off_0": {
+      "seed": "examples/hplc/patch_reagents_offcentre/patch_butylammonium_off_0",
+      "dE_xtb_kcal_mol": -8.010635476460854,
+      "base_ring_height_angstrom": 7.5099657667125514,
+      "base_ring_lateral_angstrom": 1.5408974794056969
+    },
+    "patch_butylammonium_off_1": {
+      "seed": "examples/hplc/patch_reagents_offcentre/patch_butylammonium_off_1",
+      "dE_xtb_kcal_mol": -3.7443442635463415,
+      "base_ring_height_angstrom": 5.923961082407455,
+      "base_ring_lateral_angstrom": 7.810031965082801
+    },
+    "patch_butylammonium_off_2": {
+      "seed": "examples/hplc/patch_reagents_offcentre/patch_butylammonium_off_2",
+      "dE_xtb_kcal_mol": -3.7999027168132025,
+      "base_ring_height_angstrom": 9.44151261195732,
+      "base_ring_lateral_angstrom": 7.3511574864637925
+    },
+    "patch_butylammonium_off_3": {
+      "seed": "examples/hplc/patch_reagents_offcentre/patch_butylammonium_off_3",
+      "dE_xtb_kcal_mol": -4.615418314472905,
+      "base_ring_height_angstrom": 7.096939602903454,
+      "base_ring_lateral_angstrom": 7.597874835642528
+    },
+    "patch_butylammonium_off_4": {
+      "seed": "examples/hplc/patch_reagents_offcentre/patch_butylammonium_off_4",
+      "dE_xtb_kcal_mol": -3.6715716848724393,
+      "base_ring_height_angstrom": 9.779830960804606,
+      "base_ring_lateral_angstrom": 5.194629211056474
+    },
+    "patch_butylammonium_off_5": {
+      "seed": "examples/hplc/patch_reagents_offcentre/patch_butylammonium_off_5",
+      "dE_xtb_kcal_mol": -3.781845861854372,
+      "base_ring_height_angstrom": 5.97530443405689,
+      "base_ring_lateral_angstrom": 7.781000963282477
+    },
+    "patch_butylammonium_off_6": {
+      "seed": "examples/hplc/patch_reagents_offcentre/patch_butylammonium_off_6",
+      "dE_xtb_kcal_mol": -3.3461850005323366,
+      "base_ring_height_angstrom": 5.893882509234714,
+      "base_ring_lateral_angstrom": 7.721527776922641
+    },
+    "patch_butylammonium_off_7": {
+      "seed": "examples/hplc/patch_reagents_offcentre/patch_butylammonium_off_7",
+      "dE_xtb_kcal_mol": -4.5817513895292805,
+      "base_ring_height_angstrom": 7.781678542612255,
+      "base_ring_lateral_angstrom": 7.631937148321469
+    },
+    "patch_dibutylammonium_off_0": {
+      "seed": "examples/hplc/patch_reagents_offcentre/patch_dibutylammonium_off_0",
+      "dE_xtb_kcal_mol": -4.043888915459952,
+      "base_ring_height_angstrom": 3.2663881663832295,
+      "base_ring_lateral_angstrom": 8.020000321688752
+    },
+    "patch_dibutylammonium_off_1": {
+      "seed": "examples/hplc/patch_reagents_offcentre/patch_dibutylammonium_off_1",
+      "dE_xtb_kcal_mol": -7.047274242233054,
+      "base_ring_height_angstrom": 8.887633998207665,
+      "base_ring_lateral_angstrom": 4.932649578257649
+    },
+    "patch_dibutylammonium_off_2": {
+      "seed": "examples/hplc/patch_reagents_offcentre/patch_dibutylammonium_off_2",
+      "dE_xtb_kcal_mol": -6.282622214384633,
+      "base_ring_height_angstrom": 6.706033140169964,
+      "base_ring_lateral_angstrom": 6.7441184534441945
+    },
+    "patch_dibutylammonium_off_3": {
+      "seed": "examples/hplc/patch_reagents_offcentre/patch_dibutylammonium_off_3",
+      "dE_xtb_kcal_mol": -4.74551477027058,
+      "base_ring_height_angstrom": 4.417600469991843,
+      "base_ring_lateral_angstrom": 6.248771787213121
+    },
+    "patch_dibutylammonium_off_4": {
+      "seed": "examples/hplc/patch_reagents_offcentre/patch_dibutylammonium_off_4",
+      "dE_xtb_kcal_mol": -4.912233575671733,
+      "base_ring_height_angstrom": 7.216367948541278,
+      "base_ring_lateral_angstrom": 6.770843469259006
+    },
+    "patch_dibutylammonium_off_5": {
+      "seed": "examples/hplc/patch_reagents_offcentre/patch_dibutylammonium_off_5",
+      "dE_xtb_kcal_mol": -4.635509738991862,
+      "base_ring_height_angstrom": 8.403795537153918,
+      "base_ring_lateral_angstrom": 6.0103432051464365
+    },
+    "patch_dibutylammonium_off_6": {
+      "seed": "examples/hplc/patch_reagents_offcentre/patch_dibutylammonium_off_6",
+      "dE_xtb_kcal_mol": -6.1113817890685835,
+      "base_ring_height_angstrom": 6.456085492548149,
+      "base_ring_lateral_angstrom": 6.3975716360891655
+    },
+    "patch_dibutylammonium_off_7": {
+      "seed": "examples/hplc/patch_reagents_offcentre/patch_dibutylammonium_off_7",
+      "dE_xtb_kcal_mol": -7.637435977587821,
+      "base_ring_height_angstrom": 8.571057853185142,
+      "base_ring_lateral_angstrom": 5.455823811138511
+    }
+  },
+  "method": "GFN2-xTB/ALPB(water) pre-optimization as run_hplc_stage.py; dE = complex - fragments at the complex geometry (kcal/mol); duplicates: reagent C centroid and N both within 1.5 A"
+}

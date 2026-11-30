@@ -1,0 +1,116 @@
+== pct_acn_20T: n 7, LOO RMSE of group mean 11.16 %ACN
+  baseline/logD                    r +0.77  LOO  7.54  rho +0.61  rho(+TBA) +0.74
+  all/elec/lowest_energy           r +0.77  LOO  7.71  rho +0.75  rho(+TBA) +0.83
+  flat/epc/boltzmann               r +0.75  LOO  7.91  rho +0.57  rho(+TBA) +0.71
+  off_centre/epc/boltzmann         r +0.72  LOO  8.09  rho +0.71  rho(+TBA) +0.81
+  flat/tot/boltzmann               r +0.72  LOO  8.11  rho +0.75  rho(+TBA) +0.83
+  flat/tot/best                    r +0.72  LOO  8.18  rho +0.75  rho(+TBA) +0.83
+  all/elec/boltzmann               r +0.71  LOO  8.31  rho +0.75  rho(+TBA) +0.83
+  flat/pol/lowest_energy           r -0.72  LOO  8.33  rho -0.57  rho(+TBA) -0.43
+  flat/epc/best                    r +0.72  LOO  8.57  rho +0.61  rho(+TBA) +0.74
+  off_centre/epc/best              r +0.70  LOO  8.78  rho +0.64  rho(+TBA) +0.76
+  off_centre/tot/best              r +0.67  LOO  8.90  rho +0.79  rho(+TBA) +0.86
+  off_centre/tot/boltzmann         r +0.65  LOO  9.10  rho +0.79  rho(+TBA) +0.86
+  baseline/logP                    r +0.62  LOO  9.32  rho +0.61  rho(+TBA) +0.74
+  flat/gc/lowest_energy            r +0.63  LOO  9.41  rho +0.57  rho(+TBA) +0.71
+  flat/pol/boltzmann               r -0.67  LOO  9.63  rho -0.43  rho(+TBA) -0.17
+  flat/gc/boltzmann                r +0.60  LOO  9.70  rho +0.61  rho(+TBA) +0.74
+  off_centre/pol/boltzmann         r -0.67  LOO  9.80  rho -0.39  rho(+TBA) -0.14
+  flat/pauli/lowest_energy         r -0.60  LOO  9.85  rho -0.57  rho(+TBA) -0.71
+  flat/elec/boltzmann              r +0.57  LOO 10.21  rho +0.61  rho(+TBA) +0.74
+  off_centre/gc/lowest_energy      r +0.57  LOO 10.24  rho +0.61  rho(+TBA) +0.74
+  flat/pauli/boltzmann             r -0.56  LOO 10.26  rho -0.57  rho(+TBA) -0.71
+  off_centre/elec/boltzmann        r +0.55  LOO 10.48  rho +0.64  rho(+TBA) +0.76
+  baseline/n_carbon                r +0.49  LOO 10.48  rho +0.42  rho(+TBA) +0.62
+  off_centre/gc/boltzmann          r +0.55  LOO 10.54  rho +0.64  rho(+TBA) +0.76
+  off_centre/pauli/lowest_energy   r -0.53  LOO 10.65  rho -0.61  rho(+TBA) -0.74
+  off_centre/elec/lowest_energy    r +0.57  LOO 10.70  rho +0.64  rho(+TBA) +0.76
+  all/np/boltzmann                 r +0.46  LOO 10.94  rho +0.14  rho(+TBA) +0.43
+  flat/elec/lowest_energy          r +0.54  LOO 10.96  rho +0.64  rho(+TBA) +0.76
+  all/pauli/lowest_energy          r -0.79  LOO 11.03  rho -0.86  rho(+TBA) -0.86
+  off_centre/pauli/boltzmann       r -0.50  LOO 11.10  rho -0.61  rho(+TBA) -0.74
+  off_centre/pol/lowest_energy     r -0.73  LOO 11.43  rho -0.61  rho(+TBA) -0.45
+  flat/np/best                     r +0.36  LOO 11.44  rho +0.43  rho(+TBA) +0.62
+  all/np/best                      r +0.42  LOO 11.63  rho +0.04  rho(+TBA) +0.36
+  flat/np/boltzmann                r +0.36  LOO 11.66  rho +0.43  rho(+TBA) +0.62
+  all/tot/best                     r +0.43  LOO 12.24  rho +0.25  rho(+TBA) +0.45
+  all/epc/best                     r +0.41  LOO 12.37  rho +0.14  rho(+TBA) +0.38
+  off_centre/np/best               r +0.25  LOO 12.39  rho +0.43  rho(+TBA) +0.62
+  off_centre/np/boltzmann          r +0.26  LOO 12.44  rho +0.43  rho(+TBA) +0.62
+  all/tot/boltzmann                r +0.45  LOO 12.75  rho +0.25  rho(+TBA) +0.45
+  all/des/boltzmann                r +0.44  LOO 12.76  rho +0.36  rho(+TBA) +0.36
+  off_centre/des/boltzmann         r -0.17  LOO 12.95  rho -0.43  rho(+TBA) -0.43
+  off_centre/des/lowest_energy     r -0.20  LOO 13.15  rho -0.43  rho(+TBA) -0.43
+  flat/des/lowest_energy           r -0.05  LOO 13.19  rho -0.32  rho(+TBA) -0.26
+  flat/des/boltzmann               r -0.08  LOO 13.19  rho -0.43  rho(+TBA) -0.33
+  all/epc/boltzmann                r +0.42  LOO 13.40  rho +0.21  rho(+TBA) +0.43
+  all/pol/boltzmann                r -0.29  LOO 15.13  rho -0.18  rho(+TBA) -0.31
+  all/pauli/boltzmann              r -0.79  LOO 15.89  rho -0.82  rho(+TBA) -0.83
+  all/des/lowest_energy            r +0.15  LOO 16.57  rho +0.25  rho(+TBA) +0.19
+  all/pol/lowest_energy            r -0.15  LOO 16.84  rho -0.25  rho(+TBA) -0.26
+  all/gc/lowest_energy             r +0.73  LOO 17.50  rho +0.86  rho(+TBA) +0.86
+  all/gc/boltzmann                 r +0.73  LOO 22.25  rho +0.64  rho(+TBA) +0.71
+  selection check: {'n_perm': 2000, 'best_single': 7.54, 'p_select_single': 0.389, 'best_logD_plus': 4.273, 'p_select_logD_plus': 0.072, 'p_logD_alone': 0.048}
+  logD + X (LOO): flat/pol/boltzmann 4.27, off_centre/pol/boltzmann 4.28, off_centre/pol/lowest_energy 4.54, flat/pol/lowest_energy 6.38, all/elec/boltzmann 7.53, off_centre/np/best 7.83
+== pct_acn_60T: n 7, LOO RMSE of group mean 14.65 %ACN
+  baseline/logD                    r +0.81  LOO  8.97  rho +0.61  rho(+TBA) +0.74
+  off_centre/epc/boltzmann         r +0.75  LOO  9.89  rho +0.71  rho(+TBA) +0.81
+  flat/epc/boltzmann               r +0.76  LOO 10.00  rho +0.57  rho(+TBA) +0.71
+  all/elec/lowest_energy           r +0.76  LOO 10.08  rho +0.75  rho(+TBA) +0.83
+  flat/epc/best                    r +0.75  LOO 10.18  rho +0.61  rho(+TBA) +0.74
+  flat/tot/best                    r +0.73  LOO 10.37  rho +0.75  rho(+TBA) +0.83
+  off_centre/epc/best              r +0.74  LOO 10.41  rho +0.64  rho(+TBA) +0.76
+  flat/tot/boltzmann               r +0.72  LOO 10.53  rho +0.75  rho(+TBA) +0.83
+  all/elec/boltzmann               r +0.71  LOO 10.90  rho +0.75  rho(+TBA) +0.83
+  off_centre/tot/best              r +0.68  LOO 11.19  rho +0.79  rho(+TBA) +0.86
+  baseline/logP                    r +0.67  LOO 11.54  rho +0.61  rho(+TBA) +0.74
+  off_centre/tot/boltzmann         r +0.66  LOO 11.55  rho +0.79  rho(+TBA) +0.86
+  flat/gc/lowest_energy            r +0.65  LOO 11.87  rho +0.57  rho(+TBA) +0.71
+  flat/pol/lowest_energy           r -0.66  LOO 11.89  rho -0.57  rho(+TBA) -0.43
+  flat/pauli/lowest_energy         r -0.63  LOO 12.20  rho -0.57  rho(+TBA) -0.71
+  flat/gc/boltzmann                r +0.61  LOO 12.38  rho +0.61  rho(+TBA) +0.74
+  flat/elec/boltzmann              r +0.60  LOO 12.87  rho +0.61  rho(+TBA) +0.74
+  off_centre/gc/lowest_energy      r +0.59  LOO 12.89  rho +0.61  rho(+TBA) +0.74
+  flat/pauli/boltzmann             r -0.58  LOO 12.98  rho -0.57  rho(+TBA) -0.71
+  flat/pol/boltzmann               r -0.59  LOO 13.09  rho -0.43  rho(+TBA) -0.17
+  off_centre/pol/boltzmann         r -0.60  LOO 13.19  rho -0.39  rho(+TBA) -0.14
+  off_centre/elec/boltzmann        r +0.58  LOO 13.25  rho +0.64  rho(+TBA) +0.76
+  off_centre/pauli/lowest_energy   r -0.57  LOO 13.35  rho -0.61  rho(+TBA) -0.74
+  off_centre/gc/boltzmann          r +0.57  LOO 13.39  rho +0.64  rho(+TBA) +0.76
+  baseline/n_carbon                r +0.54  LOO 13.45  rho +0.42  rho(+TBA) +0.62
+  off_centre/elec/lowest_energy    r +0.59  LOO 13.48  rho +0.64  rho(+TBA) +0.76
+  flat/elec/lowest_energy          r +0.57  LOO 13.86  rho +0.64  rho(+TBA) +0.76
+  all/np/boltzmann                 r +0.46  LOO 14.07  rho +0.14  rho(+TBA) +0.43
+  off_centre/pauli/boltzmann       r -0.53  LOO 14.09  rho -0.61  rho(+TBA) -0.74
+  all/np/best                      r +0.43  LOO 14.84  rho +0.04  rho(+TBA) +0.36
+  flat/np/best                     r +0.40  LOO 14.96  rho +0.43  rho(+TBA) +0.62
+  all/pauli/lowest_energy          r -0.79  LOO 15.27  rho -0.86  rho(+TBA) -0.86
+  flat/np/boltzmann                r +0.40  LOO 15.39  rho +0.43  rho(+TBA) +0.62
+  off_centre/pol/lowest_energy     r -0.67  LOO 15.83  rho -0.61  rho(+TBA) -0.45
+  all/epc/best                     r +0.40  LOO 16.09  rho +0.14  rho(+TBA) +0.38
+  off_centre/np/best               r +0.31  LOO 16.22  rho +0.43  rho(+TBA) +0.62
+  all/tot/best                     r +0.42  LOO 16.23  rho +0.25  rho(+TBA) +0.45
+  off_centre/np/boltzmann          r +0.31  LOO 16.33  rho +0.43  rho(+TBA) +0.62
+  all/des/boltzmann                r +0.43  LOO 16.85  rho +0.36  rho(+TBA) +0.36
+  off_centre/des/boltzmann         r -0.22  LOO 17.06  rho -0.43  rho(+TBA) -0.43
+  all/tot/boltzmann                r +0.43  LOO 17.20  rho +0.25  rho(+TBA) +0.45
+  flat/des/boltzmann               r -0.13  LOO 17.33  rho -0.43  rho(+TBA) -0.33
+  flat/des/lowest_energy           r -0.08  LOO 17.36  rho -0.32  rho(+TBA) -0.26
+  off_centre/des/lowest_energy     r -0.23  LOO 17.38  rho -0.43  rho(+TBA) -0.43
+  all/epc/boltzmann                r +0.40  LOO 17.74  rho +0.21  rho(+TBA) +0.43
+  all/pol/boltzmann                r -0.27  LOO 19.26  rho -0.18  rho(+TBA) -0.31
+  all/pol/lowest_energy            r -0.14  LOO 21.48  rho -0.25  rho(+TBA) -0.26
+  all/pauli/boltzmann              r -0.78  LOO 21.66  rho -0.82  rho(+TBA) -0.83
+  all/des/lowest_energy            r +0.15  LOO 21.91  rho +0.25  rho(+TBA) +0.19
+  all/gc/lowest_energy             r +0.73  LOO 23.66  rho +0.86  rho(+TBA) +0.86
+  all/gc/boltzmann                 r +0.71  LOO 29.38  rho +0.64  rho(+TBA) +0.71
+  selection check: {'n_perm': 2000, 'best_single': 8.97, 'p_select_single': 0.296, 'best_logD_plus': 6.217, 'p_select_logD_plus': 0.109, 'p_logD_alone': 0.042}
+  logD + X (LOO): flat/pol/boltzmann 6.22, off_centre/pol/boltzmann 6.28, off_centre/pol/lowest_energy 6.35, flat/pol/lowest_energy 8.71, all/elec/boltzmann 9.29, off_centre/np/best 9.56
+DEAA placements {'all': 7, 'off_centre': 3, 'flat': 3}
+TEAA placements {'all': 5, 'off_centre': 5, 'flat': 5}
+DIPEAA placements {'all': 5, 'off_centre': 5, 'flat': 5}
+BAA placements {'all': 7, 'off_centre': 6, 'flat': 4}
+TPAA placements {'all': 5, 'off_centre': 5, 'flat': 5}
+DBAA placements {'all': 7, 'off_centre': 5, 'flat': 5}
+HAA placements {'all': 5, 'off_centre': 5, 'flat': 4}
+TBAA placements {'all': 5, 'off_centre': 5, 'flat': 4}

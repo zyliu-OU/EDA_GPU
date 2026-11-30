@@ -823,3 +823,32 @@ r ≥ 0.993, R MAD 0.004 Å.
 **Conclusion.** This is the first external support for the solvated electrostatic, Pauli, correlation and total
 terms. The pol/desol boundary differs from the reference code and is unresolved. Solvated results stay
 `scientifically_validated: false`.
+
+## Silanol-free C8 patch — off-centre reagent placements, 2026-11-30
+
+**Archive.** `reports/hplc_patch_reagents_offcentre_2026-11-30/` (README, `check_patch_cases.py`, `cases.json`, `fit.json`).
+- **Run.** `runs/hplc_patch_reagents_offcentre_cpcm_def2svp/`: 2 off-centre placements each for DEA⁺, BA⁺ and DBA⁺,
+  chosen from 8 seeds per reagent (N at r 4.5–9 Å) by the xTB screen. The protocol is the same as 11-11.
+- **Checks.** All 6 cases are clean: optimisation and SCF converged, topology preserved, |closure| ≤ 7e-10 Eh.
+  - BA off_7 keeps N outside the hollow (r 2.89 Å), but 4 butyl heavy atoms reach into it (closest r 0.49 Å). It becomes
+    the BA minimum (Boltzmann weight 0.51).
+  - The N-only hollow criterion misses this case, so `scripts/fit_patch_retention.py` gains a `flat` subset (no guest
+    heavy atom at r < 2.5 Å, h < 8 Å).
+
+**Result.**
+- The other off-centre placements lie 2.0–4.9 kcal/mol above their reagent's minimum. Pooled EDA totals change by
+  ≤ 0.14 kcal/mol.
+- With 3 non-inserted placements instead of 1, DEA stays the weakest binder off the hollow (−4.66 kcal/mol).
+- Fits vs Donegan 2022 dT20 % ACN, n 7:
+
+| Descriptor | r | LOO RMSE | ρ (n 7 / +TBA) |
+| --- | ---: | ---: | --- |
+| logD | 0.77 | 7.5 | 0.61 / 0.74 |
+| EDA total, flat, pooled | 0.72 | 8.1 | 0.75 / 0.83 |
+| EDA + CDS, flat, pooled | 0.75 | 7.9 | 0.57 / 0.71 |
+| EDA total, off-centre (N only), pooled | 0.65 | 9.1 | 0.79 / 0.86 |
+
+logD is still the best single descriptor (p_select 0.39).
+
+Conclusion: the 11-11 picture holds. The hollow drives the raw reagent ranking. Off the hollow, EDA matches logD at
+best and does not reproduce the HAA/DIPEAA shape anomaly.

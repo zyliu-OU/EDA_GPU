@@ -1,0 +1,207 @@
+{
+  "campaign": "runs/hplc_patch_reagents_offcentre_cpcm_def2svp",
+  "optimization_settings": {
+    "backend": "gpu",
+    "xc": "m06-2x",
+    "basis": "def2-svp",
+    "auxbasis": "def2-universal-jkfit",
+    "grid_level": 3,
+    "conv_tol": 1e-10,
+    "conv_tol_grad": null,
+    "max_cycle": 200,
+    "threads": 16,
+    "density_fitting": true,
+    "dispersion": "none",
+    "cart": false,
+    "solvent": "cpcm",
+    "solvent_eps": 78.3553,
+    "solvent_lebedev_order": 29,
+    "solvent_vdw_scale": 1.2,
+    "solvent_radii": "bondi",
+    "solvent_monomer_cavity": "complex",
+    "cpu_core_limit": 0,
+    "compute_duty_cycle": 1.0,
+    "gpu_temperature_limit": 80.0,
+    "gpu_resume_temperature": 65.0,
+    "cpu_temperature_limit": 85.0,
+    "cpu_resume_temperature": 75.0,
+    "max_cooldown_seconds": 600.0
+  },
+  "eda_settings": {
+    "backend": "gpu",
+    "xc": "m06-2x",
+    "basis": "def2-svp",
+    "auxbasis": "def2-universal-jkfit",
+    "grid_level": 3,
+    "conv_tol": 1e-09,
+    "conv_tol_grad": 1e-06,
+    "max_cycle": 200,
+    "threads": 16,
+    "density_fitting": false,
+    "dispersion": "none",
+    "cart": false,
+    "solvent": "cpcm",
+    "solvent_eps": 78.3553,
+    "solvent_lebedev_order": 29,
+    "solvent_vdw_scale": 1.2,
+    "solvent_radii": "bondi",
+    "solvent_monomer_cavity": "complex",
+    "cpu_core_limit": 0,
+    "compute_duty_cycle": 1.0,
+    "gpu_temperature_limit": 80.0,
+    "gpu_resume_temperature": 65.0,
+    "cpu_temperature_limit": 85.0,
+    "cpu_resume_temperature": 75.0,
+    "max_cooldown_seconds": 600.0
+  },
+  "selection": "lowest optimized PCM free energy among successful placements; ranges over all successful placements",
+  "groups": {
+    "patch_butylammonium_off": {
+      "placements": 2,
+      "successful": 2,
+      "failed": {},
+      "selected": "patch_butylammonium_off_7",
+      "selected_relative_free_energy_kcal_mol": {
+        "patch_butylammonium_off_3": 2.5443557798777023,
+        "patch_butylammonium_off_7": 0.0
+      },
+      "components_kcal_mol": {
+        "electrostatic": -4.741609530552339,
+        "exchange": -24.069125475471022,
+        "repulsion": 38.68160054788459,
+        "polarization": -1.9412897736413235,
+        "generalized_correlation": -14.321058699161098,
+        "desolvation": 0.8136536088078304,
+        "total": -5.577829761839281
+      },
+      "component_range_kcal_mol": {
+        "electrostatic": [
+          -4.741609530552339,
+          -3.764287136987835
+        ],
+        "exchange": [
+          -24.069125475471022,
+          -19.321810312108934
+        ],
+        "repulsion": [
+          30.732283013678757,
+          38.68160054788459
+        ],
+        "polarization": [
+          -1.9412897736413235,
+          -0.93405090056304
+        ],
+        "generalized_correlation": [
+          -14.321058699161098,
+          -10.553266814539674
+        ],
+        "desolvation": [
+          0.45774158977544066,
+          0.8136536088078304
+        ],
+        "total": [
+          -5.577829761839281,
+          -3.383390808691428
+        ]
+      }
+    },
+    "patch_dibutylammonium_off": {
+      "placements": 2,
+      "successful": 2,
+      "failed": {},
+      "selected": "patch_dibutylammonium_off_7",
+      "selected_relative_free_energy_kcal_mol": {
+        "patch_dibutylammonium_off_7": 0.0,
+        "patch_dibutylammonium_off_1": 0.6072351719021775
+      },
+      "components_kcal_mol": {
+        "electrostatic": -3.8878705868629893,
+        "exchange": -18.508070552774605,
+        "repulsion": 29.846753591702456,
+        "polarization": -1.7473168434774462,
+        "generalized_correlation": -10.98462225591082,
+        "desolvation": 1.0868597137758718,
+        "total": -4.194267055719595
+      },
+      "component_range_kcal_mol": {
+        "electrostatic": [
+          -3.8878705868629893,
+          -3.562996399209185
+        ],
+        "exchange": [
+          -18.508070552774605,
+          -16.82687811878027
+        ],
+        "repulsion": [
+          27.02234320426931,
+          29.846753591702456
+        ],
+        "polarization": [
+          -1.7473168434774462,
+          -1.4797967021295837
+        ],
+        "generalized_correlation": [
+          -10.98462225591082,
+          -9.950126656208766
+        ],
+        "desolvation": [
+          0.8999476631798977,
+          1.0868597137758718
+        ],
+        "total": [
+          -4.194267055719595,
+          -3.8975072071554764
+        ]
+      }
+    },
+    "patch_diethylammonium_off": {
+      "placements": 2,
+      "successful": 2,
+      "failed": {},
+      "selected": "patch_diethylammonium_off_2",
+      "selected_relative_free_energy_kcal_mol": {
+        "patch_diethylammonium_off_2": 0.0,
+        "patch_diethylammonium_off_3": 1.3265461287853524
+      },
+      "components_kcal_mol": {
+        "electrostatic": -2.8328471102965724,
+        "exchange": -17.69120585809429,
+        "repulsion": 28.622959010588943,
+        "polarization": -1.9271924489799688,
+        "generalized_correlation": -11.15665037808957,
+        "desolvation": 0.08570412028140116,
+        "total": -4.899232787794612
+      },
+      "component_range_kcal_mol": {
+        "electrostatic": [
+          -2.8328471102965724,
+          -2.192899145507173
+        ],
+        "exchange": [
+          -17.69120585809429,
+          -11.873988976391368
+        ],
+        "repulsion": [
+          19.21962978671134,
+          28.622959010588943
+        ],
+        "polarization": [
+          -1.9271924489799688,
+          -1.423739018045486
+        ],
+        "generalized_correlation": [
+          -11.15665037808957,
+          -7.61536146537785
+        ],
+        "desolvation": [
+          0.08570412028140116,
+          0.49332730272814806
+        ],
+        "total": [
+          -4.899232787794612,
+          -3.3930316649847683
+        ]
+      }
+    }
+  }
+}

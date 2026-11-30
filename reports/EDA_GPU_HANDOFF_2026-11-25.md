@@ -145,3 +145,17 @@ vs Sturm/Gilar T > A > C ≈ G, then update README/VALIDATION. Ask before any fu
 
 **Already done today:** the Shen 2018 check, committed fa78b2a (not pushed; it goes out with the option 2 push).
 Open question for the user: the pol/desol partition difference in water.
+
+## 2026-11-30: option 2 done; stopped, waiting for the user
+- The run finished 2026-11-29 19:18 with all 6 cases clean. Analysis is archived in
+  `reports/hplc_patch_reagents_offcentre_2026-11-30/` (README, cases, fit).
+- The README (abstract, key finding 4, §4.3–4.4, §5, open direction 2), `docs/VALIDATION.md` and the plan board
+  (h07 done, nothing running) are updated.
+- `scripts/fit_patch_retention.py` gains a `flat` subset: it drops placements with any guest heavy atom at r < 2.5 Å,
+  h < 8 Å, because BA off_7 reaches its chain into the hollow with N outside. Old cases.json files without
+  `hollow_atoms` still work.
+- Result: the DEA outlier is a hollow effect. Off the hollow, the EDA total gives ρ 0.75–0.83 and LOO 8.1 (EDA + CDS
+  7.9), against logD 7.5. logD is still the best single descriptor (p_select 0.39).
+- Committed and pushed together with fa78b2a.
+- **No further runs are approved.** Ask the user. Open items: the pol/desol partition vs Shen 2018 (no run needed to
+  start), phosphorothioate/HFIP (open direction 3).

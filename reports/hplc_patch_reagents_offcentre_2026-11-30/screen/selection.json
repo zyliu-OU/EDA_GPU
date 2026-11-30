@@ -1,0 +1,75 @@
+{
+  "patch_diethylammonium_off": {
+    "known": [],
+    "candidates": [
+      "patch_diethylammonium_off_0",
+      "patch_diethylammonium_off_1",
+      "patch_diethylammonium_off_2",
+      "patch_diethylammonium_off_3",
+      "patch_diethylammonium_off_4",
+      "patch_diethylammonium_off_5",
+      "patch_diethylammonium_off_6",
+      "patch_diethylammonium_off_7"
+    ],
+    "picked": [
+      "patch_diethylammonium_off_2",
+      "patch_diethylammonium_off_3"
+    ],
+    "picked_seeds": [
+      "examples/hplc/patch_reagents_offcentre/patch_diethylammonium_off_2",
+      "examples/hplc/patch_reagents_offcentre/patch_diethylammonium_off_3"
+    ],
+    "duplicate_of": {},
+    "moved_into_hollow": {
+      "patch_diethylammonium_off_6": 2.1021915460449105
+    }
+  },
+  "patch_butylammonium_off": {
+    "known": [],
+    "candidates": [
+      "patch_butylammonium_off_0",
+      "patch_butylammonium_off_1",
+      "patch_butylammonium_off_2",
+      "patch_butylammonium_off_3",
+      "patch_butylammonium_off_4",
+      "patch_butylammonium_off_5",
+      "patch_butylammonium_off_6",
+      "patch_butylammonium_off_7"
+    ],
+    "picked": [
+      "patch_butylammonium_off_3",
+      "patch_butylammonium_off_7"
+    ],
+    "picked_seeds": [
+      "examples/hplc/patch_reagents_offcentre/patch_butylammonium_off_3",
+      "examples/hplc/patch_reagents_offcentre/patch_butylammonium_off_7"
+    ],
+    "duplicate_of": {},
+    "moved_into_hollow": {
+      "patch_butylammonium_off_0": 1.5408974794056969
+    }
+  },
+  "patch_dibutylammonium_off": {
+    "known": [],
+    "candidates": [
+      "patch_dibutylammonium_off_0",
+      "patch_dibutylammonium_off_1",
+      "patch_dibutylammonium_off_2",
+      "patch_dibutylammonium_off_3",
+      "patch_dibutylammonium_off_4",
+      "patch_dibutylammonium_off_5",
+      "patch_dibutylammonium_off_6",
+      "patch_dibutylammonium_off_7"
+    ],
+    "picked": [
+      "patch_dibutylammonium_off_7",
+      "patch_dibutylammonium_off_1"
+    ],
+    "picked_seeds": [
+      "examples/hplc/patch_reagents_offcentre/patch_dibutylammonium_off_7",
+      "examples/hplc/patch_reagents_offcentre/patch_dibutylammonium_off_1"
+    ],
+    "duplicate_of": {},
+    "moved_into_hollow": {}
+  }
+}

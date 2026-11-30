@@ -1,0 +1,89 @@
+{
+  "method": "SMD CDS (Marenich, Cramer, Truhlar 2009) via PySCF/MNSOL at the complex geometry; buried SASA as in scripts/buried_sasa.py; kcal/mol and A^2",
+  "cases": {
+    "hplc_patch_reagents_offcentre_cpcm_def2svp/patch_diethylammonium_off_2": {
+      "group": "patch_diethylammonium_off_2",
+      "optimized_energy_hartree": -1159.8668647980462,
+      "splits": {
+        "c8x3_patch|diethylammonium": {
+          "dG_cds_water": -1.99244469480894,
+          "dG_cds_acetonitrile": 1.2476288235311728,
+          "buried_total_A2": 277.65710031691947,
+          "buried_nonpolar_A2": 267.3039817270145,
+          "eda_total": -4.899232787794612,
+          "eda_plus_cds_water": -6.891677482603552
+        }
+      }
+    },
+    "hplc_patch_reagents_offcentre_cpcm_def2svp/patch_butylammonium_off_3": {
+      "group": "patch_butylammonium_off_3",
+      "optimized_energy_hartree": -1159.8702197347793,
+      "splits": {
+        "c8x3_patch|butylammonium": {
+          "dG_cds_water": -1.1652627218956884,
+          "dG_cds_acetonitrile": 1.2321382799152527,
+          "buried_total_A2": 239.6192200660298,
+          "buried_nonpolar_A2": 237.76096801143171,
+          "eda_total": -3.383390808691428,
+          "eda_plus_cds_water": -4.548653530587116
+        }
+      }
+    },
+    "hplc_patch_reagents_offcentre_cpcm_def2svp/patch_dibutylammonium_off_7": {
+      "group": "patch_dibutylammonium_off_7",
+      "optimized_energy_hartree": -1316.9183371684126,
+      "splits": {
+        "c8x3_patch|dibutylammonium": {
+          "dG_cds_water": -1.6959617530074382,
+          "dG_cds_acetonitrile": 1.0863703542004757,
+          "buried_total_A2": 252.01280308444188,
+          "buried_nonpolar_A2": 241.21724352915567,
+          "eda_total": -4.194267055719595,
+          "eda_plus_cds_water": -5.890228808727033
+        }
+      }
+    },
+    "hplc_patch_reagents_offcentre_cpcm_def2svp/patch_diethylammonium_off_3": {
+      "group": "patch_diethylammonium_off_3",
+      "optimized_energy_hartree": -1159.864750812228,
+      "splits": {
+        "c8x3_patch|diethylammonium": {
+          "dG_cds_water": -1.524967227864563,
+          "dG_cds_acetonitrile": 0.848534283634633,
+          "buried_total_A2": 222.1081135146144,
+          "buried_nonpolar_A2": 210.07371925626308,
+          "eda_total": -3.3930316649847683,
+          "eda_plus_cds_water": -4.917998892849331
+        }
+      }
+    },
+    "hplc_patch_reagents_offcentre_cpcm_def2svp/patch_butylammonium_off_7": {
+      "group": "patch_butylammonium_off_7",
+      "optimized_energy_hartree": -1159.8742744238084,
+      "splits": {
+        "c8x3_patch|butylammonium": {
+          "dG_cds_water": -1.8156078505225288,
+          "dG_cds_acetonitrile": 1.8542987581135755,
+          "buried_total_A2": 340.26328231643265,
+          "buried_nonpolar_A2": 313.98228897282695,
+          "eda_total": -5.577829761839281,
+          "eda_plus_cds_water": -7.39343761236181
+        }
+      }
+    },
+    "hplc_patch_reagents_offcentre_cpcm_def2svp/patch_dibutylammonium_off_1": {
+      "group": "patch_dibutylammonium_off_1",
+      "optimized_energy_hartree": -1316.9173694775695,
+      "splits": {
+        "c8x3_patch|dibutylammonium": {
+          "dG_cds_water": -1.4516818722877467,
+          "dG_cds_acetonitrile": 1.0883934906958732,
+          "buried_total_A2": 275.6998880937331,
+          "buried_nonpolar_A2": 264.46188757306663,
+          "eda_total": -3.8975072071554764,
+          "eda_plus_cds_water": -5.349189079443223
+        }
+      }
+    }
+  }
+}
