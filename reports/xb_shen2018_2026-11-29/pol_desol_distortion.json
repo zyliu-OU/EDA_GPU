@@ -1,0 +1,554 @@
+{
+ "xb_Br2_H2O": {
+  "S": {
+   "e_gas_at_gas_density": -5224.751195976125,
+   "e_gas_at_sol_density": -5224.750355473828,
+   "distortion_kcal": 0.5274231544438155
+  },
+  "A": {
+   "e_gas_at_gas_density": -76.40878876343497,
+   "e_gas_at_sol_density": -76.40818583890696,
+   "distortion_kcal": 0.37834085343348073
+  },
+  "B": {
+   "e_gas_at_gas_density": -5148.335239595688,
+   "e_gas_at_sol_density": -5148.335150716471,
+   "distortion_kcal": 0.05577255096081575
+  },
+  "delta_distortion_kcal": 0.09330975004951901,
+  "desol_ours": -0.6347982838819016,
+  "desol_ref": -0.68,
+  "desol_corrected": -0.5414885338323826,
+  "pol_ours": -3.5880969353382195,
+  "pol_ref": -3.85,
+  "pol_corrected": -3.6814066853877385
+ },
+ "xb_Br2_H2S": {
+  "S": {
+   "e_gas_at_gas_density": -5547.707238622007,
+   "e_gas_at_sol_density": -5547.705988961768,
+   "distortion_kcal": 0.7841736395105208
+  },
+  "A": {
+   "e_gas_at_gas_density": -399.3655570267188,
+   "e_gas_at_sol_density": -399.36516905165917,
+   "distortion_kcal": 0.24345802560765262
+  },
+  "B": {
+   "e_gas_at_gas_density": -5148.334227179861,
+   "e_gas_at_sol_density": -5148.334127825419,
+   "distortion_kcal": 0.062345853496192406
+  },
+  "delta_distortion_kcal": 0.4783697604066757,
+  "desol_ours": -2.007359923019452,
+  "desol_ref": -1.53,
+  "desol_corrected": -1.5289901626127764,
+  "pol_ours": -8.132667722226133,
+  "pol_ref": -8.84,
+  "pol_corrected": -8.611037482632808
+ },
+ "xb_Br2_HCN": {
+  "S": {
+   "e_gas_at_gas_density": -5241.743527729991,
+   "e_gas_at_sol_density": -5241.742204416635,
+   "distortion_kcal": 0.8303916678960831
+  },
+  "A": {
+   "e_gas_at_gas_density": -93.40222242586714,
+   "e_gas_at_sol_density": -93.40097512140738,
+   "distortion_kcal": 0.7826953654572963
+  },
+  "B": {
+   "e_gas_at_gas_density": -5148.335584405806,
+   "e_gas_at_sol_density": -5148.335496924188,
+   "distortion_kcal": 0.05489554397733495
+  },
+  "delta_distortion_kcal": -0.007199241538548194,
+  "desol_ours": -0.1300349218889301,
+  "desol_ref": -0.31,
+  "desol_corrected": -0.1372341634274783,
+  "pol_ours": -2.7536176580262524,
+  "pol_ref": -2.78,
+  "pol_corrected": -2.746418416487704
+ },
+ "xb_Br2_Me2O": {
+  "S": {
+   "e_gas_at_gas_density": -5303.312899535756,
+   "e_gas_at_sol_density": -5303.31229385952,
+   "distortion_kcal": 0.38006757618128023
+  },
+  "A": {
+   "e_gas_at_gas_density": -154.9669997812232,
+   "e_gas_at_sol_density": -154.9666296665983,
+   "distortion_kcal": 0.23225043359070477
+  },
+  "B": {
+   "e_gas_at_gas_density": -5148.335686271125,
+   "e_gas_at_sol_density": -5148.335591562297,
+   "distortion_kcal": 0.059430687047443906
+  },
+  "delta_distortion_kcal": 0.08838645554313156,
+  "desol_ours": -0.5730986351741104,
+  "desol_ref": -0.48,
+  "desol_corrected": -0.48471217963097885,
+  "pol_ours": -5.997317185145132,
+  "pol_ref": -6.2,
+  "pol_corrected": -6.085703640688264
+ },
+ "xb_Br2_NH3": {
+  "S": {
+   "e_gas_at_gas_density": -5204.874751416446,
+   "e_gas_at_sol_density": -5204.866252169739,
+   "distortion_kcal": 5.333357830686503
+  },
+  "A": {
+   "e_gas_at_gas_density": -56.53546213276036,
+   "e_gas_at_sol_density": -56.53532455879399,
+   "distortion_kcal": 0.08632896727295841
+  },
+  "B": {
+   "e_gas_at_gas_density": -5148.324371581442,
+   "e_gas_at_sol_density": -5148.324242601831,
+   "distortion_kcal": 0.08093592783220617
+  },
+  "delta_distortion_kcal": 5.1660929355813385,
+  "desol_ours": -17.779654829095698,
+  "desol_ref": -12.08,
+  "desol_corrected": -12.613561893514358,
+  "pol_ours": -45.55328581567679,
+  "pol_ref": -50.44,
+  "pol_corrected": -50.71937875125813
+ },
+ "xb_Br2_pyridine": {
+  "S": {
+   "e_gas_at_gas_density": -5396.555307758854,
+   "e_gas_at_sol_density": -5396.548547215476,
+   "distortion_kcal": 4.242305018971652
+  },
+  "A": {
+   "e_gas_at_gas_density": -248.21019560381637,
+   "e_gas_at_sol_density": -248.20961162398413,
+   "distortion_kcal": 0.36645287735720977
+  },
+  "B": {
+   "e_gas_at_gas_density": -5148.323531881605,
+   "e_gas_at_sol_density": -5148.32340040304,
+   "distortion_kcal": 0.0825040451535524
+  },
+  "delta_distortion_kcal": 3.7933480964608894,
+  "desol_ours": -14.04951582340056,
+  "desol_ref": -10.18,
+  "desol_corrected": -10.25616772693967,
+  "pol_ours": -57.81173385439077,
+  "pol_ref": -61.79,
+  "pol_corrected": -61.60508195085166
+ },
+ "xb_BrF_H2O": {
+  "S": {
+   "e_gas_at_gas_density": -2750.3492455028086,
+   "e_gas_at_sol_density": -2750.347431126224,
+   "distortion_kcal": 1.138538496278954
+  },
+  "A": {
+   "e_gas_at_gas_density": -76.40883916665926,
+   "e_gas_at_sol_density": -76.40825290206101,
+   "distortion_kcal": 0.3678865896755751
+  },
+  "B": {
+   "e_gas_at_gas_density": -2673.927552701705,
+   "e_gas_at_sol_density": -2673.9273426358154,
+   "distortion_kcal": 0.13181833576592808
+  },
+  "delta_distortion_kcal": 0.6388335708374508,
+  "desol_ours": -3.366887155969471,
+  "desol_ref": -2.73,
+  "desol_corrected": -2.7280535851320202,
+  "pol_ours": -10.370892405738285,
+  "pol_ref": -11.37,
+  "pol_corrected": -11.009725976575735
+ },
+ "xb_BrF_H2S": {
+  "S": {
+   "e_gas_at_gas_density": -3073.303660792712,
+   "e_gas_at_sol_density": -3073.2991562756906,
+   "distortion_kcal": 2.8266271066975275
+  },
+  "A": {
+   "e_gas_at_gas_density": -399.36562900822906,
+   "e_gas_at_sol_density": -399.3652492597627,
+   "distortion_kcal": 0.23829576036764122
+  },
+  "B": {
+   "e_gas_at_gas_density": -2673.922312777881,
+   "e_gas_at_sol_density": -2673.9220490871544,
+   "distortion_kcal": 0.1654684291283806
+  },
+  "delta_distortion_kcal": 2.4228629172015057,
+  "desol_ours": -8.939334175767831,
+  "desol_ref": -6.92,
+  "desol_corrected": -6.516471258566325,
+  "pol_ours": -28.800380408547515,
+  "pol_ref": -31.51,
+  "pol_corrected": -31.22324332574902
+ },
+ "xb_BrF_HCN": {
+  "S": {
+   "e_gas_at_gas_density": -2767.341302122212,
+   "e_gas_at_sol_density": -2767.3393644566904,
+   "distortion_kcal": 1.2159034721102662
+  },
+  "A": {
+   "e_gas_at_gas_density": -93.40224118179086,
+   "e_gas_at_sol_density": -93.4010737756523,
+   "distortion_kcal": 0.7325584119453508
+  },
+  "B": {
+   "e_gas_at_gas_density": -2673.928053091564,
+   "e_gas_at_sol_density": -2673.9278560961357,
+   "distortion_kcal": 0.12361649757321186
+  },
+  "delta_distortion_kcal": 0.35972856259170355,
+  "desol_ours": -2.252794731391834,
+  "desol_ref": -2.03,
+  "desol_corrected": -1.8930661688001305,
+  "pol_ours": -9.768084568836807,
+  "pol_ref": -10.01,
+  "pol_corrected": -10.12781313142851
+ },
+ "xb_BrF_Me2O": {
+  "S": {
+   "e_gas_at_gas_density": -2828.9118726848915,
+   "e_gas_at_sol_density": -2828.909931199894,
+   "distortion_kcal": 1.2183002296149574
+  },
+  "A": {
+   "e_gas_at_gas_density": -154.9664221909684,
+   "e_gas_at_sol_density": -154.96607654509762,
+   "distortion_kcal": 0.2168960585546574
+  },
+  "B": {
+   "e_gas_at_gas_density": -2673.92683878544,
+   "e_gas_at_sol_density": -2673.9266627500983,
+   "distortion_kcal": 0.11046384461926387
+  },
+  "delta_distortion_kcal": 0.8909403264410363,
+  "desol_ours": -4.400636247690747,
+  "desol_ref": -3.52,
+  "desol_corrected": -3.50969592124971,
+  "pol_ours": -19.267792785682342,
+  "pol_ref": -20.59,
+  "pol_corrected": -20.15873311212338
+ },
+ "xb_BrF_NH3": {
+  "S": {
+   "e_gas_at_gas_density": -2730.4819757967225,
+   "e_gas_at_sol_density": -2730.4744832199876,
+   "distortion_kcal": 4.70166288580662
+  },
+  "A": {
+   "e_gas_at_gas_density": -56.53566927811583,
+   "e_gas_at_sol_density": -56.53552199366564,
+   "distortion_kcal": 0.0924223878691749
+  },
+  "B": {
+   "e_gas_at_gas_density": -2673.9162643559575,
+   "e_gas_at_sol_density": -2673.9159026176476,
+   "distortion_kcal": 0.22699421660119565
+  },
+  "delta_distortion_kcal": 4.382246281336249,
+  "desol_ours": -18.37324868268469,
+  "desol_ref": -10.94,
+  "desol_corrected": -13.99100240134844,
+  "pol_ours": -50.926064837668,
+  "pol_ref": -54.92,
+  "pol_corrected": -55.30831111900425
+ },
+ "xb_BrF_pyridine": {
+  "S": {
+   "e_gas_at_gas_density": -2922.1639246542313,
+   "e_gas_at_sol_density": -2922.1579064843163,
+   "distortion_kcal": 3.776458637818998
+  },
+  "A": {
+   "e_gas_at_gas_density": -248.21051877070565,
+   "e_gas_at_sol_density": -248.20993386267784,
+   "distortion_kcal": 0.3670353288656506
+  },
+  "B": {
+   "e_gas_at_gas_density": -2673.916174118948,
+   "e_gas_at_sol_density": -2673.915855017664,
+   "distortion_kcal": 0.2002390790489188
+  },
+  "delta_distortion_kcal": 3.2091842299044284,
+  "desol_ours": -14.214089910212394,
+  "desol_ref": -10.88,
+  "desol_corrected": -11.004905680307965,
+  "pol_ours": -60.53065715103272,
+  "pol_ref": -63.89,
+  "pol_corrected": -63.73984138093715
+ },
+ "xb_Cl2_H2O": {
+  "S": {
+   "e_gas_at_gas_density": -996.7479635795534,
+   "e_gas_at_sol_density": -996.7472185967298,
+   "distortion_kcal": 0.46748377975253086
+  },
+  "A": {
+   "e_gas_at_gas_density": -76.40879636336814,
+   "e_gas_at_sol_density": -76.4081581360305,
+   "distortion_kcal": 0.40049370093863546
+  },
+  "B": {
+   "e_gas_at_gas_density": -920.3336562791588,
+   "e_gas_at_sol_density": -920.3336134319519,
+   "distortion_kcal": 0.02688702829028472
+  },
+  "delta_distortion_kcal": 0.040103050523610684,
+  "desol_ours": -0.27240269954431484,
+  "desol_ref": -0.38,
+  "desol_corrected": -0.23229964902070416,
+  "pol_ours": -2.389440332497833,
+  "pol_ref": -2.59,
+  "pol_corrected": -2.4295433830214437
+ },
+ "xb_Cl2_H2S": {
+  "S": {
+   "e_gas_at_gas_density": -1319.7044330885594,
+   "e_gas_at_sol_density": -1319.7039114866168,
+   "distortion_kcal": 0.32731016066156104
+  },
+  "A": {
+   "e_gas_at_gas_density": -399.3655067924327,
+   "e_gas_at_sol_density": -399.3651145969792,
+   "distortion_kcal": 0.24610636274003284
+  },
+  "B": {
+   "e_gas_at_gas_density": -920.3334161119571,
+   "e_gas_at_sol_density": -920.3333706651159,
+   "distortion_kcal": 0.02851832343344401
+  },
+  "delta_distortion_kcal": 0.052685474488084194,
+  "desol_ours": -0.4599401409938735,
+  "desol_ref": -0.49,
+  "desol_corrected": -0.4072546665057893,
+  "pol_ours": -3.6542657387268807,
+  "pol_ref": -3.92,
+  "pol_corrected": -3.706951213214965
+ },
+ "xb_Cl2_HCN": {
+  "S": {
+   "e_gas_at_gas_density": -1013.7404172302774,
+   "e_gas_at_sol_density": -1013.7390773435234,
+   "distortion_kcal": 0.8407916322643171
+  },
+  "A": {
+   "e_gas_at_gas_density": -93.40223018245841,
+   "e_gas_at_sol_density": -93.40094057807661,
+   "distortion_kcal": 0.8092389672889275
+  },
+  "B": {
+   "e_gas_at_gas_density": -920.3339013231628,
+   "e_gas_at_sol_density": -920.3338590440928,
+   "distortion_kcal": 0.02653051693321772
+  },
+  "delta_distortion_kcal": 0.005022148042171836,
+  "desol_ours": -0.038737973883127816,
+  "desol_ref": -0.11,
+  "desol_corrected": -0.033715825840955976,
+  "pol_ours": -1.6869857369418226,
+  "pol_ref": -1.72,
+  "pol_corrected": -1.6920078849839946
+ },
+ "xb_Cl2_Me2O": {
+  "S": {
+   "e_gas_at_gas_density": -1075.3089016138817,
+   "e_gas_at_sol_density": -1075.3084257694265,
+   "distortion_kcal": 0.2985969037854374
+  },
+  "A": {
+   "e_gas_at_gas_density": -154.9671017618441,
+   "e_gas_at_sol_density": -154.96670544601437,
+   "distortion_kcal": 0.2486919378532706
+  },
+  "B": {
+   "e_gas_at_gas_density": -920.3338733815928,
+   "e_gas_at_sol_density": -920.3338270069086,
+   "distortion_kcal": 0.029100553682215497
+  },
+  "delta_distortion_kcal": 0.020804412249951314,
+  "desol_ours": -0.14520496271882993,
+  "desol_ref": -0.18,
+  "desol_corrected": -0.12440055046887862,
+  "pol_ours": -3.489666017507387,
+  "pol_ref": -3.65,
+  "pol_corrected": -3.510470429757338
+ },
+ "xb_Cl2_NH3": {
+  "S": {
+   "e_gas_at_gas_density": -976.8568385325182,
+   "e_gas_at_sol_density": -976.8444906287082,
+   "distortion_kcal": 7.748426624813086
+  },
+  "A": {
+   "e_gas_at_gas_density": -56.53530421751784,
+   "e_gas_at_sol_density": -56.535159242032385,
+   "distortion_kcal": 0.09097349062062308
+  },
+  "B": {
+   "e_gas_at_gas_density": -920.3060266233582,
+   "e_gas_at_sol_density": -920.3059391898854,
+   "distortion_kcal": 0.05486533252647212
+  },
+  "delta_distortion_kcal": 7.60258780166599,
+  "desol_ours": -26.181289495636072,
+  "desol_ref": -17.34,
+  "desol_corrected": -18.578701693970082,
+  "pol_ours": -78.35186582335281,
+  "pol_ref": -86.75,
+  "pol_corrected": -85.9544536250188
+ },
+ "xb_ClF_H2O": {
+  "S": {
+   "e_gas_at_gas_density": -636.3399571889172,
+   "e_gas_at_sol_density": -636.3388554797644,
+   "distortion_kcal": 0.6913329309426414
+  },
+  "A": {
+   "e_gas_at_gas_density": -76.4088531047217,
+   "e_gas_at_sol_density": -76.40824499196971,
+   "distortion_kcal": 0.3815965131342981
+  },
+  "B": {
+   "e_gas_at_gas_density": -559.9215477922702,
+   "e_gas_at_sol_density": -559.9214628708601,
+   "distortion_kcal": 0.05328898939626768
+  },
+  "delta_distortion_kcal": 0.2564474284120756,
+  "desol_ours": -1.5767424396008676,
+  "desol_ref": -1.4,
+  "desol_corrected": -1.320295011188792,
+  "pol_ours": -6.049314027988632,
+  "pol_ref": -6.52,
+  "pol_corrected": -6.305761456400707
+ },
+ "xb_ClF_H2S": {
+  "S": {
+   "e_gas_at_gas_density": -959.2916401280884,
+   "e_gas_at_sol_density": -959.2877918453999,
+   "distortion_kcal": 2.414833845678302
+  },
+  "A": {
+   "e_gas_at_gas_density": -399.36561342839906,
+   "e_gas_at_sol_density": -399.3652324772142,
+   "distortion_kcal": 0.23905047763481965
+  },
+  "B": {
+   "e_gas_at_gas_density": -559.9142730446753,
+   "e_gas_at_sol_density": -559.9141480302363,
+   "distortion_kcal": 0.07844774481912037
+  },
+  "delta_distortion_kcal": 2.097335623224362,
+  "desol_ours": -7.8465647854415215,
+  "desol_ref": -5.59,
+  "desol_corrected": -5.749229162217159,
+  "pol_ours": -27.904918781766096,
+  "pol_ref": -30.8,
+  "pol_corrected": -30.00225440499046
+ },
+ "xb_ClF_HCN": {
+  "S": {
+   "e_gas_at_gas_density": -653.3319977468288,
+   "e_gas_at_sol_density": -653.3305943992855,
+   "distortion_kcal": 0.8806138787814699
+  },
+  "A": {
+   "e_gas_at_gas_density": -93.4022549299287,
+   "e_gas_at_sol_density": -93.40101777444036,
+   "distortion_kcal": 0.7763267897445317
+  },
+  "B": {
+   "e_gas_at_gas_density": -559.9218401100325,
+   "e_gas_at_sol_density": -559.9217612801449,
+   "distortion_kcal": 0.04946650128482103
+  },
+  "delta_distortion_kcal": 0.05482058775211714,
+  "desol_ours": -0.7233468044005659,
+  "desol_ref": -0.86,
+  "desol_corrected": -0.6685262166484487,
+  "pol_ours": -4.3480462810857,
+  "pol_ref": -4.52,
+  "pol_corrected": -4.402866868837817
+ },
+ "xb_ClF_Me2O": {
+  "S": {
+   "e_gas_at_gas_density": -714.9012610370025,
+   "e_gas_at_sol_density": -714.9001019835594,
+   "distortion_kcal": 0.7273170164733527
+  },
+  "A": {
+   "e_gas_at_gas_density": -154.96685061559984,
+   "e_gas_at_sol_density": -154.9664774170793,
+   "distortion_kcal": 0.2341856073273234
+  },
+  "B": {
+   "e_gas_at_gas_density": -559.920791813599,
+   "e_gas_at_sol_density": -559.9207221269495,
+   "distortion_kcal": 0.04372903274346049
+  },
+  "delta_distortion_kcal": 0.44940237640256875,
+  "desol_ours": -2.373312941594726,
+  "desol_ref": -2.01,
+  "desol_corrected": -1.9239105651921573,
+  "pol_ours": -12.69062818293072,
+  "pol_ref": -13.7,
+  "pol_corrected": -13.140030559333288
+ },
+ "xb_ClF_NH3": {
+  "S": {
+   "e_gas_at_gas_density": -616.4638117027962,
+   "e_gas_at_sol_density": -616.4551521590415,
+   "distortion_kcal": 5.4339457465759775
+  },
+  "A": {
+   "e_gas_at_gas_density": -56.53554042027376,
+   "e_gas_at_sol_density": -56.535381601924726,
+   "distortion_kcal": 0.0996600186648324
+  },
+  "B": {
+   "e_gas_at_gas_density": -559.9003073048343,
+   "e_gas_at_sol_density": -559.9000960966215,
+   "distortion_kcal": 0.13253515452980105
+  },
+  "delta_distortion_kcal": 5.201750573381344,
+  "desol_ours": -21.59422999709006,
+  "desol_ref": -15.64,
+  "desol_corrected": -16.392479423708718,
+  "pol_ours": -69.44500607185418,
+  "pol_ref": -76.37,
+  "pol_corrected": -74.64675664523553
+ },
+ "xb_ClF_pyridine": {
+  "S": {
+   "e_gas_at_gas_density": -808.1436249699598,
+   "e_gas_at_sol_density": -808.1357146989637,
+   "distortion_kcal": 4.963769991919536
+  },
+  "A": {
+   "e_gas_at_gas_density": -248.20985010557393,
+   "e_gas_at_sol_density": -248.2092493202698,
+   "distortion_kcal": 0.376998470181332
+  },
+  "B": {
+   "e_gas_at_gas_density": -559.8944403372075,
+   "e_gas_at_sol_density": -559.8942324142299,
+   "distortion_kcal": 0.13047363827603678
+  },
+  "delta_distortion_kcal": 4.456297883462168,
+  "desol_ours": -19.579865501358007,
+  "desol_ref": -14.48,
+  "desol_corrected": -15.12356761789584,
+  "pol_ours": -93.15521020596204,
+  "pol_ref": -99.27,
+  "pol_corrected": -97.6115080894242
+ }
+}

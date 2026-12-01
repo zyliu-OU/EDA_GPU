@@ -180,3 +180,41 @@ Open question for the user: the pol/desol partition difference in water.
    cavity or charge renormalisation. See which convention moves about ⅓ of the relaxation solvation term into pol at
    fixed total. About 1 h GPU. This is a new run, so it needs explicit approval, and it may not find the cause.
 Pushed 43e9475. Do not start anything until the user chooses.
+
+## 2026-11-30: user picked pol/desol option 2 (get the source)
+- Checked the Shen ESI: there are no Cartesians. Table S2 gives only R(X···Y) and the Y–X···Y angle, for 5 ε values. Our
+  re-optimized geometries already match R to MAD 0.004 Å (gas) and 0.003 Å (water), so reusing their geometry would not change the result.
+- Waiting for the user to put the PDF of Su, Liu & Wu, JCP 137, 034111 (2012) and/or the XEDA source in the repo root. Then
+  compare its pol/desol partition rule with `src/eda_gpu` (analysis only). No run is approved.
+
+## 2026-11-30: EDA-PCM 2012 paper read (analysis only, nothing committed)
+- The PDF is in the repo root (gitignored). Its filename contains a newline: "Free energy decomposition analysis of bonding and nonbonding\ninteractions in solution.pdf".
+- Findings:
+  - The paper says desol is "not equal to the difference of solvation free energy between the sum of monomers and complex", which is
+    what we compute (`gks.py:300`). It defines desol only in words: the change in solute–solvent interaction "from monomers' reaction
+    fields to complex's reaction field".
+  - Eq. 27 (KS) adds Σ_A⟨Ψ_A(S⁻¹)|½V_A|Ψ_A(S⁻¹)⟩ to G(3). This term is absent from the HF Eq. 13. Monomers use the complex cavity when
+    they overlap (same as ours). The paper uses UFF×1.1 with the FIXPVA cavity.
+- Tested on the stored `pol_desol_bilinear.json` (no SCF): Q(S) − B(S,A) − B(S,B), i.e. the complex density in the complex field minus in
+  the frozen monomer fields, gives desol MAD 0.91 vs Shen (ours 2.09), slope 0.80, r 0.987. Strong-CT cases are still off by 3–6
+  kcal/mol (Cl2···NH3 −23.8 vs ref −17.3). Better, but not exact.
+- Waiting for the user: adopt it as an approximation, get XEDA, or keep the current partition and cite the paper.
+
+## 2026-11-30: XEDA paper read (Tang et al., JCC 42, 2341, 2021; PDF in the repo root, filename contains a newline)
+- §2.4 and §3: desol is "the difference of solute–solvent interacting energy from monomers' reaction fields to complex's reaction field". It
+  "depends on the monomers' distance, not simply on the solvation free energy difference". The other terms use the gas-phase
+  expressions with SCRF orbitals. Implementation: "the energy module … employs the solvation computation procedure in GAMESS to compute
+  the solvation free energies in different steps". No download or source information is given (data statement only).
+- Hypothesis (not tested): GAMESS solvation free energy = G_sol − E_gas(gas SCF), so it includes the solute's electronic distortion.
+  Then desol_XEDA = ours + [dist(S) − dist(A) − dist(B)], with dist = E_gas[ρ_sol] − E_gas[ρ_gas] at the same geometry, and pol
+  absorbs the opposite change. The sign matches the gap: ref desol is less negative and ref pol more negative.
+- The test needs gas SCFs at the 23 water geometries (complex + 2 fragments in the complex basis), ~20–40 min. E_gas[ρ_sol] comes
+  from the archived densities. This is a new run: waiting for user approval.
+
+## 2026-11-30: distortion test done (approved), nothing running
+- Unit `xb-distortion`, script `reports/xb_shen2018_2026-11-29/pol_desol_distortion.py` → `pol_desol_distortion.json`, log
+  `runs/xb_distortion.log`. 23/23 cases, ~10 min.
+- Confirmed: desol_XEDA ≈ desol_ours + dist(S) − dist(A) − dist(B), with dist = E_gas[ρ_sol] − E_gas[ρ_gas] at the same geometry
+  (fragments in the complex basis). desol MAD 2.09 → 0.36 (max 3.05, BrF···NH3), pol 2.14 → 0.40 (max 1.72).
+- Not yet documented in the report README or VALIDATION, and not committed. Next for the user to decide: write up, add an
+  XEDA-compatible desol option to `gks.py` (3 extra gas SCFs per EDA), push.

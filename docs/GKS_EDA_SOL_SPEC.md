@@ -42,6 +42,10 @@ evaluated independently by a vacuum calculation on D_X and must equal G_X − E_
    electrostatic solvation free energy E_solv[D_X] (including the nuclear contribution and the
    ½ factor), so ΔG_desol = E_solv[D_S] − Σ E_solv[D_M]. This is the only reading under which
    Eq. 12 holds with the six terms defined as stated.
+   *Checked 2026-11-30 against Shen 2018 and the EDA-PCM/XEDA papers:* XEDA's desolvation instead uses GAMESS solvation
+   free energies relative to separate gas SCFs, i.e. ΔG_desol(XEDA) = ΔG_desol(here) + Σ_X ±(E_gas[D_X] − E_gas[D_X^gas]),
+   complex minus monomers, and ΔG_pol(XEDA) is lower by the same amount. Eq. 12 and the total are unchanged. This
+   reproduces Shen 2018 desol to MAD 0.36 kcal/mol (`reports/xb_shen2018_2026-11-29/README.md`).
 3. **Monomer cavity** (*interpretation of Section 2.3*): each monomer SCRF uses the full
    supermolecule cavity (spheres on all complex atoms) with only its own nuclei generating the
    surface nuclear potential, i.e. a cavity analogue of counterpoise. The library ghost-atom

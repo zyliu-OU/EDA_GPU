@@ -83,7 +83,7 @@ Findings:
    25 % smaller (ClF···NH3: −18 vs −24 kcal/mol). That changes the complex free energy at first order, by about
    5 kcal/mol, so totals should then disagree, but they agree.
 
-**Conclusion.** The published GKS-EDA(sol) equations (review Eqs. 12–14; Shen Eq. 6) do not pin down the pol/desol
+**Conclusion (superseded 2026-11-30, see "Resolution" below).** The published GKS-EDA(sol) equations (review Eqs. 12–14; Shen Eq. 6) do not pin down the pol/desol
 boundary. The reference code (XEDA in GAMESS) uses a partition we cannot reconstruct from the stored densities with
 any simple convention. Our partition is internally consistent: the six terms use SCRF orbitals and the gas
 functional, and desolvation is the full PCM term. Until matched XEDA output or the EDA-PCM derivation (Su, Liu & Wu,
@@ -98,3 +98,73 @@ Next steps that would settle it (need approval or outside input):
 - Obtain the 2012 EDA-PCM paper or the XEDA source.
 - Run small diagnostic SCFs, e.g. IEF-PCM, a GEPOL-like cavity, or charge renormalisation on 3 strong complexes,
   to see which convention moves pol/desol by ⅓ of the relaxation term at fixed total.
+
+## Resolution: XEDA desolvation includes solute distortion (2026-11-30)
+**Sources read.** Su, Liu & Wu, JCP 137, 034111 (2012), EDA-PCM; Tang et al., JCC 42, 2341 (2021), XEDA. Both define
+ΔG_desol only in words: "the difference of solute-solvent interacting energy from monomers' reaction fields to complex's
+reaction field". Both state that it is not simply the solvation free energy difference between supermolecule and monomers,
+which is what we compute. Tang 2021 §3 gives the implementation: XEDA "employs the solvation computation procedure in
+GAMESS to compute the solvation free energies in different steps". A GAMESS solvation free energy is measured against a
+separate gas-phase SCF, so it contains the solute's electronic distortion energy.
+
+**Hypothesis.** For each reference state X (complex S; fragments A, B in the complex basis), at fixed geometry:
+
+    dist(X) = E_gas[ρ_X(solution)] − E_gas[ρ_X(gas SCF)]   ≥ 0
+    desol_XEDA = desol_ours + dist(S) − dist(A) − dist(B)
+    pol_XEDA   = pol_ours   − [dist(S) − dist(A) − dist(B)]
+
+The other terms and the total do not change.
+
+**Test (approved run).** `pol_desol_distortion.py` → `pol_desol_distortion.json`. It runs gas-phase SCFs at the 23 water
+geometries (complex plus both fragments with ghost atoms; same M06-2X/aug-cc-pVDZ settings, thermal guards on, seeded from
+the archived SCRF densities). E_gas[ρ(solution)] is the archived `energy_hartree`. It took about 10 min on the GPU (systemd unit
+`xb-distortion`, log `runs/xb_distortion.log`).
+
+| term vs Shen (water, n = 23) | MAD before | MAD after | max before | max after | slope after | r after |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| desolvation | 2.09 | **0.36** | 8.84 | 3.05 | 0.92 | 0.996 |
+| polarization | 2.14 | **0.40** | 8.40 | 1.72 | 1.01 | 1.000 |
+
+Per complex (kcal/mol, sorted by Δdist):
+
+| complex | dist(S) | dist(A)+dist(B) | Δdist | desol ours | desol corrected | desol ref | pol ours | pol corrected | pol ref |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Cl2···NH3 | 7.75 | 0.15 | 7.60 | -26.18 | -18.58 | -17.34 | -78.35 | -85.95 | -86.75 |
+| ClF···NH3 | 5.43 | 0.23 | 5.20 | -21.59 | -16.39 | -15.64 | -69.45 | -74.65 | -76.37 |
+| Br2···NH3 | 5.33 | 0.17 | 5.17 | -17.78 | -12.61 | -12.08 | -45.55 | -50.72 | -50.44 |
+| ClF···pyridine | 4.96 | 0.51 | 4.46 | -19.58 | -15.12 | -14.48 | -93.16 | -97.61 | -99.27 |
+| BrF···NH3 | 4.70 | 0.32 | 4.38 | -18.37 | -13.99 | -10.94 | -50.93 | -55.31 | -54.92 |
+| Br2···pyridine | 4.24 | 0.45 | 3.79 | -14.05 | -10.26 | -10.18 | -57.81 | -61.61 | -61.79 |
+| BrF···pyridine | 3.78 | 0.57 | 3.21 | -14.21 | -11.00 | -10.88 | -60.53 | -63.74 | -63.89 |
+| BrF···H2S | 2.83 | 0.40 | 2.42 | -8.94 | -6.52 | -6.92 | -28.80 | -31.22 | -31.51 |
+| ClF···H2S | 2.41 | 0.32 | 2.10 | -7.85 | -5.75 | -5.59 | -27.90 | -30.00 | -30.80 |
+| BrF···Me2O | 1.22 | 0.33 | 0.89 | -4.40 | -3.51 | -3.52 | -19.27 | -20.16 | -20.59 |
+| BrF···H2O | 1.14 | 0.50 | 0.64 | -3.37 | -2.73 | -2.73 | -10.37 | -11.01 | -11.37 |
+| Br2···H2S | 0.78 | 0.31 | 0.48 | -2.01 | -1.53 | -1.53 | -8.13 | -8.61 | -8.84 |
+| ClF···Me2O | 0.73 | 0.28 | 0.45 | -2.37 | -1.92 | -2.01 | -12.69 | -13.14 | -13.70 |
+| BrF···HCN | 1.22 | 0.86 | 0.36 | -2.25 | -1.89 | -2.03 | -9.77 | -10.13 | -10.01 |
+| ClF···H2O | 0.69 | 0.43 | 0.26 | -1.58 | -1.32 | -1.40 | -6.05 | -6.31 | -6.52 |
+| Br2···H2O | 0.53 | 0.43 | 0.09 | -0.63 | -0.54 | -0.68 | -3.59 | -3.68 | -3.85 |
+| Br2···Me2O | 0.38 | 0.29 | 0.09 | -0.57 | -0.48 | -0.48 | -6.00 | -6.09 | -6.20 |
+| ClF···HCN | 0.88 | 0.83 | 0.05 | -0.72 | -0.67 | -0.86 | -4.35 | -4.40 | -4.52 |
+| Cl2···H2S | 0.33 | 0.27 | 0.05 | -0.46 | -0.41 | -0.49 | -3.65 | -3.71 | -3.92 |
+| Cl2···H2O | 0.47 | 0.43 | 0.04 | -0.27 | -0.23 | -0.38 | -2.39 | -2.43 | -2.59 |
+| Cl2···Me2O | 0.30 | 0.28 | 0.02 | -0.15 | -0.12 | -0.18 | -3.49 | -3.51 | -3.65 |
+| Cl2···HCN | 0.84 | 0.84 | 0.01 | -0.04 | -0.03 | -0.11 | -1.69 | -1.69 | -1.72 |
+| Br2···HCN | 0.83 | 0.84 | -0.01 | -0.13 | -0.14 | -0.31 | -2.75 | -2.75 | -2.78 |
+
+**Reading.**
+- The cause is found. The correction closes about 80–85 % of the gap, and pol and desol now match Shen as well as ele, Pauli
+  and corr+disp do (MAD 0.28–0.40). 18/23 complexes have desol within 0.5 kcal/mol (median 0.14).
+- The remainder is small but systematic for the strongest charge-transfer complexes: corrected desol is still slightly too
+  negative (slope 0.92). Cl2···NH3 is off by 1.24, and BrF···NH3 by 3.05, the only large residual. Likely causes are the
+  FIXPVA vs Lebedev tessellation and the re-optimized geometries, to which these strongly polarized NH3 complexes are most
+  sensitive. This is not confirmed without XEDA output.
+- Earlier candidate built from the paper's wording (complex density in the complex field minus in the frozen monomer fields):
+  desol MAD 0.91. The distortion term explains the data better.
+- Our default partition is internally consistent: all gas-form terms use the gas functional at SCRF densities, and desol is
+  the PCM term only. It books the distortion energy under polarization, while XEDA books it under desolvation. Both are valid
+  conventions with the same total. To compare with XEDA/GAMESS numbers, use the XEDA convention.
+
+**Status.** pol and desol each count as externally checked against Shen 2018 under the XEDA convention. pol + desol agrees in
+either convention.

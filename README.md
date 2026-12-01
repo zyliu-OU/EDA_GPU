@@ -24,8 +24,8 @@ optimization).
   elution % acetonitrile better than the reagents' logD.
 
 All application results are exploratory. They come from small models with 5 placements per complex. The solvated
-decomposition has one external check (Shen 2018 halogen bonds, §3.3): totals agree, but the polarization/desolvation
-split does not.
+decomposition has one external check (Shen 2018 halogen bonds, §3.3). Every term agrees once desolvation follows the
+XEDA convention, which includes solute distortion.
 
 ## Key findings
 
@@ -36,7 +36,7 @@ split does not.
 | 3 | The ion-pair energy per phosphate is almost base-independent; the reagent holds the residue "at arm's length" | [§4.2](#42-ion-pairs-and-ternary-complexes) |
 | 4 | Reagent order on the C8 patch: ρ = 0.7 (n = 5), 0.45 (n = 8); 0.75–0.83 off the central hollow (off-centre re-sampling confirms the DEA outlier is a hollow effect); logD explains elution better than any EDA descriptor | [§4.3–4.4](#43-reagents-on-the-c8-patch) |
 | 5 | Base order on the C8 patch, C < U < G < A, matches measured NTP retention (the silanol model inverted it), but only through bases inserted into the patch's central hollow; on the flat chain surface the order is lost, and dT does not reproduce T > A | [§4.5](#45-rna-bases-on-the-c8-patch-vs-nucleotide-retention) |
-| 6 | External check of the solvated EDA (Shen 2018, 24 halogen bonds): gas terms ≤ 0.4 kcal/mol MAD; in water the totals agree (0.6) but the polarization/desolvation split differs by up to 9 kcal/mol | [§3.3](#33-solvated-decomposition) |
+| 6 | External check of the solvated EDA (Shen 2018, 24 halogen bonds): gas terms ≤ 0.4 kcal/mol MAD; in water all terms ≤ 0.62 kcal/mol MAD once desolvation includes solute distortion (XEDA convention) | [§3.3](#33-solvated-decomposition) |
 
 ## Contents
 
@@ -77,7 +77,7 @@ The project does not claim to be a port of GAMESS or XEDA. It also does not pred
 | Geometry optimization (geomeTRIC), frozen atoms and constraints | Tested on CPU and GPU (water, water dimer) |
 | Machine-readable results | Settings, units, convergence, versions, hardware, timing, chemical metadata, XYZ trajectories |
 | Complete gas-phase GKS-EDA (six terms) | Restricted and unrestricted, CPU and GPU; matches the published benchmark |
-| GKS-EDA(sol) with C-PCM / IEF-PCM | CPU and GPU; internal checks pass; external check (Shen 2018): totals ≤ 0.6 kcal/mol MAD, pol/desol split differs |
+| GKS-EDA(sol) with C-PCM / IEF-PCM | CPU and GPU; internal checks pass; external check (Shen 2018): all terms ≤ 0.62 kcal/mol MAD (pol/desol in XEDA convention) |
 | Three-body decomposition, SMD-CDS nonpolar term, buried SASA | Analysis scripts for the HPLC study |
 | Thermal and workload guards | GPU/CPU temperature cooldowns and duty-cycle pacing, recorded in each result |
 
@@ -92,8 +92,9 @@ dispersion correction. Pauli = exchange + repulsion.
 
 GKS-EDA(sol) (review Eqs. 12–13) runs every reference SCF in a PCM reaction field. It evaluates the gas-phase-form
 terms at the SCRF densities. ΔG_desol is the change in electrostatic solvation energy. Monomers sit in the supermolecule
-cavity. Two definitions are documented interpretations pending the original derivation
-([specification](docs/GKS_EDA_SOL_SPEC.md)). See also [methods](docs/METHODS.md) and the
+cavity. Our ΔG_desol is the PCM term only. XEDA's also includes each solute's electronic distortion energy, so the
+two conventions book that energy under desol vs pol, with the same total (§3.3,
+[specification](docs/GKS_EDA_SOL_SPEC.md)). See also [methods](docs/METHODS.md) and the
 [GKS-EDA source gate](docs/GKS_EDA_SPEC.md).
 
 ### 2.3 Computational setup for the HPLC study
@@ -183,10 +184,15 @@ re-optimized at M06-2X/aug-cc-pVDZ, gas and C-PCM water (UFF ×1.1), against ESI
 - Diagnosis from archived densities (2026-11-30): the reference desolvation is ≈ 0.68 × ours (r 0.995), so about
   one third of the solvation change from orbital relaxation is counted as polarization there. Simple conventions are
   ruled out: the whole relaxation term, an electronic-only ⟨v_SOL⟩, no ½ factor, a frozen complex field, and a weaker
-  field. The exact rule is not recoverable from the published equations, so pol + desol is the validated quantity.
+  field.
+- Resolved (2026-11-30): the EDA-PCM (2012) and XEDA (2021) papers state that XEDA's desolvation comes from GAMESS
+  solvation free energies, which are measured against a separate gas SCF and so include the solute distortion
+  dist = E_gas[ρ_sol] − E_gas[ρ_gas]. Adding dist(complex) − Σdist(monomers) to our desol, and subtracting it from pol,
+  gives desol MAD 0.36 (from 2.09) and pol 0.40 (from 2.14); 18/23 complexes are within 0.5 kcal/mol, and BrF···NH3
+  (3.0) is the only large residual. Gas SCFs at the 23 water geometries took ~10 min.
 
-The XEDA II BH₃–NH₃ example differs strongly and depends on unknown cavity radii. Because the pol/desol split is not
-validated, solvated results still report `scientifically_validated: false`.
+The XEDA II BH₃–NH₃ example still differs strongly and depends on unknown cavity radii, so solvated results keep
+reporting `scientifically_validated: false`.
 
 ### 3.4 Performance and hardware limits
 
@@ -410,9 +416,9 @@ Open directions:
 2. Done: DEA/BA/DBA re-sampled away from the central hollow (`reports/hplc_patch_reagents_offcentre_2026-11-30/`).
    The DEA outlier is a hollow effect, and off the hollow EDA ranks reagents about as well as logD, but not better.
 3. Phosphorothioate vs phosphate ion pairs, and HFIP pairing with each reagent.
-4. Resolve the polarization/desolvation partition difference found in the Shen 2018 check (§3.3). It is diagnosed as a
-   relabeling of about one third of the relaxation solvation term. Closing it needs the 2012 EDA-PCM derivation, the
-   XEDA source or small diagnostic SCFs. Also add ECP support so the I2 complexes can be included.
+4. Done: the polarization/desolvation difference against Shen 2018 (§3.3) is the solute distortion energy, which XEDA
+   counts in desolvation. Still open: the small residual for the strongest CT complexes (BrF···NH3), and ECP support so
+   the I2 complexes can be included.
 
 ## 7. Reproducing the results
 
