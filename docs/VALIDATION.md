@@ -876,3 +876,23 @@ logD is still the best single descriptor (p_select 0.39).
 
 Conclusion: the 11-11 picture holds. The hollow drives the raw reagent ranking. Off the hollow, EDA matches logD at
 best and does not reproduce the HAA/DIPEAA shape anomaly.
+
+## Comparison with GPU4PySCF ALMO-EDA2, 2026-11-30
+
+**Archive.** `reports/almo_eda2_comparison_2026-11-30/` (README, `run_almo.py`, `analyze_almo.py`, results JSON).
+- **Cases and level.** 25 complexes: tryptamine–water neutral and the 24 Shen 2018 gas halogen bonds. M06-2X/aug-cc-pVDZ at our
+  geometries. ALMO-EDA2 from GPU4PySCF 1.8.1: own-basis fragments, no counterpoise, closed-shell only.
+- **Agreement with our GKS-EDA, MAD (kcal/mol):**
+
+  | Quantity | MAD | r |
+  | --- | ---: | ---: |
+  | Electrostatics (ALMO classical vs GKS) | 0.42 | 1.000 |
+  | Frozen (vs GKS ele + Pauli + corr) | 0.79 | 0.995 |
+  | Pol + CT (vs GKS pol) | 1.33 | 0.997 |
+  | Total | 0.63 | 0.999 |
+
+  ALMO's orbital and total terms are more negative, as expected without counterpoise.
+- **Charge transfer.** ALMO-EDA2's separate charge-transfer term reaches −24.5 kcal/mol (ClF···pyridine).
+- **Timing.** On the GPU, GKS-EDA is about 1.5× faster for the halogen bonds (median 30.6 vs 44.9 s); the grids differ.
+- **Environment fix.** GPU4PySCF's generalized eigensolver loads the system CUDA 13 cuSOLVER, which clashes with CuPy's CUDA 12
+  copy. The comparison script points it at the `.env` library. Our GKS-EDA does not use that solver.

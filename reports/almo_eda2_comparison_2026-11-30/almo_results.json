@@ -1,0 +1,777 @@
+{
+ "tryptamine_water": {
+  "set": "Liu 2017",
+  "nbas": 425,
+  "almo_kcal": {
+   "total": -11.040012455576305,
+   "frozen": -3.3396357001781216,
+   "electrostatic": -29.95192172542939,
+   "classical_electrostatic": -17.496303433179705,
+   "dispersion": -5.073816218635235,
+   "pauli": 31.686102243886502,
+   "polarization": -3.498735704493446,
+   "charge_transfer": -4.201641050904737
+  },
+  "almo_seconds": 469.6511571407318,
+  "cooldown_seconds": 0.0,
+  "gks_kcal": {
+   "ele": -17.27938745089613,
+   "pauli": 19.535396380593312,
+   "pol": -7.04831819530855,
+   "corrdisp": -5.489210472700437,
+   "int": -10.281519791283156
+  },
+  "ref_kcal": {
+   "ele": -17.34,
+   "pauli": 19.69,
+   "pol": -7.07,
+   "corrdisp": -5.54,
+   "int": -10.27
+  },
+  "gks_seconds": 249.84760436499892
+ },
+ "xb_Br2_H2O": {
+  "set": "Shen 2018",
+  "nbas": 113,
+  "almo_kcal": {
+   "total": -4.915629157235964,
+   "frozen": -0.8781176085202945,
+   "electrostatic": -14.363758375155403,
+   "classical_electrostatic": -8.010721825892697,
+   "dispersion": -2.8463749654880606,
+   "pauli": 16.332015732123168,
+   "polarization": -1.0437514099339855,
+   "charge_transfer": -2.993760138781684
+  },
+  "almo_seconds": 44.64190363883972,
+  "cooldown_seconds": 0.0,
+  "gks_kcal": {
+   "ele": -8.027415235455779,
+   "pauli": 10.162876920990742,
+   "pol": -3.2709122711869876,
+   "corrdisp": -3.429468258000037,
+   "int": -4.564918841100139
+  },
+  "ref_kcal": {
+   "ele": -8.15,
+   "pauli": 10.4,
+   "pol": -3.32,
+   "corrdisp": -3.19,
+   "int": -4.27
+  },
+  "gks_seconds": 31.51695980600016
+ },
+ "xb_Br2_H2S": {
+  "set": "Shen 2018",
+  "nbas": 117,
+  "almo_kcal": {
+   "total": -5.172219462324727,
+   "frozen": 1.1546602951488627,
+   "electrostatic": -12.331989350060443,
+   "classical_electrostatic": -8.828845667779975,
+   "dispersion": -3.5685691244736564,
+   "pauli": 17.055218769682963,
+   "polarization": -1.100264020933762,
+   "charge_transfer": -5.226615736539828
+  },
+  "almo_seconds": 36.70442771911621,
+  "cooldown_seconds": 0.0,
+  "gks_kcal": {
+   "ele": -8.892304686220891,
+   "pauli": 14.7918856249775,
+   "pol": -4.875323904095438,
+   "corrdisp": -5.744381183248317,
+   "int": -4.720124115746848
+  },
+  "ref_kcal": {
+   "ele": -8.77,
+   "pauli": 14.66,
+   "pol": -4.87,
+   "corrdisp": -5.63,
+   "int": -4.61
+  },
+  "gks_seconds": 25.046401280999817
+ },
+ "xb_Br2_HCN": {
+  "set": "Shen 2018",
+  "nbas": 127,
+  "almo_kcal": {
+   "total": -4.3040520410165755,
+   "frozen": -0.8070963397772681,
+   "electrostatic": -11.377599860118282,
+   "classical_electrostatic": -6.1654606593170085,
+   "dispersion": -2.52061683332379,
+   "pauli": 13.091120353664804,
+   "polarization": -1.1218615220096784,
+   "charge_transfer": -2.375094179229629
+  },
+  "almo_seconds": 47.32839059829712,
+  "cooldown_seconds": 0.0,
+  "gks_kcal": {
+   "ele": -6.08847579223294,
+   "pauli": 8.324159693518684,
+   "pol": -2.8952482051590063,
+   "corrdisp": -2.985775623819643,
+   "int": -3.645339919206351
+  },
+  "ref_kcal": {
+   "ele": -5.98,
+   "pauli": 8.11,
+   "pol": -2.83,
+   "corrdisp": -2.95,
+   "int": -3.65
+  },
+  "gks_seconds": 33.91573639700027
+ },
+ "xb_Br2_Me2O": {
+  "set": "Shen 2018",
+  "nbas": 195,
+  "almo_kcal": {
+   "total": -7.225332396423682,
+   "frozen": -0.28291431048410104,
+   "electrostatic": -18.9582975257821,
+   "classical_electrostatic": -11.919140800469064,
+   "dispersion": -4.954199775447912,
+   "pauli": 23.629582990745917,
+   "polarization": -1.9162638988734997,
+   "charge_transfer": -5.026154187066082
+  },
+  "almo_seconds": 80.26734471321106,
+  "cooldown_seconds": 0.0,
+  "gks_kcal": {
+   "ele": -11.725740667427733,
+   "pauli": 16.888154636399534,
+   "pol": -5.008347641138081,
+   "corrdisp": -6.525128957211466,
+   "int": -6.371062592903124
+  },
+  "ref_kcal": {
+   "ele": -11.81,
+   "pauli": 17.14,
+   "pol": -5.02,
+   "corrdisp": -6.25,
+   "int": -5.93
+  },
+  "gks_seconds": 47.55726393499981
+ },
+ "xb_Br2_NH3": {
+  "set": "Shen 2018",
+  "nbas": 122,
+  "almo_kcal": {
+   "total": -9.335397474871483,
+   "frozen": 4.881710870524878,
+   "electrostatic": -28.007661325850098,
+   "classical_electrostatic": -21.96701641949444,
+   "dispersion": -4.341796642184507,
+   "pauli": 37.23116883855948,
+   "polarization": -3.7511952465827267,
+   "charge_transfer": -10.465913098813637
+  },
+  "almo_seconds": 50.08894348144531,
+  "cooldown_seconds": 0.0,
+  "gks_kcal": {
+   "ele": -21.856468754594662,
+   "pauli": 32.54434313414859,
+   "pol": -12.160808201640153,
+   "corrdisp": -7.079162628610331,
+   "int": -8.55209642893004
+  },
+  "ref_kcal": {
+   "ele": -21.97,
+   "pauli": 32.82,
+   "pol": -12.26,
+   "corrdisp": -6.34,
+   "int": -7.75
+  },
+  "gks_seconds": 33.13907444300003
+ },
+ "xb_Br2_pyridine": {
+  "set": "Shen 2018",
+  "nbas": 255,
+  "almo_kcal": {
+   "total": -11.405662579503778,
+   "frozen": 10.81088763562105,
+   "electrostatic": -35.10475603361736,
+   "classical_electrostatic": -30.800873562472667,
+   "dispersion": -5.790164375673901,
+   "pauli": 51.70580804491232,
+   "polarization": -6.82979115617041,
+   "charge_transfer": -15.386759058954418
+  },
+  "almo_seconds": 128.91061449050903,
+  "cooldown_seconds": 0.0,
+  "gks_kcal": {
+   "ele": -30.026682997190925,
+   "pauli": 48.981228456842786,
+   "pol": -18.363401117219414,
+   "corrdisp": -10.510355611181462,
+   "int": -9.919211332430743
+  },
+  "ref_kcal": {
+   "ele": -30.1,
+   "pauli": 49.03,
+   "pol": -18.24,
+   "corrdisp": -9.39,
+   "int": -8.7
+  },
+  "gks_seconds": 67.22113278899997
+ },
+ "xb_BrF_H2O": {
+  "set": "Shen 2018",
+  "nbas": 100,
+  "almo_kcal": {
+   "total": -8.69617149872697,
+   "frozen": -0.8227996259499699,
+   "electrostatic": -24.44490611405462,
+   "classical_electrostatic": -14.578794220660134,
+   "dispersion": -3.8716860488414637,
+   "pauli": 27.493792536946113,
+   "polarization": -2.2503856739563033,
+   "charge_transfer": -5.622986198820698
+  },
+  "almo_seconds": 41.688066482543945,
+  "cooldown_seconds": 0.0,
+  "gks_kcal": {
+   "ele": -14.391183612908613,
+   "pauli": 17.497175749096016,
+   "pol": -7.657795571964964,
+   "corrdisp": -3.7179645370307024,
+   "int": -8.269767976808668
+  },
+  "ref_kcal": {
+   "ele": -14.18,
+   "pauli": 17.15,
+   "pol": -7.56,
+   "corrdisp": -2.99,
+   "int": -7.58
+  },
+  "gks_seconds": 30.488387976000013
+ },
+ "xb_BrF_H2S": {
+  "set": "Shen 2018",
+  "nbas": 104,
+  "almo_kcal": {
+   "total": -9.179036361922627,
+   "frozen": 5.2517891557011875,
+   "electrostatic": -21.303175979884678,
+   "classical_electrostatic": -18.914548696464337,
+   "dispersion": -4.9378290705947885,
+   "pauli": 31.49279420618065,
+   "polarization": -3.3246024059753863,
+   "charge_transfer": -11.106223111648426
+  },
+  "almo_seconds": 42.233859062194824,
+  "cooldown_seconds": 0.0,
+  "gks_kcal": {
+   "ele": -17.937281029563355,
+   "pauli": 29.845799102644236,
+   "pol": -13.281190698599826,
+   "corrdisp": -7.22230961353121,
+   "int": -8.594982262297153
+  },
+  "ref_kcal": {
+   "ele": -17.31,
+   "pauli": 28.71,
+   "pol": -12.97,
+   "corrdisp": -6.99,
+   "int": -8.56
+  },
+  "gks_seconds": 30.626654459000747
+ },
+ "xb_BrF_HCN": {
+  "set": "Shen 2018",
+  "nbas": 114,
+  "almo_kcal": {
+   "total": -7.826799781051162,
+   "frozen": -0.8009720148182861,
+   "electrostatic": -19.834845669931884,
+   "classical_electrostatic": -12.102168977123553,
+   "dispersion": -3.5445714043581953,
+   "pauli": 22.578445059471797,
+   "polarization": -2.3044331116682444,
+   "charge_transfer": -4.721394654564631
+  },
+  "almo_seconds": 45.14621424674988,
+  "cooldown_seconds": 0.0,
+  "gks_kcal": {
+   "ele": -11.54482745842794,
+   "pauli": 14.899135286515982,
+   "pol": -7.040256211632467,
+   "corrdisp": -3.485800788059583,
+   "int": -7.171749171339594
+  },
+  "ref_kcal": {
+   "ele": -11.45,
+   "pauli": 14.7,
+   "pol": -6.96,
+   "corrdisp": -3.47,
+   "int": -7.17
+  },
+  "gks_seconds": 30.976909439999872
+ },
+ "xb_BrF_Me2O": {
+  "set": "Shen 2018",
+  "nbas": 182,
+  "almo_kcal": {
+   "total": -12.096256052018687,
+   "frozen": 1.3194573835949968,
+   "electrostatic": -31.823124751552466,
+   "classical_electrostatic": -21.878346917627464,
+   "dispersion": -6.321368640400267,
+   "pauli": 39.46395077554773,
+   "polarization": -4.388864981163425,
+   "charge_transfer": -9.026848454450258
+  },
+  "almo_seconds": 79.4588189125061,
+  "cooldown_seconds": 0.0,
+  "gks_kcal": {
+   "ele": -21.073277350801455,
+   "pauli": 29.217814094765608,
+   "pol": -12.333116321813089,
+   "corrdisp": -7.052144371318951,
+   "int": -11.240723996426697
+  },
+  "ref_kcal": {
+   "ele": -21.53,
+   "pauli": 30.03,
+   "pol": -12.62,
+   "corrdisp": -6.25,
+   "int": -10.37
+  },
+  "gks_seconds": 45.67680103299972
+ },
+ "xb_BrF_NH3": {
+  "set": "Shen 2018",
+  "nbas": 109,
+  "almo_kcal": {
+   "total": -16.972909648609164,
+   "frozen": 11.110341606239784,
+   "electrostatic": -45.77803153030813,
+   "classical_electrostatic": -41.50702080578712,
+   "dispersion": -5.614971083255307,
+   "pauli": 62.50334421980322,
+   "polarization": -9.337456196679907,
+   "charge_transfer": -18.74579505816904
+  },
+  "almo_seconds": 47.138532400131226,
+  "cooldown_seconds": 0.0,
+  "gks_kcal": {
+   "ele": -40.70649700804402,
+   "pauli": 59.109995216573935,
+   "pol": -27.08904673338796,
+   "corrdisp": -7.504830540617831,
+   "int": -16.19037906906461
+  },
+  "ref_kcal": {
+   "ele": -40.28,
+   "pauli": 58.52,
+   "pol": -26.87,
+   "corrdisp": -6.83,
+   "int": -15.46
+  },
+  "gks_seconds": 31.088593692999893
+ },
+ "xb_BrF_pyridine": {
+  "set": "Shen 2018",
+  "nbas": 242,
+  "almo_kcal": {
+   "total": -20.285963087165847,
+   "frozen": 18.586775069596882,
+   "electrostatic": -52.83373611771048,
+   "classical_electrostatic": -52.33817904744648,
+   "dispersion": -7.1899211146705,
+   "pauli": 78.61043230197787,
+   "polarization": -15.736887933455879,
+   "charge_transfer": -23.135850223306857
+  },
+  "almo_seconds": 127.82458853721619,
+  "cooldown_seconds": 0.0,
+  "gks_kcal": {
+   "ele": -50.52832982980598,
+   "pauli": 78.63323157207242,
+   "pol": -36.53423250477612,
+   "corrdisp": -10.692360815212165,
+   "int": -19.121691597006972
+  },
+  "ref_kcal": {
+   "ele": -50.45,
+   "pauli": 78.43,
+   "pol": -36.33,
+   "corrdisp": -10.09,
+   "int": -18.44
+  },
+  "gks_seconds": 64.50254796399986
+ },
+ "xb_Cl2_H2O": {
+  "set": "Shen 2018",
+  "nbas": 95,
+  "almo_kcal": {
+   "total": -3.689361772861109,
+   "frozen": -0.6999954884155445,
+   "electrostatic": -12.03368126754604,
+   "classical_electrostatic": -5.964203745717141,
+   "dispersion": -2.475343021630502,
+   "pauli": 13.809028800760997,
+   "polarization": -0.6776491047228158,
+   "charge_transfer": -2.3117171797227485
+  },
+  "almo_seconds": 20.935014247894287,
+  "cooldown_seconds": 0.0,
+  "gks_kcal": {
+   "ele": -6.0304514704525705,
+   "pauli": 7.882087710868781,
+   "pol": -2.377493562362682,
+   "corrdisp": -2.9494575300978463,
+   "int": -3.4753148447627678
+  },
+  "ref_kcal": {
+   "ele": -6.14,
+   "pauli": 8.04,
+   "pol": -2.47,
+   "corrdisp": -2.91,
+   "int": -3.48
+  },
+  "gks_seconds": 13.979061289000128
+ },
+ "xb_Cl2_H2S": {
+  "set": "Shen 2018",
+  "nbas": 99,
+  "almo_kcal": {
+   "total": -3.6959682870228177,
+   "frozen": 0.564204284074933,
+   "electrostatic": -9.81363704035657,
+   "classical_electrostatic": -6.088502186465147,
+   "dispersion": -3.043337960036059,
+   "pauli": 13.421179284467561,
+   "polarization": -0.6265947749290862,
+   "charge_transfer": -3.633577796168664
+  },
+  "almo_seconds": 17.565966367721558,
+  "cooldown_seconds": 0.0,
+  "gks_kcal": {
+   "ele": -6.129772525216235,
+   "pauli": 10.552172160318323,
+   "pol": -3.161568718170655,
+   "corrdisp": -4.679220084692251,
+   "int": -3.418389127856113
+  },
+  "ref_kcal": {
+   "ele": -6.12,
+   "pauli": 10.6,
+   "pol": -3.29,
+   "corrdisp": -4.61,
+   "int": -3.42
+  },
+  "gks_seconds": 11.08922184200037
+ },
+ "xb_Cl2_HCN": {
+  "set": "Shen 2018",
+  "nbas": 109,
+  "almo_kcal": {
+   "total": -3.1758060626612785,
+   "frozen": -0.7244795718831738,
+   "electrostatic": -9.164840786263241,
+   "classical_electrostatic": -4.461783773924703,
+   "dispersion": -2.12330113738626,
+   "pauli": 10.563662351766327,
+   "polarization": -0.7289533645590296,
+   "charge_transfer": -1.7223731262190751
+  },
+  "almo_seconds": 24.042113780975342,
+  "cooldown_seconds": 0.0,
+  "gks_kcal": {
+   "ele": -4.423579534479979,
+   "pauli": 6.15814097768714,
+   "pol": -1.97606605496466,
+   "corrdisp": -2.4663702705314408,
+   "int": -2.7078748836394118
+  },
+  "ref_kcal": {
+   "ele": -4.35,
+   "pauli": 5.93,
+   "pol": -1.95,
+   "corrdisp": -2.41,
+   "int": -2.78
+  },
+  "gks_seconds": 16.200197543000286
+ },
+ "xb_Cl2_Me2O": {
+  "set": "Shen 2018",
+  "nbas": 177,
+  "almo_kcal": {
+   "total": -5.481015565768972,
+   "frozen": -0.5517368030295229,
+   "electrostatic": -15.560396121544555,
+   "classical_electrostatic": -8.414566880100438,
+   "dispersion": -4.341128753304994,
+   "pauli": 19.349788071820026,
+   "polarization": -1.1450230380940578,
+   "charge_transfer": -3.784255724645391
+  },
+  "almo_seconds": 50.58928966522217,
+  "cooldown_seconds": 0.0,
+  "gks_kcal": {
+   "ele": -8.359807923285496,
+   "pauli": 12.416967458141329,
+   "pol": -3.3435595990709843,
+   "corrdisp": -5.64265307981036,
+   "int": -4.929053122402232
+  },
+  "ref_kcal": {
+   "ele": -8.39,
+   "pauli": 12.53,
+   "pol": -3.37,
+   "corrdisp": -5.97,
+   "int": -5.19
+  },
+  "gks_seconds": 24.66952852599934
+ },
+ "xb_Cl2_NH3": {
+  "set": "Shen 2018",
+  "nbas": 104,
+  "almo_kcal": {
+   "total": -6.563089928404317,
+   "frozen": 1.875019778643398,
+   "electrostatic": -20.36036459848667,
+   "classical_electrostatic": -13.20161433137418,
+   "dispersion": -3.6873635685862554,
+   "pauli": 25.92274794571632,
+   "polarization": -1.8796381928169235,
+   "charge_transfer": -6.558471514230791
+  },
+  "almo_seconds": 23.85627818107605,
+  "cooldown_seconds": 0.0,
+  "gks_kcal": {
+   "ele": -13.240305926071745,
+   "pauli": 19.65013350703582,
+   "pol": -6.978541033730047,
+   "corrdisp": -5.497124798158333,
+   "int": -6.065838231503666
+  },
+  "ref_kcal": {
+   "ele": -13.19,
+   "pauli": 19.51,
+   "pol": -7.11,
+   "corrdisp": -5.13,
+   "int": -5.91
+  },
+  "gks_seconds": 14.717613128999801
+ },
+ "xb_Cl2_pyridine": {
+  "set": "Shen 2018",
+  "nbas": 237,
+  "almo_kcal": {
+   "total": -7.26279067318716,
+   "frozen": 3.4070984354322627,
+   "electrostatic": -23.432047361014867,
+   "classical_electrostatic": -15.581614646291422,
+   "dispersion": -4.530396021796917,
+   "pauli": 31.36954181824405,
+   "polarization": -2.6480202147344665,
+   "charge_transfer": -8.021868893884957
+  },
+  "almo_seconds": 93.82830762863159,
+  "cooldown_seconds": 0.0,
+  "gks_kcal": {
+   "ele": -15.364240679287958,
+   "pauli": 24.485975765264545,
+   "pol": -8.534997596111818,
+   "corrdisp": -7.127081506139834,
+   "int": -6.540344047377328
+  },
+  "ref_kcal": {
+   "ele": -15.78,
+   "pauli": 25.16,
+   "pol": -8.95,
+   "corrdisp": -6.48,
+   "int": -6.06
+  },
+  "gks_seconds": 38.55834856199908
+ },
+ "xb_ClF_H2O": {
+  "set": "Shen 2018",
+  "nbas": 91,
+  "almo_kcal": {
+   "total": -6.36811611817026,
+   "frozen": -0.557648733901586,
+   "electrostatic": -19.60887512475931,
+   "classical_electrostatic": -10.466462855611365,
+   "dispersion": -3.3734749815773832,
+   "pauli": 22.424701372435113,
+   "polarization": -1.307932809956709,
+   "charge_transfer": -4.502534574311965
+  },
+  "almo_seconds": 22.379279375076294,
+  "cooldown_seconds": 0.0,
+  "gks_kcal": {
+   "ele": -10.416205095183921,
+   "pauli": 13.262451490870555,
+   "pol": -5.174130643445861,
+   "corrdisp": -3.7362429943206554,
+   "int": -6.0641272490645886
+  },
+  "ref_kcal": {
+   "ele": -10.3,
+   "pauli": 12.92,
+   "pol": -5.21,
+   "corrdisp": -3.9,
+   "int": -6.49
+  },
+  "gks_seconds": 14.909433128000273
+ },
+ "xb_ClF_H2S": {
+  "set": "Shen 2018",
+  "nbas": 95,
+  "almo_kcal": {
+   "total": -6.45052320880219,
+   "frozen": 2.5538261262952484,
+   "electrostatic": -15.825631063133866,
+   "classical_electrostatic": -11.626697825395784,
+   "dispersion": -4.138146744108483,
+   "pauli": 22.517603933537597,
+   "polarization": -1.584598254645655,
+   "charge_transfer": -7.419751080451784
+  },
+  "almo_seconds": 21.639805555343628,
+  "cooldown_seconds": 0.0,
+  "gks_kcal": {
+   "ele": -11.119267447498812,
+   "pauli": 19.028828868701762,
+   "pol": -7.666109516008009,
+   "corrdisp": -6.301939266809682,
+   "int": -6.058487379900494
+  },
+  "ref_kcal": {
+   "ele": -10.91,
+   "pauli": 18.49,
+   "pol": -7.72,
+   "corrdisp": -6.14,
+   "int": -6.28
+  },
+  "gks_seconds": 15.169275988999289
+ },
+ "xb_ClF_HCN": {
+  "set": "Shen 2018",
+  "nbas": 105,
+  "almo_kcal": {
+   "total": -5.529396035491258,
+   "frozen": -1.0099392962605942,
+   "electrostatic": -14.714986887704192,
+   "classical_electrostatic": -8.005533461373998,
+   "dispersion": -2.8941889642296483,
+   "pauli": 16.599236555673247,
+   "polarization": -1.2270290694477954,
+   "charge_transfer": -3.2924276697828687
+  },
+  "almo_seconds": 24.698723554611206,
+  "cooldown_seconds": 0.0,
+  "gks_kcal": {
+   "ele": -7.705774961276377,
+   "pauli": 9.994798307888649,
+   "pol": -4.174401788607748,
+   "corrdisp": -3.1378545148102925,
+   "int": -5.023232954913594
+  },
+  "ref_kcal": {
+   "ele": -7.69,
+   "pauli": 9.88,
+   "pol": -4.24,
+   "corrdisp": -3.13,
+   "int": -5.18
+  },
+  "gks_seconds": 15.893844828999136
+ },
+ "xb_ClF_Me2O": {
+  "set": "Shen 2018",
+  "nbas": 173,
+  "almo_kcal": {
+   "total": -8.913044632266903,
+   "frozen": 0.904352581136475,
+   "electrostatic": -25.66773613820139,
+   "classical_electrostatic": -15.351068889402745,
+   "dispersion": -5.6212907600632365,
+   "pauli": 32.1933794794011,
+   "polarization": -2.487938978040836,
+   "charge_transfer": -7.329458235362543
+  },
+  "almo_seconds": 53.60614538192749,
+  "cooldown_seconds": 0.0,
+  "gks_kcal": {
+   "ele": -14.874791606357753,
+   "pauli": 21.74363809156971,
+   "pol": -8.209226898520825,
+   "corrdisp": -6.95192399360085,
+   "int": -8.292304412068779
+  },
+  "ref_kcal": {
+   "ele": -14.71,
+   "pauli": 21.22,
+   "pol": -8.29,
+   "corrdisp": -6.56,
+   "int": -8.34
+  },
+  "gks_seconds": 25.565815261999887
+ },
+ "xb_ClF_NH3": {
+  "set": "Shen 2018",
+  "nbas": 100,
+  "almo_kcal": {
+   "total": -12.499138493475275,
+   "frozen": 10.009090171496862,
+   "electrostatic": -38.873307253168825,
+   "classical_electrostatic": -30.841996521302175,
+   "dispersion": -5.353008342305608,
+   "pauli": 54.2354057669713,
+   "polarization": -5.767128111538504,
+   "charge_transfer": -16.741100553433633
+  },
+  "almo_seconds": 25.362184047698975,
+  "cooldown_seconds": 0.0,
+  "gks_kcal": {
+   "ele": -30.247220433659454,
+   "pauli": 47.21688690674493,
+   "pol": -20.852361387380153,
+   "corrdisp": -8.014758028032686,
+   "int": -11.897452944085893
+  },
+  "ref_kcal": {
+   "ele": -29.87,
+   "pauli": 46.44,
+   "pol": -21.15,
+   "corrdisp": -7.87,
+   "int": -12.46
+  },
+  "gks_seconds": 15.315656925999065
+ },
+ "xb_ClF_pyridine": {
+  "set": "Shen 2018",
+  "nbas": 233,
+  "almo_kcal": {
+   "total": -15.441957812133401,
+   "frozen": 20.133082898389002,
+   "electrostatic": -48.590659513373474,
+   "classical_electrostatic": -43.14137449992854,
+   "dispersion": -6.97688488610674,
+   "pauli": 75.70062729786922,
+   "polarization": -11.033809453061766,
+   "charge_transfer": -24.541231257460637
+  },
+  "almo_seconds": 96.0879487991333,
+  "cooldown_seconds": 0.0,
+  "gks_kcal": {
+   "ele": -41.57883066477318,
+   "pauli": 71.10145221190496,
+   "pol": -32.497826543571534,
+   "corrdisp": -11.692945768726236,
+   "int": -14.668150797468297
+  },
+  "ref_kcal": {
+   "ele": -41.64,
+   "pauli": 70.91,
+   "pol": -33.25,
+   "corrdisp": -11.43,
+   "int": -15.42
+  },
+  "gks_seconds": 38.521777781999845
+ }
+}

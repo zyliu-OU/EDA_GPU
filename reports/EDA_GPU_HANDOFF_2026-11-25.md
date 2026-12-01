@@ -232,3 +232,35 @@ Pushed 43e9475. Do not start anything until the user chooses.
 ## 2026-11-30: one-complex GPU check of desol_convention='xeda' (approved), nothing running
 - Cl2···NH3 water through `gks.decompose` with 'xeda' took 31 s. The shift is 7.6026 kcal/mol, the same as `pol_desol_distortion.py` (Δ 5e-10).
   The other terms and the total equal the archived pcm run. Added to VALIDATION.md. Committed locally, not pushed (ask).
+
+## 2026-11-30 19:33 PST: ALMO-EDA2 comparison running (approved)
+- Unit `almo-compare`; script `reports/almo_eda2_comparison_2026-11-30/run_almo.py` → `almo_results.json`; log `runs/almo_compare.log`.
+- Cases: tryptamine–water neutral (Liu 2017) + 24 Shen 2018 gas complexes; GPU4PySCF `eval_ALMO_EDA_2_energies`, M06-2X/aug-cc-pVDZ,
+  direct integrals, default grid (99,590), own-basis fragments (no CP; ALMO is closed-shell only, so no tryptamine cation).
+  The guard pauses between cases above 80 °C GPU / 85 °C CPU.
+- Resume if killed: rerun the same systemd-run command (finished cases are skipped):
+  `systemd-run --user --unit=almo-compare --working-directory=$PWD /bin/bash -c 'source scripts/gpu-env.sh; exec .env/bin/python reports/almo_eda2_comparison_2026-11-30/run_almo.py reports/almo_eda2_comparison_2026-11-30/almo_results.json >> runs/almo_compare.log 2>&1'`
+- To do after: term mapping (ALMO ele vs GKS ele; Pauli+disp vs Pauli+corr; pol+CT vs pol; totals with vs without CP), timing vs
+  archived GKS seconds, write-up README in that folder, VALIDATION/README note, board (v01 → addressed), commit (ask before push).
+
+## 2026-11-30 ~19:40: ALMO run crashed; diagnosed (nothing running)
+- `almo-compare` failed on case 1 (tryptamine) in the ALMO polarization step: `gpu4pyscf.lib.cusolver.eigh` → "failed in eigh kernel".
+- Diagnostic (ClF···NH3 plus random matrices): the matrices are healthy (S min eig 0.0044, cond 1e3, no NaN), and SciPy solves them. cuSOLVER
+  `cusolverDnDsygvd` returns status 7 (INTERNAL_ERROR) for every matrix, even random 4×4 ones.
+- Cause: `gpu4pyscf/lib/cusolver.py` loads `find_library('cusolver')` = system `/usr/local/cuda-13.3/.../libcusolver.so.12` (+ cuBLAS 13).
+  CuPy uses `.env/.../nvidia/cusolver/lib/libcusolver.so.11` (CUDA 12). A handle from one is passed to the other.
+- Fix verified: load the `.env` libcusolver.so.11 with the same argtypes; eigenvalues match SciPy to 2e-16 (n = 4, 44, 300).
+- Our results are unaffected: GPU SCF uses `eig(..., x=x_orth)`, i.e. the standard CuPy eigh; Cholesky uses CuPy's binding; our code never calls
+  this solver; a call through it raises rather than giving wrong numbers.
+- Waiting for the user's OK to rerun with the patch inside run_almo.py only.
+
+## 2026-11-30 19:45: ALMO rerun with the cuSOLVER fix (approved), running
+- The patch is inside run_almo.py only (it loads the .env libcusolver.so.11 for GPU4PySCF's sygvd binding); a failing case is now logged and skipped.
+- Case 1 OK: tryptamine–water 470 s; ALMO classical ele −17.50, ele −29.95, Pauli 31.69, disp −5.07, pol −3.50, CT −4.20, total −11.04
+  kcal/mol (no CP). GKS: ele −17.28 (ours), −17.34 (Liu).
+- Resume command unchanged (see the 19:33 entry). Then do the "To do after" list from that entry.
+
+## 2026-11-30: ALMO comparison done (25/25), nothing running
+- Results in `reports/almo_eda2_comparison_2026-11-30/` (README, comparison.json). MAD vs our GKS-EDA: ele 0.42, frozen 0.79, pol+CT 1.33,
+  total 0.63 kcal/mol. ALMO is more negative (no CP); CT up to −24.5. GKS is ~1.5× faster (halogen bonds).
+- VALIDATION.md section and a README next-steps note added. Board: v01 addressed. Committed locally; push needs the user's OK.

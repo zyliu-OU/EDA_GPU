@@ -300,7 +300,8 @@ order appears only for bases enclosed by chains, and no EDA descriptor beats log
 Next steps:
 1. A methods paper (outline in progress).
 2. ECP support, so the I2 complexes complete the Shen 2018 set.
-3. A comparison with GPU4PySCF's ALMO-EDA2 on the same systems, and a broader gas-phase benchmark.
+3. A broader gas-phase benchmark. (Done: GPU4PySCF's ALMO-EDA2 on the same 25 systems agrees on electrostatics to
+   0.42 kcal/mol MAD; GKS-EDA is ~1.5× faster; `reports/almo_eda2_comparison_2026-11-30/`.)
 4. Phosphorothioate vs phosphate ion pairs, and HFIP pairing with each reagent.
 
 ## 7. Reproducing the results
