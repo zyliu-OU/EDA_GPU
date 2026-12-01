@@ -226,3 +226,9 @@ Pushed 43e9475. Do not start anything until the user chooses.
   `add_desolvation` moves the shift from pol to desol and reports `desol_convention` / `distortion_shift_hartree`. 2 new tests;
   48/48 pass. Not re-run on the Shen cases with the new code path: the offline script result stands; a 1-case GPU check would be a
   new run.
+- Step 3: pushed 4cb54bb + 96dd467 to origin/main. Plan board updated. Nothing running; no run approved. The handoff edit is local
+  (it goes out with the next commit).
+
+## 2026-11-30: one-complex GPU check of desol_convention='xeda' (approved), nothing running
+- Cl2···NH3 water through `gks.decompose` with 'xeda' took 31 s. The shift is 7.6026 kcal/mol, the same as `pol_desol_distortion.py` (Δ 5e-10).
+  The other terms and the total equal the archived pcm run. Added to VALIDATION.md. Committed locally, not pushed (ask).

@@ -841,6 +841,9 @@ terms. The pol/desol boundary first differed from the reference code; it was res
   `tests/test_solvent.py::test_xeda_desol_convention_moves_distortion_from_pol_to_desol`: the total and the
   ele/exch/rep/corr terms are identical to 1e-8 Eh, pol + desol is unchanged, the shift matches independent gas SCFs to
   1e-7 Eh, and the shift is < 1e-7 Eh at ε = 1.000001. 48/48 tests pass.
+- GPU check of the new code path on Cl2···NH3 (water, approved, 31 s): the shift is 7.6026 kcal/mol, matching the offline script
+  to 5e-10. desol −18.579 and pol −85.954 kcal/mol (Shen −17.34 / −86.75). The other terms and the total match the archived
+  pcm run to 5e-10 kcal/mol; closure −7.7e-11 Eh.
 - pol and desol each count as externally checked under the XEDA convention; pol + desol agrees in either convention. See
   `reports/xb_shen2018_2026-11-29/README.md`. Solvated results stay `scientifically_validated: false` (XEDA II BH₃–NH₃
   example unresolved).
