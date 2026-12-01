@@ -133,6 +133,16 @@ def reference_state(symbols, coords, metadata, settings, algebra,progress=None,l
         if abs(energy-e_solvent-gas) > 1e-8:
             raise RuntimeError('SCRF energy does not separate into gas-phase functional and solvation energy')
         solvation = dict(scrf_free_energy_hartree=energy, solvation_hartree=e_solvent, cavity=mf._eda_cavity)
+        if settings.desol_convention == 'xeda':
+            # XEDA/GAMESS solvation free energy is relative to a separate gas SCF at the same geometry, so it also
+            # contains the distortion E_gas[D_sol] - E_gas[D_gas] (Tang et al. 2021 Sec. 3; Shen 2018 check).
+            gmf = make_mf(symbols, coords, metadata, replace(settings, solvent='none'),progress=progress,label=label+" (gas, XEDA desol)")
+            gas_scf = float(gmf._eda_pacer.run(gmf.kernel,dm0=density))
+            if not gmf.converged or not np.isfinite(gas_scf):
+                raise RuntimeError('gas-phase SCF for XEDA desolvation did not converge')
+            if gas_scf > gas+1e-8:
+                raise RuntimeError('gas SCF energy above gas functional at SCRF density; distortion would be negative')
+            solvation.update(gas_scf_energy_hartree=gas_scf, distortion_hartree=gas-gas_scf)
         energy = gas
     if density.ndim == 3:
         occupied = tuple(xp.asarray(mf.mo_coeff)[i][:,xp.asarray(mf.mo_occ)[i]>0] for i in range(2))
@@ -298,13 +308,21 @@ def add_desolvation(result, complex_summary, fragment_summaries, settings):
     from .solvent import describe
     components = result['components_hartree']
     components['desolvation'] = complex_summary['solvation_hartree']-sum(f['solvation_hartree'] for f in fragment_summaries)
+    extra = {}
+    if settings.desol_convention == 'xeda':
+        # Same total: the distortion difference moves from polarization to desolvation.
+        shift = complex_summary['distortion_hartree']-sum(f['distortion_hartree'] for f in fragment_summaries)
+        components['desolvation'] += shift; components['polarization'] -= shift
+        extra = dict(desol_convention='xeda', distortion_shift_hartree=shift)
+    else:
+        extra = dict(desol_convention='pcm')
     gas = result['counterpoise_interaction_energy_hartree']
     free = complex_summary['scrf_free_energy_hartree']-sum(f['scrf_free_energy_hartree'] for f in fragment_summaries)
     residual = free-sum(components.values())
     if abs(residual) > 1e-8:
         raise RuntimeError('GKS-EDA(sol) closure check failed')
     result.update(counterpoise_interaction_energy_hartree=free, gas_phase_functional_interaction_hartree=gas,
-                  total_closure_residual_hartree=residual, solvent=describe(settings))
+                  total_closure_residual_hartree=residual, solvent=describe(settings), **extra)
 
 
 def spin_form(density, occupied, algebra):
@@ -339,6 +357,8 @@ def validate_gks_scope(symbols,coords,metadata,settings):
         raise ValueError('complete EDA requires direct integrals and no explicit dispersion')
     if settings.solvent not in ('none','cpcm','iefpcm'):
         raise ValueError('EDA solvent must be none, cpcm or iefpcm')
+    if settings.desol_convention not in ('pcm','xeda'):
+        raise ValueError('desol_convention must be pcm or xeda')
     if settings.solvent_monomer_cavity not in ('complex','own'):
         raise ValueError('monomer cavity must be complex or own')
     if settings.solvent != 'none' and settings.solvent_monomer_cavity == 'own' and settings.backend != 'gpu':

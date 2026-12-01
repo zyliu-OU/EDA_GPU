@@ -94,7 +94,9 @@ GKS-EDA(sol) (review Eqs. 12–13) runs every reference SCF in a PCM reaction fi
 terms at the SCRF densities. ΔG_desol is the change in electrostatic solvation energy. Monomers sit in the supermolecule
 cavity. Our ΔG_desol is the PCM term only. XEDA's also includes each solute's electronic distortion energy, so the
 two conventions book that energy under desol vs pol, with the same total (§3.3,
-[specification](docs/GKS_EDA_SOL_SPEC.md)). See also [methods](docs/METHODS.md) and the
+[specification](docs/GKS_EDA_SOL_SPEC.md)). `desol_convention='xeda'` (CLI `--desol-convention xeda`, also in
+`scripts/run_hplc_stage.py`) adds one gas-phase SCF per reference state (3 per EDA) and reports desol and pol the XEDA
+way. The default `'pcm'` is unchanged. See also [methods](docs/METHODS.md) and the
 [GKS-EDA source gate](docs/GKS_EDA_SPEC.md).
 
 ### 2.3 Computational setup for the HPLC study

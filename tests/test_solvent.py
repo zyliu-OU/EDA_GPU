@@ -51,3 +51,38 @@ def test_gks_eda_sol_closure_and_vacuum_limit(tmp_path):
     for k, v in gas["components_hartree"].items():
         assert abs(near["components_hartree"][k] - v) < 1e-6
     assert abs(near["components_hartree"]["desolvation"]) < 1e-6
+
+
+def test_xeda_desol_convention_moves_distortion_from_pol_to_desol(tmp_path):
+    s, c, m = dimer()
+    for d in ("pcm", "xeda", "eps1"):
+        (tmp_path / d).mkdir()
+    pcm = decompose(s, c, m, replace(FAST, solvent="cpcm"), tmp_path / "pcm")
+    xeda = decompose(s, c, m, replace(FAST, solvent="cpcm", desol_convention="xeda"), tmp_path / "xeda")
+    assert pcm["desol_convention"] == "pcm" and xeda["desol_convention"] == "xeda"
+    p, x = pcm["components_hartree"], xeda["components_hartree"]
+    assert abs(xeda["counterpoise_interaction_energy_hartree"] - pcm["counterpoise_interaction_energy_hartree"]) < 1e-8
+    assert abs(sum(x.values()) - xeda["counterpoise_interaction_energy_hartree"]) < 1e-8
+    for k in ("electrostatic", "exchange", "repulsion", "generalized_correlation"):
+        assert abs(x[k] - p[k]) < 1e-8
+    assert abs((x["polarization"] + x["desolvation"]) - (p["polarization"] + p["desolvation"])) < 1e-8
+    # Independent check of the shift: gas SCFs of complex and ghost-basis fragments at the same geometry.
+    states = [(s, m, xeda["reference_states"]["complex"])]
+    for f, ref in zip(m["fragments"], xeda["reference_states"]["fragments"]):
+        states.append(([x_ if i in f["atoms"] else "ghost-" + x_ for i, x_ in enumerate(s)], f, ref))
+    dist = []
+    for labels, meta, ref in states:
+        e = make_mf(labels, c, meta, FAST).kernel()
+        assert ref["distortion_hartree"] >= -1e-10 and abs(ref["gas_scf_energy_hartree"] - e) < 1e-7
+        dist.append(ref["energy_hartree"] - e)
+    shift = dist[0] - dist[1] - dist[2]
+    assert abs(xeda["distortion_shift_hartree"] - shift) < 1e-7
+    assert abs((x["desolvation"] - p["desolvation"]) - shift) < 1e-7 and abs(shift) > 1e-7
+    near = decompose(s, c, m, replace(FAST, solvent="cpcm", solvent_eps=1.000001, desol_convention="xeda"), tmp_path / "eps1")
+    assert abs(near["distortion_shift_hartree"]) < 1e-7
+
+
+def test_desol_convention_is_validated():
+    s, c, m = dimer()
+    with pytest.raises(ValueError, match="desol_convention"):
+        validate_gks_scope(s, c, m, replace(FAST, solvent="cpcm", desol_convention="gamess"))

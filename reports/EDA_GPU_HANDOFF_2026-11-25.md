@@ -218,3 +218,11 @@ Pushed 43e9475. Do not start anything until the user chooses.
   (fragments in the complex basis). desol MAD 2.09 → 0.36 (max 3.05, BrF···NH3), pol 2.14 → 0.40 (max 1.72).
 - Not yet documented in the report README or VALIDATION, and not committed. Next for the user to decide: write up, add an
   XEDA-compatible desol option to `gks.py` (3 extra gas SCFs per EDA), push.
+
+## 2026-11-30: steps 1–2 done (user asked for write-up → code option → push)
+- Step 1: commit 4cb54bb, write-up in the Shen report "Resolution", README §2/§3.3/open direction 4, VALIDATION, spec.
+- Step 2: `Settings.desol_convention` ('pcm' default | 'xeda'), CLI `--desol-convention`, `run_hplc_stage.py --desol-convention`.
+  `gks.reference_state` runs a gas SCF seeded from the SCRF density and stores `gas_scf_energy_hartree` and `distortion_hartree`.
+  `add_desolvation` moves the shift from pol to desol and reports `desol_convention` / `distortion_shift_hartree`. 2 new tests;
+  48/48 pass. Not re-run on the Shen cases with the new code path: the offline script result stands; a 1-case GPU check would be a
+  new run.

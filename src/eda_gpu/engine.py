@@ -30,6 +30,7 @@ class Settings:
     solvent_vdw_scale: float = 1.2
     solvent_radii: str = "bondi"
     solvent_monomer_cavity: str = "complex"
+    desol_convention: str = "pcm"  # "xeda": desolvation also carries solute distortion (GAMESS-style solvation)
     cpu_core_limit: int = 0
     compute_duty_cycle: float = 1.0
     gpu_temperature_limit: float = 0.0

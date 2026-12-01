@@ -837,6 +837,10 @@ terms. The pol/desol boundary first differed from the reference code; it was res
   | polarization | 2.14 | 0.40 | 1.72 |
 
   18/23 complexes have desol within 0.5 kcal/mol. A small systematic residual remains for strong CT complexes (slope 0.92).
+- Implemented as `Settings.desol_convention='xeda'` (default `'pcm'` unchanged). Test
+  `tests/test_solvent.py::test_xeda_desol_convention_moves_distortion_from_pol_to_desol`: the total and the
+  ele/exch/rep/corr terms are identical to 1e-8 Eh, pol + desol is unchanged, the shift matches independent gas SCFs to
+  1e-7 Eh, and the shift is < 1e-7 Eh at ε = 1.000001. 48/48 tests pass.
 - pol and desol each count as externally checked under the XEDA convention; pol + desol agrees in either convention. See
   `reports/xb_shen2018_2026-11-29/README.md`. Solvated results stay `scientifically_validated: false` (XEDA II BH₃–NH₃
   example unresolved).
